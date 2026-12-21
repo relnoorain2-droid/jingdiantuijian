@@ -12,16 +12,21 @@ export default {
    return Response.redirect(canonicalOrigin+pathname+search,308)
   }
   if(!pathname.startsWith('/api/'))return env.ASSETS.fetch(req)
-  const fail=(status:number)=>new Response(null,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
+  const empty=(status:number)=>new Response(null,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
   try{
-   if(pathname==='/api/mail')return req.method==='POST'?await mail(req,env):fail(405)
-   if(pathname!=='/api/plan'&&pathname!=='/api/go')return fail(404)
-   if(!['GET','HEAD'].includes(req.method))return fail(405)
+   // Verify form storage without accessing individual messages or sending mail.
+   if(pathname==='/api/mail'&&req.method==='HEAD'){
+    await env.DB.prepare('SELECT kind, email, name, note, time, status FROM mail LIMIT 0').all()
+    return empty(204)
+   }
+   if(pathname==='/api/mail')return req.method==='POST'?await mail(req,env):empty(405)
+   if(pathname!=='/api/plan'&&pathname!=='/api/go')return empty(404)
+   if(!['GET','HEAD'].includes(req.method))return empty(405)
    if(pathname==='/api/plan')return plan(req)
    if(pathname==='/api/go')return go(req,env)
-   return fail(404)
+   return empty(404)
   }catch{
-   return fail(503)
+   return empty(503)
   }
  }
 } satisfies ExportedHandler<Bindings>

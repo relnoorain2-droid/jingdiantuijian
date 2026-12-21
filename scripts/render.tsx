@@ -10,7 +10,7 @@ import Public from '@/app/public'
 import Missing from '@/app/not-found'
 
 const json=(value:unknown)=>JSON.stringify(value).replace(/</g,'\\u003c')
-export async function render(out:string,{style,script}:{style:string,script:string}){
+export async function render(out:string,{style,script,font}:{style:string,script:string,font:string}){
  const guides=library()
  const pages=[...paths,'saved','search',...guides.map(g=>'guide/'+g.slug),'404']
  for(const key of pages){
@@ -51,7 +51,7 @@ export async function render(out:string,{style,script}:{style:string,script:stri
    <meta name="twitter:description" content={description}/>
    <meta name="twitter:image" content={img.url}/>
    <link rel="stylesheet" href={style}/>
-   <link rel="preload" href="/Serif.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
+   <link rel="preload" href={font} as="font" type="font/woff2" crossOrigin="anonymous"/>
    {key===''&&<><link rel="preload" href="/photos/kyoto6-wide.webp" as="image" media="(min-width:681px)" fetchPriority="high"/><link rel="preload" href="/photos/kyoto6-phone.webp" as="image" media="(max-width:680px)" fetchPriority="high"/></>}
    {page&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(page.schema)}}/>}
    {page?.s.ads&&page.s.adsense&&<script async crossOrigin="anonymous" src={'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+page.s.adsense}/>}
@@ -64,7 +64,7 @@ export async function render(out:string,{style,script}:{style:string,script:stri
   await writeFile(file,'<!doctype html>'+renderToString(doc))
  }
  const warmup=pages.filter(key=>key!=='404'&&!key.startsWith('guide/')).concat('guide/*')
- const hints=warmup.map(key=>'/'+key+'\n  Link: <'+style+'>; rel=preload; as=style, </Serif.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin').join('\n')
+ const hints=warmup.map(key=>'/'+key+'\n  Link: <'+style+'>; rel=preload; as=style, <'+font+'>; rel=preload; as=font; type="font/woff2"; crossorigin').join('\n')
  await appendFile(join(out,'_headers'),'\n'+hints+'\n')
  await writeFile(join(out,'sitemap.xml'),await (await sitemap()).text())
  await writeFile(join(out,'robots.txt'),await (await robots()).text())
