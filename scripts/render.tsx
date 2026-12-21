@@ -5,6 +5,7 @@ import {brand,canonicalOrigin,itineraryFile,paths,searchText} from '@/lib/site'
 import {GET as itinerary} from '@/app/api/plan/route'
 import {library} from '@/lib/catalog'
 import {meta,sitePage} from '@/app/render'
+import {renderPhotos} from './preview-photos'
 import {GET as sitemap} from '@/app/sitemap.xml/route'
 import {GET as robots} from '@/app/robots.txt/route'
 import Public from '@/app/public'
@@ -15,10 +16,12 @@ export async function render(out:string,{style,script,font}:{style:string,script
  const guides=library()
  const searchURL=await writeAsset('json',json(Object.fromEntries(guides.map(g=>[g.slug,searchText(g)]))))
  const pages=[...paths,'saved','search',...guides.map(g=>'guide/'+g.slug),'404']
+ const photos=new Set<string>()
  for(const key of pages){
   const path=key?key.split('/'):[]
-  const page=key==='404'?null:await sitePage(path)
   const m=await meta(path)
+  const page=key==='404'?null:await sitePage(path,m)
+  if(m.photo)photos.add(m.photo)
   const img=m.openGraph.images[0]
   const data=page?{s:page.s,path,photos:page.photos,intro:page.intro,guides:page.guides,guide:page.guide,searchURL}:null
   const content=data?<Public {...data}/>:<Missing/>
@@ -31,9 +34,7 @@ export async function render(out:string,{style,script,font}:{style:string,script
    <meta name="robots" content={m.robots.index?'index,follow,max-image-preview:large':'noindex,follow'}/>
    <meta name="theme-color" content="#144941"/>
    <meta name="application-name" content={brand}/>
-   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
-   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
-   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any"/>
+   <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png"/>
    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
    <link rel="manifest" href="/site.webmanifest"/>
    {page&&<link rel="canonical" href={m.alternates.canonical}/>}
@@ -44,14 +45,17 @@ export async function render(out:string,{style,script,font}:{style:string,script
    <meta property="og:locale" content="zh_TW"/>
    <meta property="og:locale:alternate" content="zh_HK"/>
    <meta property="og:url" content={canonicalOrigin+'/'+key}/>
-   <meta property="og:image" content={img.url}/>
-   <meta property="og:image:width" content="1200"/>
-   <meta property="og:image:height" content="630"/>
-   <meta property="og:image:alt" content={img.alt}/>
+   {img&&<>
+    <meta property="og:image" content={img.url}/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content={String(img.width)}/>
+    <meta property="og:image:height" content={String(img.height)}/>
+    <meta property="og:image:alt" content={img.alt}/>
+   </>}
    <meta name="twitter:card" content="summary_large_image"/>
    <meta name="twitter:title" content={title}/>
    <meta name="twitter:description" content={description}/>
-   <meta name="twitter:image" content={img.url}/>
+   <meta name="twitter:image" content={m.twitter.images[0]}/>
    <link rel="stylesheet" href={style}/>
    <link rel="preload" href={font} as="font" type="font/woff2" crossOrigin="anonymous"/>
    {key===''&&<><link rel="preload" href="/photos/kyoto6-wide.webp" as="image" media="(min-width:681px)" fetchPriority="high"/><link rel="preload" href="/photos/kyoto6-phone.webp" as="image" media="(max-width:680px)" fetchPriority="high"/></>}
@@ -65,6 +69,7 @@ export async function render(out:string,{style,script,font}:{style:string,script
   await mkdir(dirname(file),{recursive:true})
   await writeFile(file,'<!doctype html>'+renderToString(doc))
  }
+ await renderPhotos(out,photos)
  const warmup=pages.filter(key=>key!=='404'&&!key.startsWith('guide/')).concat('guide/*')
  const hints=warmup.map(key=>'/'+key+'\n  Link: <'+style+'>; rel=preload; as=style, <'+font+'>; rel=preload; as=font; type="font/woff2"; crossorigin').join('\n')
  await appendFile(join(out,'_headers'),'\n'+hints+'\n')

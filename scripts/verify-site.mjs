@@ -32,7 +32,7 @@ assert.equal(manifest.name,name)
 function checkBrand(content,slug='index'){
  check(content,name)
  check(content,'src="/brand/logo.svg"')
- check(content,'/favicon.svg')
+ check(content,'rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png"')
  check(content,'/apple-touch-icon.png')
  check(content,'property="og:site_name" content="'+name+'"')
  check(content,origin+'/brand/share/'+slug+'.jpg')

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
+import sharp from 'sharp'
 
 const origin='https://jingdiantuijian.com'
 const local=file=>readFile(new URL('../dist/'+file,import.meta.url),'utf8')
@@ -11,17 +12,35 @@ const field=(html,match,where)=>{
 }
 
 export async function verifySearch(base){
+ const checked=new Set()
+ const checkImage=async(url,format,w,h)=>{
+  const path=new URL(url,origin)
+  assert.equal(path.origin,origin)
+  if(checked.has(path.href))return
+  const res=await fetch(base+path.pathname,{redirect:'manual',signal:AbortSignal.timeout(20000)})
+  assert.equal(res.status,200,url)
+  assert.equal(res.headers.get('content-type')?.split(';')[0],'image/'+format,url)
+  assert.doesNotMatch(res.headers.get('x-robots-tag')||'',/noindex|noimageindex|none/i,url)
+  const {width,height,format:actual}=await sharp(Buffer.from(await res.arrayBuffer())).metadata()
+  assert.equal(actual,format,url)
+  assert.equal(width*h,height*w,url+' ratio')
+  if(format==='png')assert.equal(width,192)
+  else assert(width*height>=50000&&(w!==16||width===1200),url)
+  checked.add(path.href)
+ }
  const fetchText=async path=>{
   const res=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(15000)})
   assert.equal(res.status,200,path)
   return res.text()
  }
- const paths=[...(await fetchText('/sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{
+ const sitemap=await fetchText('/sitemap.xml')
+ const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{
   const url=new URL(m[1])
   assert.equal(url.origin,origin)
   return url.pathname
  })
  const titles=new Set(),descriptions=new Set(),searchFiles=new Set()
+ let illustrated=0
  assert(paths.includes('/')&&paths.includes('/guides')&&paths.includes('/experiences'))
  for(const path of paths){
   const html=await fetchText(path)
@@ -40,6 +59,35 @@ export async function verifySearch(base){
   assert((html.match(/<h1[ >]/g)||[]).length===1,path)
   const structured=JSON.parse(field(html,/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g,path))
   assert(structured['@graph'].some(e=>e.description===desc&&e.url===origin+path),path)
+  const favicon=field(html,/<link rel="icon"[^>]*href="([^"]+)"/g,path)
+  assert.equal(favicon,'/brand/icon-192.png')
+  await checkImage(favicon,'png',1,1)
+  assert(html.includes('max-image-preview:large')&&!html.includes('noimageindex'),path)
+  const page=structured['@graph'].find(node=>node['@id']===origin+path+'#webpage')
+  assert(page,path)
+  if(!['/privacy','/disclosure'].includes(path)){
+   const photo=field(html,/<meta property="og:image" content="([^"]+)"/g,path)
+   const lead=page.primaryImageOfPage
+   assert.equal(lead.url,photo,path)
+   assert.deepEqual([lead.width,lead.height],[1200,675])
+   assert.equal(lead.caption,field(html,/<meta property="og:image:alt" content="([^"]+)"/g,path))
+   const source=new URL(photo).pathname.replace(/-16x9\.jpg$/,'')
+   const visible=[...html.matchAll(/<img\b[^>]+>/g)].some(([tag])=>tag.includes('alt="'+lead.caption+'"')&&
+    (tag.includes('src="'+source+'-')||tag.includes('src="'+source+'.webp"')))
+   assert(visible,path+' needs its preview photograph on the page')
+   const article=structured['@graph'].find(node=>node['@type']==='BlogPosting')
+   if(path.startsWith('/guide/'))assert.equal(article.mainEntityOfPage['@id'],page['@id'])
+   const variants=(article||page).image
+   const entry=sitemap.split('<loc>'+origin+path+'</loc>')[1].split('</url>')[0]
+   assert.equal(variants[0],photo)
+   await Promise.all([[16,9],[4,3],[1,1]].map(async([w,h],i)=>{
+    const file=origin+source+'-'+w+'x'+h+'.jpg'
+    assert.equal(variants[i],file,path)
+    assert(entry.includes('<image:loc>'+file+'</image:loc>'),path+' missing '+file)
+    await checkImage(file,'jpeg',w,h)
+   }))
+   illustrated++
+  }else assert(!page.primaryImageOfPage&&!html.includes('property="og:image"'),path)
   for(const cls of ['wrap mast','tabs','filters','storyBar','switcher','wrap letter']){
    if(html.includes('class="'+cls+'"'))assert(html.includes('class="'+cls+'" data-nosnippet'),path+' UI '+cls)
   }
@@ -52,6 +100,7 @@ export async function verifySearch(base){
   if(path==='/')assert.equal(data.guides.flatMap(g=>g.options).length,3)
  }
  assert.equal(searchFiles.size,1)
+ console.log('Verified the favicon and '+(checked.size-1)+' photo files on '+illustrated+' illustrated pages.')
  const index=JSON.parse(await fetchText([...searchFiles][0]))
  assert.deepEqual(Object.keys(index).sort(),paths.filter(p=>p.startsWith('/guide/')).map(p=>p.split('/')[2]).sort())
  const count=s=>Array.from(s).length

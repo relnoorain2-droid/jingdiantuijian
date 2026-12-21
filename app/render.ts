@@ -1,5 +1,6 @@
 import {base,library,settings} from '@/lib/store'
-import {brand,domain,shareCard,paths,toUrl,img,slots,Guide} from '@/lib/site'
+import {brand,domain,shareCard,paths,toUrl,slots,Guide} from '@/lib/site'
+import {photoAlt,primaryPhoto,previewFiles} from '@/lib/preview'
 import credits from '@/lib/credits.json'
 const pages:Record<string,[string,string]>={
  '':['日本、歐洲與紐西蘭自由行攻略','從東京經河口湖到京都、搭火車進瑞士山谷，或在皇后鎮沿湖散步。規劃日本、歐洲與紐西蘭自由行，可逐日查看景點地圖、交通和住宿建議，下載行程表自己修改。'],
@@ -19,10 +20,14 @@ export async function meta(path:string[]){
  const info=Object.hasOwn(pages,key)?pages[key]:null
  const title=(g?.searchTitle||g?.title||info?.[0]||'找不到頁面')+'｜'+brand
  const canonical=origin+'/'+key,description=g?.summary||info?.[1]||''
- const image={url:origin+shareCard(g?.slug),width:1200,height:630,alt:g?.title||brand+'｜自由行路線與景點地圖'}
- return {title,description,alternates:{canonical},openGraph:{title,description,siteName:brand,locale:'zh_TW',alternateLocale:['zh_HK'],type:g?'article':'website',url:canonical,images:[image]},twitter:{card:'summary_large_image',title,description,images:[image.url]},robots:{index:!!g||paths.includes(key),follow:true,'max-image-preview':'large'}}
+ const photo=primaryPhoto(key,g)
+ const image=photo?{url:origin+previewFiles(photo)[0],width:1200,height:675,alt:photoAlt(photo,title)}:undefined
+ return {title,description,photo,alternates:{canonical},
+  openGraph:{title,description,siteName:brand,locale:'zh_TW',alternateLocale:['zh_HK'],type:g?'article':'website',url:canonical,images:image?[image]:[]},
+  twitter:{card:'summary_large_image',title,description,images:[origin+shareCard(g?.slug)]},
+  robots:{index:!!g||paths.includes(key),follow:true,'max-image-preview':'large'}}
 }
-export async function sitePage(path:string[]){
+export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof meta>>){
  const guides=library(),prefs=settings(),origin=await base()
  const guide=matchGuide(path,guides),key=path.join('/'),url=origin+'/'+key
  if(!guide&&!Object.hasOwn(pages,key))throw new Error('Unknown page '+key)
@@ -42,10 +47,21 @@ export async function sitePage(path:string[]){
  else if(prefs.sponsor.url)prefs.sponsor.url="active"
  const publisher={'@type':'Organization','@id':origin+'/#publisher',name:brand,url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/brand/icon-512.png',width:512,height:512}}
  const site={'@type':'WebSite','@id':origin+'/#website',name:brand,alternateName:domain,url:origin+'/',inLanguage:'zh-Hant',publisher:{'@id':publisher['@id']}}
- const doc=guide?{'@type':'BlogPosting',headline:guide.title,image:[...new Set([guide.cover,...guide.days.map(d=>d.photo)])].map(id=>origin+img(id)),description:guide.summary,inLanguage:'zh-Hant',dateModified:guide.date,author:{'@id':publisher['@id']},publisher:{'@id':publisher['@id']},mainEntityOfPage:url,url,isPartOf:{'@id':site['@id']}}:
- {'@type':['destinations','guides','experiences'].includes(key)?'CollectionPage':key==='about'?'AboutPage':key==='collaborate'?'ContactPage':'WebPage',name:pages[key][0],description:pages[key][1],url,isPartOf:{'@id':site['@id']},inLanguage:'zh-Hant'}
+ const lead=metadata.openGraph.images[0]
+ const primaryImageOfPage=lead?{'@type':'ImageObject',url:lead.url,contentUrl:lead.url,
+  width:lead.width,height:lead.height,caption:lead.alt,representativeOfPage:true}:undefined
+ const images=metadata.photo?previewFiles(metadata.photo).map(file=>origin+file):undefined
+ const doc={
+  '@type':['destinations','guides','experiences'].includes(key)?'CollectionPage':key==='about'?'AboutPage':key==='collaborate'?'ContactPage':'WebPage',
+  '@id':url+'#webpage',url,name:guide?.title||pages[key][0],description:metadata.description,
+  isPartOf:{'@id':site['@id']},inLanguage:'zh-Hant',primaryImageOfPage,image:guide?undefined:images,
+  mainEntity:guide?{'@id':url+'#article'}:undefined
+ }
  const graph:object[]=[site,publisher,doc]
  if(guide){
+ graph.push({'@type':'BlogPosting','@id':url+'#article',headline:guide.title,image:images,
+  description:guide.summary,inLanguage:'zh-Hant',dateModified:guide.date,author:{'@id':publisher['@id']},
+  publisher:{'@id':publisher['@id']},mainEntityOfPage:{'@id':doc['@id']},url,isPartOf:{'@id':site['@id']}})
  const crumbs=[['首頁',origin+'/'],['行程攻略',origin+'/guides'],[guide.country+'・'+guide.city,url]]
  graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))})
  }else if(key==='guides'||key==='destinations'){

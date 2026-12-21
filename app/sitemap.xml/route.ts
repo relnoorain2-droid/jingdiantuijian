@@ -1,5 +1,6 @@
 import {library,base} from '@/lib/store'
 import {paths,toUrl,img} from '@/lib/site'
+import {primaryPhoto,previewFiles} from '@/lib/preview'
 export const dynamic='force-dynamic'
 const escapeXML=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 // Change a date only for a substantive edit. Do not stamp every deployment.
@@ -9,13 +10,17 @@ const edited:Record<string,string>={
 }
 export async function GET(){
  const origin=escapeXML(await base()),gs=library()
+ const imageTags=(id?:string,other:string[]=[])=>{
+  const files=new Set([...(id?previewFiles(id):[]),...other.map(photo=>img(photo))])
+  return [...files].map(file=>'<image:image><image:loc>'+origin+escapeXML(file)+'</image:loc></image:image>').join('')
+ }
  const pages=paths.map(p=>{
   const lastmod=edited[p]?'<lastmod>'+edited[p]+'</lastmod>':''
-  return '<url><loc>'+origin+'/'+p+'</loc>'+lastmod+'</url>'
+  return '<url><loc>'+origin+'/'+p+'</loc>'+lastmod+imageTags(primaryPhoto(p))+'</url>'
  })
  const articles=gs.map(g=>{
-  const photos=Array.from(new Set([g.cover,...g.days.map(d=>d.photo),...g.options.map(o=>o.photo)]))
-  return '<url><loc>'+origin+toUrl(g.slug)+'</loc><lastmod>'+g.date+'</lastmod>'+photos.map(id=>'<image:image><image:loc>'+origin+img(id)+'</image:loc></image:image>').join('')+'</url>'
+  const photos=[g.cover,...g.days.map(d=>d.photo),...g.options.map(o=>o.photo)]
+  return '<url><loc>'+origin+toUrl(g.slug)+'</loc><lastmod>'+g.date+'</lastmod>'+imageTags(primaryPhoto('guide/'+g.slug,g),photos)+'</url>'
  })
  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+[...pages,...articles].join('\n')+'\n</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8'}})
 }
