@@ -19,7 +19,7 @@ function Header(){
  <div className="tools"><button onClick={()=>{S(true);M(false)}} aria-label="搜尋"><Search size={23}/></button><span/><a href="/saved" aria-label="我的收藏"><Bookmark fill={saved.length?'currentColor':'none'} size={22}/>{saved.length>0&&<i>{saved.length}</i>}<b>我的收藏</b></a><button className="mobile" onClick={()=>M(!menu)} aria-label="選單" aria-expanded={menu}>{menu?<X/>:<Menu/>}</button></div></div>
  <dialog ref={dialog} className="search" onClose={()=>S(false)} onClick={e=>{if(e.currentTarget===e.target)S(false)}}><div><div className="line"><h2>想去哪裡？</h2><button onClick={()=>S(false)} aria-label="關閉搜尋"><X/></button></div>
  <form action="/search" className="query"><Search/><input ref={input} placeholder="搜尋城市、景點或行程" value={q} onChange={e=>Q(e.target.value)} name="q"/><button>搜尋</button></form>
- <p>{q?'相關攻略':'按目的地找行程'}</p><div className="result">{guides.filter(g=>matches(g,q)).map(g=><a key={g.slug} href={toUrl(g.slug)}><img src={img(g.cover,true)} alt=""/><span>{g.title}</span><ChevronRight size={18}/></a>)}{!guides.some(g=>matches(g,q))&&<p>找不到這段行程。試試城市名，或搜尋附近的車站。</p>}</div></div></dialog></header>
+ <p>{q?'相關攻略':'按目的地找行程'}</p><div className="result">{search&&guides.filter(g=>matches(g,q)).map(g=><a key={g.slug} href={toUrl(g.slug)}><img loading="lazy" src={img(g.cover,true)} alt=""/><span>{g.title}</span><ChevronRight size={18}/></a>)}{!guides.some(g=>matches(g,q))&&<p>找不到這段行程。試試城市名，或搜尋附近的車站。</p>}</div></div></dialog></header>
 }
 function Hero(){
  const {guides}=useSite(),[idx,set]=useState(0),start=useRef(0)
@@ -96,7 +96,7 @@ function Listing({page}:{page:string}){
 }
 function Destinations(){
  const {guides}=useSite()
- return <div className="wrap space"><div className="heading"><h1>探索目的地</h1><p>點選地名，查看當地可以安排幾天、住在哪一區，以及從哪一站出發。</p></div>{[...new Set(guides.map(g=>g.region))].map(r=><section key={r} className="continent"><Section text={r}/><div className="grid">{cities(guides.filter(g=>g.region===r)).map(c=>{const g=guides.find(g=>g.city===c)!;return <a key={c} className="dest photo" href={toUrl(g.slug)}><img src={img(g.cover,true)} alt={g.city}/><div><span>{g.country}</span><h2>{g.city}</h2></div></a>})}</div></section>)}</div>
+ return <div className="wrap space"><div className="heading"><h1>探索目的地</h1><p>點選地名，查看當地可以安排幾天、住在哪一區，以及從哪一站出發。</p></div>{[...new Set(guides.map(g=>g.region))].map(r=><section key={r} className="continent"><Section text={r}/><div className="grid">{cities(guides.filter(g=>g.region===r)).map(c=>{const g=guides.find(g=>g.city===c)!;return <a key={c} className="dest photo" href={toUrl(g.slug)}><img loading="lazy" decoding="async" src={img(g.cover,true)} alt={g.city}/><div><span>{g.country}</span><h2>{g.city}</h2></div></a>})}</div></section>)}</div>
 }
 function RouteMap({g}:{g:Guide}){
  const [idx,I]=useState(0),[show,T]=useState(false),d=g.days[idx],x=d.lon,y=d.lat
@@ -136,7 +136,7 @@ function Extra({page}:{page:string}){
  if(page==='collaborate')return <div className="wrap space partner"><div>
   <h1>合作邀約</h1>
   <p>如果你經營旅宿、帶人走讀街區，或負責推廣一座城市，歡迎把合作想法寄給「{brand}」。</p>
-  <img className="wide" src={img('kyoto0',true)} alt="黃昏的京都"/>
+  <img className="wide" loading="lazy" src={img('kyoto0',true)} alt="黃昏的京都"/>
   <h3>想介紹哪一段旅程？</h3>
   <p>一條從車站就能出發的步道、一間適合早班車旅客的旅店，或一趟有人帶路才能參加的導覽，都可以寫進提案。請附上地點、活動網址、預計日期與預算。</p>
   <p>可洽談目的地專題、行程贊助或體驗邀約。付費合作與招待內容會在文中標示。<a className="textBtn" href="/disclosure">閱讀合作聲明</a></p>
@@ -175,7 +175,7 @@ function Extra({page}:{page:string}){
 }
 export default function Public(props:Props){
  const [saved,A]=useState<string[]>([]),[toast,T]=useState(''),{guides,path}=props,page=path[0]||''
- useEffect(()=>{try{const list=JSON.parse(localStorage.getItem(domain+':saved')||localStorage.getItem('roam:saved')||'[]');if(Array.isArray(list))A(list.filter(k=>guides.some(g=>g.slug===k)))}catch{}},[guides])
+ useEffect(()=>{try{const list=JSON.parse(localStorage.getItem(domain+':saved')||'[]');if(Array.isArray(list))A(list.filter(k=>guides.some(g=>g.slug===k)))}catch{}},[guides])
  useEffect(()=>{if(toast){const id=setTimeout(()=>T(''),2000);return()=>clearTimeout(id)}},[toast])
  function toggle(k:string){const has=saved.includes(k),a=has?saved.filter(x=>x!==k):[...saved,k];A(a);try{localStorage.setItem(domain+':saved',JSON.stringify(a));T(has?'已取消收藏':'已加入我的收藏')}catch{T('目前僅能暫存於此頁面')}}
  return <Context.Provider value={{...props,saved,toggle,notify:T}}><Header/><main>{page==='guide'?<Article g={guides.find(g=>g.slug===path[1])!}/>:page==='destinations'?<Destinations/>:['guides','experiences','saved','search'].includes(page)?<Listing page={page}/>:page?<Extra page={page}/>:<Home/>}</main>

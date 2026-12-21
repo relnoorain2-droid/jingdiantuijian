@@ -1,5 +1,5 @@
 import {renderToString} from 'react-dom/server'
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,writeFile,appendFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {brand,canonicalOrigin,paths} from '@/lib/site'
 import {library} from '@/lib/catalog'
@@ -63,6 +63,9 @@ export async function render(out:string,{style,script}:{style:string,script:stri
   await mkdir(dirname(file),{recursive:true})
   await writeFile(file,'<!doctype html>'+renderToString(doc))
  }
+ const warmup=pages.filter(key=>key!=='404'&&!key.startsWith('guide/')).concat('guide/*')
+ const hints=warmup.map(key=>'/'+key+'\n  Link: <'+style+'>; rel=preload; as=style, </Serif.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin').join('\n')
+ await appendFile(join(out,'_headers'),'\n'+hints+'\n')
  await writeFile(join(out,'sitemap.xml'),await (await sitemap()).text())
  await writeFile(join(out,'robots.txt'),await (await robots()).text())
  console.log('Built '+pages.length+' pages including the error page, sitemap and robots file.')
