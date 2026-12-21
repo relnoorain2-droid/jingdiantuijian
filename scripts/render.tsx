@@ -1,7 +1,7 @@
 import {renderToString} from 'react-dom/server'
 import {mkdir,writeFile,appendFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
-import {brand,canonicalOrigin,itineraryFile,paths} from '@/lib/site'
+import {brand,canonicalOrigin,itineraryFile,paths,searchText} from '@/lib/site'
 import {GET as itinerary} from '@/app/api/plan/route'
 import {library} from '@/lib/catalog'
 import {meta,sitePage} from '@/app/render'
@@ -11,16 +11,17 @@ import Public from '@/app/public'
 import Missing from '@/app/not-found'
 
 const json=(value:unknown)=>JSON.stringify(value).replace(/</g,'\\u003c')
-export async function render(out:string,{style,script,font}:{style:string,script:string,font:string}){
+export async function render(out:string,{style,script,font}:{style:string,script:string,font:string},writeAsset:(ext:string,content:string)=>Promise<string>){
  const guides=library()
+ const searchURL=await writeAsset('json',json(Object.fromEntries(guides.map(g=>[g.slug,searchText(g)]))))
  const pages=[...paths,'saved','search',...guides.map(g=>'guide/'+g.slug),'404']
  for(const key of pages){
   const path=key?key.split('/'):[]
   const page=key==='404'?null:await sitePage(path)
   const m=await meta(path)
   const img=m.openGraph.images[0]
-  const data=page?{s:page.s,path,photos:page.photos}:null
-  const content=page?<Public {...page}/>:<Missing/>
+  const data=page?{s:page.s,path,photos:page.photos,intro:page.intro,guides:page.guides,guide:page.guide,searchURL}:null
+  const content=data?<Public {...data}/>:<Missing/>
   const title=m.title,description=m.description
   const doc=<html lang="zh-Hant"><head>
    <meta charSet="utf-8"/>

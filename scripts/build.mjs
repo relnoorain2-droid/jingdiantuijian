@@ -23,7 +23,7 @@ async function asset(ext,body){
 const assets={font,script:await asset('js',browser.outputFiles[0].contents),style:await asset('css',styles.code)}
 await build({entryPoints:['scripts/render.tsx'],outfile:'.build/render.mjs',bundle:true,platform:'node',format:'esm',packages:'external',define:production})
 const {render}=await import('../.build/render.mjs')
-await render(out,assets)
+await render(out,assets,asset)
 
 await build({
  entryPoints:['worker/index.ts'],outfile:'dist/_worker.js',

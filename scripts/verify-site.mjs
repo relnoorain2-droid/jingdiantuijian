@@ -4,6 +4,7 @@ import {readFileSync,existsSync} from "node:fs"
 const data=file=>JSON.parse(readFileSync(new URL('../lib/'+file+'.json',import.meta.url),'utf8'))
 import {update} from './partner-link.mjs'
 import {verifyPartners} from './verify-partners.mjs'
+import {verifySearch} from './verify-search.mjs'
 const posts=data('seed').filter(g=>g.published)
 const config=data('partners')
 const origin='https://jingdiantuijian.com'
@@ -136,6 +137,7 @@ await fetchPage('/api/manage',{method:'POST'},404)
 const mail=body=>({method:'POST',headers:{origin:base,'Content-Type':'application/json'},body:JSON.stringify(body)})
 await fetchPage('/api/mail',mail({}),400)
 assert(!map.includes('/admin'))
+await verifySearch(base)
 await verifyPartners(base)
 console.log('Public routes, crawler rules, retired paths, '+posts.length+' articles and CSVs, all images, '+count+' tour redirects passed.')
 if(process.argv.includes('--isolated-forms')&&base.endsWith(':8595')){

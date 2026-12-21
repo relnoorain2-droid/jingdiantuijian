@@ -1,6 +1,17 @@
 # 景點推薦 · jingdiantuijian.com
 
-Traditional Chinese travel guides for Taiwan and Hong Kong readers. This repository contains the editorial content, artwork, website and Cloudflare Worker for [景點推薦](https://jingdiantuijian.com).
+[景點推薦](https://jingdiantuijian.com/) 整理日本、歐洲與紐西蘭的自由行路線。每篇都附上每日地圖和可下載的行程表，沿途的車站、步行路段和需要預約的活動可以分開查。
+
+## 出發前先看哪一篇？
+
+- **還在選地點**　從[兩天到七天的行程表](https://jingdiantuijian.com/guides)挑一條路線。用天數篩選，再把適合同行者的景點留下來。
+- **打算搭火車進山**　看[瑞士五日鐵道行程](https://jingdiantuijian.com/guide/swiss-alps)，把走山谷和搭纜車的日子留到看過天氣再決定。
+- **從河口湖換車去京都**　帶上[三島轉車筆記](resources/mishima-transfer.md)，填好巴士下車站、下一班新幹線和車票的改票條件。
+- **已有大致的路線**　在[遊船、導覽與門票](https://jingdiantuijian.com/experiences)查活動時間，再回到當天的地圖，看看會不會繞路。
+
+## Repository
+
+This repository contains the Traditional Chinese travel guides, illustrations, website and Cloudflare Worker.
 
 ## Publishing
 
@@ -21,6 +32,8 @@ In a second terminal run `npm run check -- 8595`. Use `--isolated-forms` only wi
 
 ## Content
 
+- Write each guide’s short search title in `searchTitle` and its page description in `summary`. Keep the full headline in `title`. The other page titles and descriptions are in `app/render.ts`. Update the applicable date in `app/sitemap.xml/route.ts` after substantive changes to a directory or information page. Only interface text should carry `data-nosnippet`.
+- The builder sends a compact card list and only the current article to the browser. The versioned full-text index loads when a reader searches. After publishing, run `node scripts/verify-search.mjs` to compare the live titles, descriptions, canonicals, structured data and search file against your build.
 - Update the itineraries in `lib/seed.json`. Keep slugs and product IDs stable. The seven-day Japan trip reuses six listings from the individual routes through `lib/catalog.ts`. Metadata and page data are assembled in `app/render.ts`, and `scripts/render.tsx` writes static pages at build time.
 - Each activity has a stable `path`, a short action label in `cta` and an itinerary link in `inline`. Choose a distinct path per guide. Retain the ID and the path when changing partners. The Worker resolves `/book/<guide>/<path>` against the guide's products and placements. Legacy `/api/go` addresses still work.
 - Match each route stop to its local place name in `mapQueries`. Day links start at `#day-1`. The old numbered fragments still resolve. Downloads are generated at `/itineraries/<guide>.csv` from the same data as `/api/plan`.
