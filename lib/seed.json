@@ -1,6 +1,7 @@
 [
   {
     "slug": "kyoto",
+    "connection": "到嵐山前，先把集合地點和回程車站存進手機。同行的人若共用一張 eSIM 分享網路，分頭逛竹林和天龍寺前，先約好碰面的時間。",
     "en": "Kyoto",
     "region": "亞洲",
     "country": "日本",
@@ -135,6 +136,7 @@
   },
   {
     "slug": "swiss-alps",
+    "connection": "買歐洲多國 eSIM 前，先在適用國家清單裡找「瑞士」。搭纜車上費爾斯特之前，把下山的末班時間截圖留著。",
     "en": "Swiss Alps",
     "region": "歐洲",
     "country": "瑞士",
@@ -268,6 +270,7 @@
   },
   {
     "slug": "fuji",
+    "connection": "在新宿就先存好河口湖站的乘車處和回程班次。若只在湖邊住一晚，先看看原本的日本上網方案還剩多少流量。",
     "en": "Mount Fuji",
     "region": "亞洲",
     "country": "日本",
@@ -362,6 +365,7 @@
   },
   {
     "slug": "paris",
+    "connection": "羅浮宮和奧賽的預約信容易混在一起。前一晚先按日期整理好票券，連同塞納河遊船的碼頭位置一起存進手機。",
     "en": "Paris",
     "region": "歐洲",
     "country": "法國",
@@ -479,6 +483,7 @@
   },
   {
     "slug": "tokyo",
+    "connection": "淺草站有好幾個出口。出發前把集合點的地圖連結傳給旅伴，也記下出口編號，到了地面再看步行方向。",
     "en": "Tokyo",
     "region": "亞洲",
     "country": "日本",
@@ -601,6 +606,7 @@
   },
   {
     "slug": "venice",
+    "connection": "去彩色島前，先把去程和回程的碼頭名稱各存一份。用手機查船班時，核對目的地和開船方向，再跟著地圖走。",
     "en": "Venice",
     "region": "歐洲",
     "country": "義大利",
@@ -699,6 +705,7 @@
   },
   {
     "slug": "queenstown",
+    "connection": "出發去箭鎮前，先存一張法蘭克頓轉車站的地圖和回程時刻表。若還要去澳洲，另外確認上網方案涵蓋的地區。",
     "en": "Queenstown",
     "region": "大洋洲",
     "country": "紐西蘭",
@@ -811,6 +818,7 @@
   },
   {
     "slug": "japan-7-days",
+    "connection": "東京、河口湖和京都可以共用同一份日本上網方案。挑七天方案時，先確認從何時起算，看看回程去機場時還能不能用。",
     "en": "Japan in seven days",
     "region": "亞洲",
     "country": "日本",

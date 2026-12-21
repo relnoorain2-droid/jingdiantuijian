@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 import {readFileSync,existsSync} from "node:fs"
 const data=file=>JSON.parse(readFileSync(new URL('../lib/'+file+'.json',import.meta.url),'utf8'))
 import {update} from './partner-link.mjs'
+import {verifyPartners} from './verify-partners.mjs'
 const posts=data('seed').filter(g=>g.published)
 const config=data('partners')
 const origin='https://jingdiantuijian.com'
@@ -41,6 +42,9 @@ const [sample,control]=Object.keys(testData.tours)
 update(testData,sample,'https://example.invalid/verified-test')
 assert.equal(testData.tours[sample].history.length,config.tours[sample].history.length+1)
 assert.deepEqual(testData.tours[control],config.tours[control])
+assert.equal(testData.tours[sample].subId,'')
+assert.equal(testData.tours[sample].history.at(-1).subId,config.tours[sample].subId||'')
+assert.throws(()=>update(testData,sample,'https://example.invalid/verified-test','Travelpayouts',undefined,'invalid id'))
 assert.throws(()=>update(testData,sample,'javascript:void(0)'))
 let count=0
 check(map,'<image:loc>')
@@ -119,6 +123,7 @@ await fetchPage('/api/manage',{method:'POST'},404)
 const mail=body=>({method:'POST',headers:{origin:base,'Content-Type':'application/json'},body:JSON.stringify(body)})
 await fetchPage('/api/mail',mail({}),400)
 assert(!map.includes('/admin'))
+await verifyPartners(base)
 console.log('Public routes, crawler rules, retired paths, '+posts.length+' articles and CSVs, all images, '+count+' tour redirects passed.')
 if(process.argv.includes('--isolated-forms')&&base.endsWith(':8595')){
  for(const kind of ['Partner','Subscriber']){

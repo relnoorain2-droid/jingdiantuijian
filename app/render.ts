@@ -26,7 +26,12 @@ export async function sitePage(path:string[]){
  const guides=library(),prefs=settings(),origin=await base()
  const guide=matchGuide(path,guides),key=path.join('/'),url=origin+'/'+key
  if(!guide&&!Object.hasOwn(pages,key))throw new Error('Unknown page '+key)
- prefs.rules=prefs.rules.filter(r=>r.enabled&&guides.some(g=>(Object.hasOwn(slots,r.slot)||g.options.some(o=>o.id===r.slot))&&["*",g.slug,"country:"+g.country,"city:"+g.city].includes(r.scope))).map(r=>({...r,url:''}))
+ // Only expose the labels and identifiers the current page needs.
+ const visible=guide?[guide]:key===''||key==='experiences'?guides:[]
+ prefs.rules=prefs.rules.filter(r=>r.enabled&&visible.some(g=>
+  ((!!guide&&Object.hasOwn(slots,r.slot))||g.options.some(o=>o.id===r.slot))&&
+  ["*",g.slug,"country:"+g.country,"city:"+g.city].includes(r.scope)
+ )).map(({id,slot,scope,caption})=>({id,slot,scope,caption,enabled:true,network:'',url:''}))
  if(!guide||prefs.sponsor.guide!==guide.slug)prefs.sponsor={guide:"",url:"",brand:"",copy:"",until:""}
  else if(prefs.sponsor.url)prefs.sponsor.url="active"
  const publisher={'@type':'Organization','@id':origin+'/#publisher',name:brand,url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/brand/icon-512.png',width:512,height:512}}

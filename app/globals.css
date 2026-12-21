@@ -1,4 +1,9 @@
 @font-face{font-family:Hand;src:url('/Serif.woff2') format('woff2');font-weight:700;font-display:swap}
+.linkNotice{font-size:.925rem;color:var(--note);margin:-6px 0 22px;line-height:1.65}
+.linkNotice a{color:var(--green);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.fact a.serviceLink{display:flex;width:fit-content;max-width:100%;margin-top:9px;font-size:.96rem;line-height:1.65;text-align:left;letter-spacing:0}
+.serviceLink small{font-size:.86rem;font-weight:400;color:var(--note);white-space:nowrap}
+@media print{.linkNotice,.fact a.serviceLink{display:none!important}}
 :root{--ink:#143f39;--orange:#bb4629;--green:#135c51;--note:#54655f;--line:#dde2db;--tone:#f5f5ef;--serif:Hand,'Songti TC','PMingLiU',serif}
 *{box-sizing:border-box}
 body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}

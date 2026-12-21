@@ -6,7 +6,7 @@ import {canonicalOrigin, domain} from '../lib/site'
 import type {Bindings} from './db'
 
 export default {
- async fetch(req:Request, env:Bindings):Promise<Response> {
+ async fetch(req:Request, env:Bindings, ctx:ExecutionContext):Promise<Response> {
   const {pathname,search,hostname,protocol}=new URL(req.url)
   if(hostname==='www.'+domain||(hostname===domain&&protocol==='http:')){
    return Response.redirect(canonicalOrigin+pathname+search,308)
@@ -23,7 +23,7 @@ export default {
    if(pathname!=='/api/plan'&&pathname!=='/api/go')return empty(404)
    if(!['GET','HEAD'].includes(req.method))return empty(405)
    if(pathname==='/api/plan')return plan(req)
-   if(pathname==='/api/go')return go(req,env)
+   if(pathname==='/api/go')return go(req,env,ctx)
    return empty(404)
   }catch{
    return empty(503)
