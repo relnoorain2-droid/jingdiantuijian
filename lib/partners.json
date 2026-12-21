@@ -1,0 +1,290 @@
+{
+  "tours": {
+    "kyoto-gion": {
+      "title": "Gion private walking tour",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/140609-kyoto-city-gion-old-town-private-guided-half-day-tour/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "hozugawa-boat": {
+      "title": "Hozugawa river boat",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/74947-kyoto-arashiyama-hozugawa-river-boat-ride/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "fushimi-walk": {
+      "title": "Fushimi Inari twilight walk",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/176940-fushimi-inari-twilight-walking-tour/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "first-cable-car": {
+      "title": "First cable car return",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/21604-mt-first-cable-car-grindelwald-interlaken/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "lucerne-interlaken": {
+      "title": "Lucerne to Interlaken Express",
+      "provider": "官方網站",
+      "original": "https://www.zentralbahn.ch/en/experience/leisure/luzern-interlaken-express",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "fuji-day-trip": {
+      "title": "Mt Fuji day trip from Tokyo",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/166080-mt-fuji-1-day-tour-lake-kawaguchiko-sightseeing/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "kawaguchiko-bus": {
+      "title": "Shinjuku to Lake Kawaguchi bus",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/japan-bus/shinjuku-group/kawaguchiko-group/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "seine-cruise": {
+      "title": "Seine river cruise",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/256002-bateaux-parisiens-1-hour-sightseeing-cruise-from-eiffel-tower/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "eiffel-tower": {
+      "title": "Eiffel Tower observation deck",
+      "provider": "官方網站",
+      "original": "https://www.toureiffel.paris/en/rates-opening-times",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "louvre": {
+      "title": "Louvre timed entry",
+      "provider": "官方網站",
+      "original": "https://www.louvre.fr/en/visit/hours-admission",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "asakusa-ueno": {
+      "title": "Asakusa and Ueno walk",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/175169-explore-tokyo-s-history-on-foot-asakusa-kappabashi-ueno/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "tokyo-private": {
+      "title": "Private Tokyo walk",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/tokyo-l193/tokyo-private-walking-tour-with-fresh-eyes-local-hearts-t1101082/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "tokyo-skytree": {
+      "title": "Tokyo Skytree observatory",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/41352-tokyo-skytree/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "odaiba-boat": {
+      "title": "Asakusa to Odaiba water bus",
+      "provider": "官方網站",
+      "original": "https://www.suijobus.co.jp/en/price/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "original": "https://www.suijobus.co.jp/en/qa/",
+          "provider": "官方網站"
+        }
+      ]
+    },
+    "venice-gondola": {
+      "title": "Grand Canal shared gondola",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/3682-gondola-ride-venice/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "murano-burano": {
+      "title": "Murano and Burano private tour",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/223725-murano-burano-half-day-private-tour-with-glassblowing/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "queenstown-gondola": {
+      "title": "Skyline gondola and luge",
+      "provider": "官方網站",
+      "original": "https://queenstown.skyline.co.nz/pricing-and-packages/pricing-queenstown-luge/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "original": "https://www.klook.com/zh-TW/destination/p60270743-skyline-queenstown/",
+          "provider": "Klook"
+        }
+      ]
+    },
+    "gion-tea": {
+      "title": "Gion kimono and tea ceremony",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/233020-kimono-tea-ceremony-experience-at-kyoto-orizuruya-gion/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "nishiki-tasting": {
+      "title": "Nishiki Market food walk",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/101255-kyoto-city-nishiki-market-half-day-food-tour/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "jungfraujoch": {
+      "title": "Jungfraujoch return ticket",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/84853-jungfraujoch-top-europe-train-ticket-interlaken/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "lucerne-yacht": {
+      "title": "Lake Lucerne panoramic yacht",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/112057-lucerne-panorama-yacht-saphir-sightseeing-cruise/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "kawaguchi-cruise": {
+      "title": "Lake Kawaguchi sightseeing boat",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/93182-lake-kawaguchi-sightseeing-boat-appare-admission-ticket-yamanashi/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "music-forest": {
+      "title": "Kawaguchiko Music Forest Museum",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/85583-kawaguchiko-music-forest-museum-admission-admission-yamanashi/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "asakusa-rickshaw": {
+      "title": "Asakusa rickshaw ride",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/1033-asakusa-rickshaw-tour-tokyo/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "tokyo-museum": {
+      "title": "Tokyo National Museum",
+      "provider": "官方網站",
+      "original": "https://www.tnm.jp/modules/r_free_page/index.php?id=113l&lang=en",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "orsay": {
+      "title": "Musée d’Orsay admission",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/95591-orsay-museum-paris/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "montmartre": {
+      "title": "Montmartre small-group walking tour",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/171232-montmartre-walking-tour-in-paris/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "doges-palace": {
+      "title": "Doge’s Palace admission",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/83886-doges-palace-admission-in-venice/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "venice-walk": {
+      "title": "Venice express walking tour",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/120376-venice-express-walking-tour/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "earnslaw": {
+      "title": "TSS Earnslaw lake cruise",
+      "provider": "官方網站",
+      "original": "https://www.realnz.com/en/experiences/day-cruises/tss-earnslaw-lake-cruises/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "shotover": {
+      "title": "Shotover Jet canyon ride",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/2176-shotover-jet-trip-queenstown/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "arrowtown-wanaka": {
+      "title": "Arrowtown and Wānaka tour",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/73183-arrowtow-wanaka-6-hour-highlights-tour-queenstown/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    },
+    "milford": {
+      "title": "Milford Sound day trip and cruise",
+      "provider": "Klook",
+      "original": "https://www.klook.com/zh-TW/activity/4487-milford-sound-day-tour-cruise-queenstown/",
+      "network": "Travelpayouts",
+      "affiliate": "",
+      "history": []
+    }
+  },
+  "placements": [],
+  "sponsor": {
+    "guide": "",
+    "brand": "",
+    "copy": "",
+    "url": "",
+    "until": ""
+  },
+  "adsense": "",
+  "ads": false
+}

@@ -1,0 +1,24 @@
+{
+  "name": "jingdiantuijian",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jingdiantuijian",
+      "database_id": "e3e7f1e9-65f9-4385-a0d0-db659793996c",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

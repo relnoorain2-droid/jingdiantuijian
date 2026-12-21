@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.wrangler/
+.build/
+.env*
+.dev.vars*
+*.tsbuildinfo
+*.log
+*.sqlite*
+*.pem
+.DS_Store
+Thumbs.db

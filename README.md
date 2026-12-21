@@ -1,0 +1,28 @@
+# 景點推薦 · jingdiantuijian.com
+
+Traditional Chinese travel guides for Taiwan and Hong Kong readers. This repository contains the editorial content, artwork, website and Cloudflare Worker for [景點推薦](https://jingdiantuijian.com).
+
+## Publishing
+
+The production branch is `main`. Cloudflare Workers Builds uses the repository root, `npm run build` and `npx wrangler deploy` with the committed lockfile. The HTML, sitemap, robots file, images and content-hashed JavaScript and CSS are served as static assets. Only the API uses the Worker for a matching public route. Cloudflare D1 provides the `DB` binding. Apply schema changes separately before releasing code that depends on them. Run `npx wrangler d1 migrations apply DB --remote` from an authorized session for the correct account. Initial table creation is idempotent.
+
+## Local checks
+
+Use Node 22.13+ or 24. From the repository root run
+
+```sh
+npm ci
+npm run build
+npm run db:local
+npm run dev -- --port 8594
+```
+
+In a second terminal run `npm run check -- 8594`. Use `--isolated-forms` only with an isolated local database on port 8594. The verifier checks the public routes, structured data, images, sitemap, branding, downloadable itineraries and all partner redirects without opening bookings.
+
+## Content
+
+- Update the itineraries in `lib/seed.json`. Keep slugs and product IDs stable. The cross-country trip reuses six listings from the individual routes through `lib/catalog.ts`. Metadata and page data are assembled in `app/render.ts`, and `scripts/render.tsx` writes static pages at build time.
+- The header and footer share `public/brand/logo.svg`. The icon set and individual 1200 × 630 social cards live alongside it. Supply one matching card per new guide, plus small and full WebP versions of each photo. Keep the actual source and credit in `lib/credits.json`. The photographs are credited on the About page. Noto Serif TC is distributed with its license in `public/OFL.txt`.
+- Product configuration lives in `lib/partners.json`. Use `node scripts/partner-link.mjs list` to check the product IDs. Use `node scripts/partner-link.mjs set PRODUCT_ID "APPROVED_HTTPS_URL" "Travelpayouts"` for a matching partner URL, or `node scripts/partner-link.mjs clear PRODUCT_ID` to restore the provider address. Review the stored link history before publishing changes. Keep all secrets and personal information out of this repository.
+- The contact form is at `/collaborate`. Enquiries and newsletter opt-ins are stored in the D1 mail table. Only authorized database access can read them. Optional enquiry notifications use server-side `CONTACT_FROM`, `CONTACT_TO` and `RESEND_API_KEY` settings. Newsletter delivery is separate. Verify consent and the sender before mailing.
+- Partner placement changes, sponsorship renewals and expirations require a rebuild. Confirm every paid link and its disclosure. AdSense is disabled by default.
