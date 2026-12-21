@@ -23,7 +23,15 @@
         "body": "清水寺早上六點開門。想避開旅行團，可先去本堂看舞台外的樹梢，再沿清水坂往三年坂走。太早到，沿路店家還沒開，剛好把早餐留到下坡後。\n午餐後經二年坂慢慢走向八坂神社。若還有腳力，傍晚再到祇園，沿公共道路看町家屋簷和門口的暖簾。遇到私人巷道或禁止攝影的標誌，就換一條路。",
         "tip": "建議預留半天。寺院關門時間隨季節改變，夜間特別參拜要另查日期。",
         "lat": 34.99486,
-        "lon": 135.785
+        "lon": 135.785,
+        "tipTitle": "開門時間",
+        "mapQueries": [
+          "清水寺 京都市東山区",
+          "産寧坂 京都市東山区",
+          "二寧坂 京都市東山区",
+          "八坂神社 京都市東山区",
+          "祇園町 京都市東山区"
+        ]
       },
       {
         "name": "嵐山竹林與渡月橋，選一段河岸散步",
@@ -32,7 +40,14 @@
         "body": "搭車到嵯峨嵐山站，先往竹林小徑走。想坐下看庭園，可把天龍寺排在午餐前。午後別急著過橋，先沿河岸往上游走一小段，回頭能把渡月橋和山坡一起拍進畫面。\n想搭保津川遊船，就反過來從龜岡出發，抵達嵐山後再吃午餐。遊船和竹林都想玩，當天就別再塞進金閣寺。",
         "tip": "兩種走法擇一。下雨後先查船班，遇到停航，改走竹林與河岸。",
         "lat": 35.017,
-        "lon": 135.671
+        "lon": 135.671,
+        "tipTitle": "雨後船班",
+        "mapQueries": [
+          "JR 嵯峨嵐山駅 京都",
+          "嵐山 竹林の小径 京都",
+          "天龍寺 京都 嵐山",
+          "渡月橋 京都 嵐山"
+        ]
       },
       {
         "name": "伏見稻荷，鳥居之間走多遠才剛好？",
@@ -41,7 +56,15 @@
         "body": "從京都站搭 JR 奈良線，在稻荷站下車。穿過大鳥居、樓門和本殿，才是熟悉的千本鳥居。同行有長輩，走到奧社奉拜所就能折返，不必為了攻頂把一整天都耗在石階上。\n想再多走一段，可以向四辻前進，從山腰看京都市區。回到山腳後再找間店吃稻荷壽司，下午留給咖啡店或旅館休息。",
         "tip": "短線建議留 1 至 2 小時。把日落和回程時間一起考慮，沿途不要停在鳥居中央拍照。",
         "lat": 34.96714,
-        "lon": 135.77267
+        "lon": 135.77267,
+        "tipTitle": "折返點",
+        "mapQueries": [
+          "京都駅 京都",
+          "JR 稲荷駅 伏見区 京都",
+          "伏見稲荷大社 京都",
+          "千本鳥居 伏見稲荷大社 京都",
+          "奥社奉拝所 伏見稲荷大社 京都"
+        ]
       },
       {
         "name": "錦市場的午餐，鴨川旁的最後一站",
@@ -50,7 +73,14 @@
         "body": "從錦市場西側慢慢往東走，先看一輪再決定午餐。想買伴手禮，常溫的茶葉、昆布或米菓比需要冷藏的食物方便，帶回家之前也要確認入境規定。\n走到寺町通後轉往四條大橋，找一段河岸坐下來。若下午要搭車離開，這天不安排遠郊景點，回住宿處拿行李也比較從容。",
         "tip": "各攤位公休不同，不宜把早餐排得太早。雨天可把時間留給有遮棚的商店街。",
         "lat": 35.005,
-        "lon": 135.7648
+        "lon": 135.7648,
+        "tipTitle": "逛市場",
+        "mapQueries": [
+          "錦市場 京都",
+          "寺町京極商店街 京都",
+          "四条大橋 京都",
+          "鴨川 四条大橋 京都"
+        ]
       }
     ],
     "links": [
@@ -59,20 +89,24 @@
         "url": "https://www.kiyomizudera.or.jp/en/location/"
       },
       {
-        "label": "京都市東山步行路線",
-        "url": "https://kyoto.travel/en/travel-inspiration/how-to-avoid-the-crowds-while-accessing-kiyomizu-temple-and-higashiyama-areas/"
+        "label": "清水寺與東山的步行路線",
+        "url": "https://kyoto.travel/tw/travel-inspiration/how-to-avoid-the-crowds-while-accessing-kiyomizu-temple-and-higashiyama-areas/"
       },
       {
-        "label": "嵐山觀光資訊",
-        "url": "https://www.kyoto.travel/en/areas/saga-arashiyama/"
+        "label": "嵯峨與嵐山地圖",
+        "url": "https://kyoto.travel/tw/areas/saga-arashiyama/"
       },
       {
-        "label": "伏見交通",
-        "url": "https://www.kyoto.travel/en/getting-around/comfortable-access-to-fushimi-fushimi-inari-taisha-shrine/"
+        "label": "保津川遊船時刻表（日文）",
+        "url": "https://www.hozugawakudari.jp/service/timetable"
       },
       {
-        "label": "錦市場",
-        "url": "https://kyoto.travel/en/destinations/kyoto-nishiki-food-market/"
+        "label": "伏見稻荷大社交通",
+        "url": "https://kyoto.travel/tw/getting-around/comfortable-access-to-fushimi-fushimi-inari-taisha-shrine/"
+      },
+      {
+        "label": "錦市場店家資訊",
+        "url": "https://kyoto.travel/tw/destinations/kyoto-nishiki-food-market/"
       }
     ],
     "options": [
@@ -80,31 +114,40 @@
         "name": "祇園町家與老街私人導覽",
         "photo": "kyoto4",
         "length": "約 3 小時",
-        "detail": "適合想聽老街故事的同行旅伴。預約前確認導覽語言、集合點與每團人數。",
+        "detail": "對町家門口的簾子和屋簷下的小擺設有興趣，可以把祇園這一段交給導遊。同行的人多，記得核對每團人數上限。",
         "kind": "導覽",
         "provider": "Klook",
         "day": 1,
-        "id": "kyoto-gion"
+        "id": "kyoto-gion",
+        "path": "gion-walk",
+        "cta": "查私人導覽時段",
+        "inline": "祇園老街散步，選導覽語言和出發時間"
       },
       {
         "name": "保津川遊船到嵐山",
         "photo": "arashiyama11",
         "length": "約 2 小時",
-        "detail": "從龜岡順流而下，需自行前往集合處。水位與天氣會影響出航，先確認當日公告。",
+        "detail": "船從龜岡出發，順流到嵐山。買票時別把下船的地方當成集合點。前一天下過大雨，出門前再看一次航行公告。",
         "kind": "遊船",
         "provider": "Klook",
         "day": 2,
-        "id": "hozugawa-boat"
+        "id": "hozugawa-boat",
+        "path": "hozugawa-boat",
+        "cta": "查遊船班次",
+        "inline": "想從水上進嵐山，先查龜岡的遊船班次"
       },
       {
         "name": "伏見稻荷暮色散步",
         "photo": "kyoto12",
         "length": "傍晚出發",
-        "detail": "跟著導遊走過鳥居。留意最低成團人數、集合時間和夜間步行路線。",
+        "detail": "清晨想多睡一點，可以改在傍晚走鳥居。問清楚隊伍在哪裡折返、散團後怎麼回車站，再安排晚餐。",
         "kind": "導覽",
         "provider": "Klook",
         "day": 3,
-        "id": "fushimi-walk"
+        "id": "fushimi-walk",
+        "path": "fushimi-inari",
+        "cta": "看暮色導覽場次",
+        "inline": "傍晚再走千本鳥居，查伏見稻荷導覽場次"
       },
       {
         "id": "gion-tea",
@@ -114,7 +157,10 @@
         "photo": "tea-ceremony3",
         "day": 1,
         "detail": "從清水寺下坡走到祇園，午後剛好坐下來喝一碗茶。預留更衣時間，想穿和服外拍的話，先確認方案是否容許外出。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "gion-tea",
+        "cta": "選茶道場次",
+        "inline": "穿和服喝抹茶，選一場祇園茶席"
       },
       {
         "id": "nishiki-tasting",
@@ -124,7 +170,10 @@
         "photo": "nishiki-market0",
         "day": 4,
         "detail": "把這一段當成午餐。跟著導遊從市場攤位吃到小店，預約前確認試吃項目與語言，有忌口也要先問店家。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "nishiki-market",
+        "cta": "看試吃行程",
+        "inline": "錦市場跟著導遊吃，看看沿途會停哪幾攤"
       }
     ],
     "aliases": "kyoto japan 京都 清水寺 京都自由行 關西 紅葉 賞楓",
@@ -132,7 +181,11 @@
     "published": true,
     "summary": "清水寺與祇園的早晨、嵐山竹林與遊船，怎麼錯開人潮？安排京都四天三夜的步行路線、交通、住宿區域和錦市場午餐。",
     "question": "雨天怎麼調整？",
-    "answer": "把嵐山遊船留給天氣穩定的一天。下雨時可把原本第四天的錦市場和寺町通搬到上午，下午在祇園體驗茶道。"
+    "answer": "把嵐山遊船留給天氣穩定的一天。下雨時可把原本第四天的錦市場和寺町通搬到上午，下午在祇園體驗茶道。",
+    "optionsTitle": "祇園茶席、保津川遊船與老街導覽",
+    "optionsNote": "第一天下午想聽町家的故事，可以跟著導遊走祇園。若上午在東山走累了，不妨只訂一場茶席，坐下來歇歇腳。",
+    "sourceTitle": "京都交通與開門時間",
+    "sourceNote": "清水寺早上六點就開門，錦市場的攤位卻各有作息。要從龜岡搭船到嵐山，出發前也看一下船班。"
   },
   {
     "slug": "swiss-alps",
@@ -154,11 +207,18 @@
       {
         "name": "琉森，跟著羅伊斯河認識老城",
         "photo": "lucerne1",
-        "route": "琉森車站｜卡貝爾橋｜老城區｜湖畔碼頭",
-        "body": "放好行李，從車站往河邊走。先在橋外看水塔與木橋，再走進長廊，抬頭找屋頂下的三角畫板。午後穿過老城廣場，沿另一座橋回來，剛好走成一圈。",
+        "route": "琉森車站｜卡貝爾橋｜琉森老城｜琉森湖七號碼頭",
+        "body": "放好行李，從車站往河邊走。先在橋外看水塔與木橋，再走進長廊，抬頭找屋頂下的三角畫板。午後穿過老城廣場，沿另一座橋回來，剛好走成一圈。 想坐全景遊艇，沿湖找 Schweizerhofquai 的七號碼頭，出發前再對照船票上的集合處。",
         "tip": "先用兩小時適應步調。若到得晚，把湖邊散步留到隔天上車前。",
         "lat": 47.0517,
-        "lon": 8.3076
+        "lon": 8.3076,
+        "tipTitle": "晚到琉森",
+        "mapQueries": [
+          "Luzern Bahnhof, Luzern, Schweiz",
+          "Kapellbrücke, Luzern, Schweiz",
+          "Altstadt Luzern, Schweiz",
+          "Luzern Schiffstation Steg 7, Schweizerhofquai, Luzern"
+        ]
       },
       {
         "name": "沿著湖岸，往因特拉肯出發",
@@ -167,7 +227,14 @@
         "body": "搭乘琉森至因特拉肯快車，順著行車方向找右側的窗邊座位。手機先收起來一會兒，留意列車如何從山坡轉進湖邊。抵達後先入住，再沿阿勒河散步。",
         "tip": "帶大行李先安排置放空間。出發前看鐵路公告，確認有沒有替代巴士。",
         "lat": 46.6907,
-        "lon": 7.869
+        "lon": 7.869,
+        "tipTitle": "帶大行李",
+        "mapQueries": [
+          "Luzern Bahnhof, Luzern, Schweiz",
+          "Brünig-Hasliberg Bahnhof, Schweiz",
+          "Brienz Bahnhof, Bern, Schweiz",
+          "Interlaken Ost, Schweiz"
+        ]
       },
       {
         "name": "勞特布龍嫩，往瀑布走去",
@@ -176,25 +243,43 @@
         "body": "出站後沿村道往教堂方向走。近看瀑布之前先在村口回望，木屋、農田和兩側岩壁會一起入鏡。瀑布上方步道若關閉，在谷底也能看到水霧被風吹散的樣子。",
         "tip": "建議留半天，不穿越私人草地。冬季和雨後要先確認步道狀態。",
         "lat": 46.589,
-        "lon": 7.905
+        "lon": 7.905,
+        "tipTitle": "步道狀況",
+        "mapQueries": [
+          "Lauterbrunnen Bahnhof, Schweiz",
+          "Reformierte Kirche Lauterbrunnen, Schweiz",
+          "Staubbachfall, Lauterbrunnen, Schweiz"
+        ]
       },
       {
         "name": "格林德瓦，搭纜車看群峰",
         "photo": "grindelwald2",
-        "route": "格林德瓦車站｜費爾斯特纜車站｜山頂觀景步道",
+        "route": "格林德瓦車站｜費爾斯特纜車站｜First 懸崖步道",
         "body": "早上先看山頂即時影像，天晴才上山。由格林德瓦村內前往纜車站，抵達山頂後，選擇懸崖步道或在餐廳露台看群峰。畏高的旅伴可以留在纜車站附近會合。",
         "tip": "預留 3 至 5 小時。先記下末班下山纜車和維修日期，活動票另計。",
         "lat": 46.6602,
-        "lon": 8.0544
+        "lon": 8.0544,
+        "tipTitle": "下山時間",
+        "mapQueries": [
+          "Bahnhof Grindelwald, Schweiz",
+          "Firstbahn Talstation, Grindelwald, Schweiz",
+          "First Cliff Walk, Grindelwald, Schweiz"
+        ]
       },
       {
         "name": "把最後半天留在湖邊",
         "photo": "interlaken12",
-        "route": "因特拉肯東站｜湖畔散步｜回程列車",
+        "route": "因特拉肯東站｜布里恩茨車站｜布里恩茨湖畔",
         "body": "搭車離開前，依剩餘時間挑一個湖邊小鎮。時間充足可回到布里恩茨，沿湖散步吃午餐。如果下午還要轉車去機場，就在東站附近喝杯咖啡，給轉車多留一班的餘裕。",
-        "tip": "將最貴、最看天氣的活動放在中間兩天，今天保留彈性。",
+        "tip": "從布里恩茨回程，記得把取行李那一趟也算進去。寄放在因特拉肯東站的行李，得先回去拿。",
         "lat": 46.755,
-        "lon": 8.038
+        "lon": 8.038,
+        "tipTitle": "寄放行李",
+        "mapQueries": [
+          "Interlaken Ost, Schweiz",
+          "Brienz Bahnhof, Bern, Schweiz",
+          "Seepromenade, Brienz, Bern, Schweiz"
+        ]
       }
     ],
     "links": [
@@ -217,6 +302,10 @@
       {
         "label": "瑞士鐵路時刻表說明",
         "url": "https://www.sbb.ch/en/help-and-contact/products-services/timetable.html"
+      },
+      {
+        "label": "布里恩茨湖畔散步",
+        "url": "https://www.myswitzerland.com/en-us/destinations/brienz/"
       }
     ],
     "options": [
@@ -228,7 +317,10 @@
         "kind": "門票",
         "provider": "Klook",
         "day": 4,
-        "id": "first-cable-car"
+        "id": "first-cable-car",
+        "path": "first-cable-car",
+        "cta": "查纜車來回票",
+        "inline": "搭纜車去費爾斯特，核對通票折扣"
       },
       {
         "name": "琉森至因特拉肯景觀列車",
@@ -238,7 +330,10 @@
         "kind": "交通",
         "provider": "官方網站",
         "day": 2,
-        "id": "lucerne-interlaken"
+        "id": "lucerne-interlaken",
+        "path": "lucerne-interlaken",
+        "cta": "看列車與訂位資訊",
+        "inline": "琉森往因特拉肯，查景觀列車的訂位方式"
       },
       {
         "id": "jungfraujoch",
@@ -248,7 +343,10 @@
         "photo": "jungfraujoch3",
         "day": 4,
         "detail": "想往雪地走，可把費爾斯特換成少女峰。先選對出發站，再比對艾格快線、登山火車與持有的交通票券，別重複買同一段。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "jungfraujoch",
+        "cta": "比較登山車票",
+        "inline": "改去少女峰，從出發站開始選車票"
       },
       {
         "id": "lucerne-yacht",
@@ -257,8 +355,11 @@
         "length": "約 1 小時",
         "photo": "lake-lucerne5",
         "day": 1,
-        "detail": "從老城走回湖邊，換個角度看琉森的屋頂和湖岸山坡。留意遊艇的出發碼頭，一般交通船和全景遊艇的票種不同。",
-        "provider": "Klook"
+        "detail": "遊艇從琉森老城這側出發。走到湖邊找七號碼頭，再對照船名 Saphir。若拿的是一般交通船票，先問清楚能不能用。",
+        "provider": "Klook",
+        "path": "lucerne-cruise",
+        "cta": "選遊艇出航時間",
+        "inline": "從老城走回碼頭，搭一小時的琉森湖遊艇"
       }
     ],
     "aliases": "switzerland switzerland swiss luzern grindelwald interlaken 瑞士 琉森 盧森 少女峰 鐵路 纜車",
@@ -266,7 +367,11 @@
     "published": true,
     "summary": "從琉森搭景觀列車前往因特拉肯，再走進勞特布龍嫩與格林德瓦。比較少女峰和費爾斯特兩條上山路線，安排五日鐵路自由行。",
     "question": "少女峰和費爾斯特要排在同一天嗎？",
-    "answer": "先選一座。想走短程觀景步道，費爾斯特比較容易安排。想體驗高山鐵路和雪景，改搭車上少女峰。先看山頂實況，再決定山上和山谷兩天的先後。"
+    "answer": "先選一座。想走短程觀景步道，費爾斯特比較容易安排。想體驗高山鐵路和雪景，改搭車上少女峰。先看山頂實況，再決定山上和山谷兩天的先後。",
+    "optionsTitle": "兩條上山路線，選一條就好",
+    "optionsNote": "琉森的船票和山上的車票分開看。第四天若選了少女峰，就把費爾斯特纜車留給下一趟。",
+    "sourceTitle": "上山前查列車和步道",
+    "sourceNote": "先核對出發站，再看山頂步道是否開放。遇上維修，還可以把這天和瀑布那天對調。"
   },
   {
     "slug": "fuji",
@@ -288,11 +393,17 @@
       {
         "name": "從車站到北岸，留時間等一片晴天",
         "photo": "kawaguchiko2",
-        "route": "河口湖站｜大石公園｜河口湖北岸",
-        "body": "抵達後先寄行李，從站前搭紅線周遊巴士前往大石公園。湖邊有長長的步道，先沿岸走一段，找能避開遊客的角度。只想看山，不必特地買票上高處。\n下午若雲層散開，沿湖慢慢走回巴士站。遇到雨天改找一間面湖的咖啡店，把拍照留給隔天。",
+        "route": "河口湖站｜大石公園｜河口湖自然生活館",
+        "body": "抵達後先寄行李，從站前搭紅線周遊巴士前往大石公園。湖邊有長長的步道，先沿岸走一段，找能避開遊客的角度。只想看山，不必特地買票上高處。\n雲層還沒散，可以到公園旁的河口湖自然生活館吃點東西。走回站牌前再望一眼湖面，山頂有時只露臉幾分鐘。",
         "tip": "先拍下回程巴士時刻表。最後一班車前預留排隊時間，別等天黑才找站牌。",
         "lat": 35.5231,
-        "lon": 138.7464
+        "lon": 138.7464,
+        "tipTitle": "回程巴士",
+        "mapQueries": [
+          "河口湖駅 山梨県",
+          "大石公園 富士河口湖町 山梨県",
+          "河口湖自然生活館 山梨県"
+        ]
       },
       {
         "name": "下吉田，爬上五重塔旁的觀景台",
@@ -301,17 +412,32 @@
         "body": "早上搭電車到下吉田，從車站跟隨指標往新倉山淺間公園。通過神社後還要上坡，建議只帶小背包。到觀景台時，把五重塔放在畫面一側，留出山與城市的距離。\n遇上櫻花季可能需要排隊，若時間不夠，停在神社附近也有不錯的視角。下午回河口湖站領行李，搭預訂的車回東京。",
         "tip": "預留 2 至 3 小時。拍照請站在人行道與指定區域，別走進馬路或住家。",
         "lat": 35.5013,
-        "lon": 138.8014
+        "lon": 138.8014,
+        "tipTitle": "觀景台",
+        "mapQueries": [
+          "河口湖駅 山梨県",
+          "下吉田駅 富士吉田市",
+          "新倉山浅間公園 富士吉田市",
+          "忠霊塔 新倉山浅間公園 富士吉田市"
+        ]
       }
     ],
     "links": [
       {
-        "label": "富士急巴士路線",
-        "url": "https://bus.fujikyu.co.jp/en/column/fuji-modelcourse.html"
+        "label": "新宿往河口湖的高速巴士",
+        "url": "https://fuji.highwaybus.com/zh-hant/kawaguchiko/"
       },
       {
-        "label": "日本觀光局山梨指南",
-        "url": "https://www.japan.travel/en/uk/inspiration/a-crash-course-to-yamanashi-prefecture-the-home-of-the-mountains/"
+        "label": "河口湖周遊巴士路線與班次（日文）",
+        "url": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
+      },
+      {
+        "label": "大石公園與自然生活館（日文）",
+        "url": "https://fujisan.ne.jp/sightseeing/1652/"
+      },
+      {
+        "label": "山梨縣富士五湖指南",
+        "url": "https://www.yamanashi-kankou.jp/chinese_t/chinese_t003.html"
       }
     ],
     "options": [
@@ -319,11 +445,14 @@
         "name": "東京出發富士山一日遊",
         "photo": "kawaguchiko1",
         "length": "一日來回",
-        "detail": "不想換車可選巴士團。先確認出發點和景點停留時間，能否見到山頂仍看天氣。",
+        "detail": "只有一天，又不想一路搬行李，可以從東京跟團往返。看看每一站能停多久，尤其是最想拍富士山的湖畔。",
         "kind": "導覽",
         "provider": "Klook",
         "day": 0,
-        "id": "fuji-day-trip"
+        "id": "fuji-day-trip",
+        "path": "fuji-day-trip",
+        "cta": "看東京出發路線",
+        "inline": "從東京當天往返富士山"
       },
       {
         "name": "新宿至河口湖高速巴士",
@@ -333,7 +462,10 @@
         "kind": "交通",
         "provider": "Klook",
         "day": 1,
-        "id": "kawaguchiko-bus"
+        "id": "kawaguchiko-bus",
+        "path": "shinjuku-bus",
+        "cta": "查高速巴士班次",
+        "inline": "新宿到河口湖，按出發時間找直達車"
       },
       {
         "id": "kawaguchi-cruise",
@@ -343,7 +475,10 @@
         "photo": "kawaguchi-lake2",
         "day": 1,
         "detail": "早上先看山頂雲量，再決定要不要到船埠。單買船票和含纜車的套票行程長短不同，湖面風大時記得先查營運消息。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "appare-cruise",
+        "cta": "查天晴號船票",
+        "inline": "從湖面看富士山，查「天晴」遊覽船票"
       },
       {
         "id": "music-forest",
@@ -353,7 +488,10 @@
         "photo": "kawaguchi-lake0",
         "day": 1,
         "detail": "北岸雲厚、看不清富士山時，可以改聽自動演奏樂器。入館先看當天節目表，挑好一場，再用空檔逛庭園。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "music-forest",
+        "cta": "看音樂森林門票",
+        "inline": "遇上雨天，看看音樂森林美術館的門票"
       }
     ],
     "aliases": "fuji japan 河口湖 富士山 櫻花 日本 東京 山梨",
@@ -361,7 +499,11 @@
     "published": true,
     "summary": "從新宿出發，兩天走訪河口湖、大石公園和新倉山淺間公園。比較一日團和過夜的差別，安排巴士、遊船與拍攝富士山的時段。",
     "question": "要不要在河口湖住一晚？",
-    "answer": "只想看一兩個景點，可以從東京當天往返。若想拍清晨的富士山，住一晚就能多一次等雲散的機會，也不用把北岸和五重塔擠進同一個下午。"
+    "answer": "只想看一兩個景點，可以從東京當天往返。若想拍清晨的富士山，住一晚就能多一次等雲散的機會，也不用把北岸和五重塔擠進同一個下午。",
+    "optionsTitle": "住一晚，還是跟車當天來回？",
+    "optionsNote": "自己搭巴士，可以多留一晚等富士山露面。若只有一天，先看東京出發的一日團會在哪裡停車。",
+    "sourceTitle": "河口湖站出發的巴士",
+    "sourceNote": "查往大石公園的車，記得也看回程那一欄。回到河口湖站後，還得留時間拿寄放的行李。"
   },
   {
     "slug": "paris",
@@ -387,7 +529,13 @@
         "body": "先在館方平面圖圈出三件最想看的作品，從已預約的時段倒推抵達時間。午餐後往杜樂麗花園，沿水池散步到協和廣場。下雨就縮短戶外路段，走回拱廊找咖啡店。",
         "tip": "羅浮宮通常週二休館。預約入場仍要安檢，建議留半天。",
         "lat": 48.8606,
-        "lon": 2.3376
+        "lon": 2.3376,
+        "tipTitle": "週二休館",
+        "mapQueries": [
+          "Musée du Louvre, Paris",
+          "Jardin des Tuileries, Paris",
+          "Place de la Concorde, Paris"
+        ]
       },
       {
         "name": "沿左岸走到奧賽",
@@ -396,16 +544,30 @@
         "body": "先抬頭看舊車站的大鐘與拱頂，再依喜歡的年代選一層慢慢看。從美術館沿河岸往東走，走到藝術橋時回頭望，可以看出展館原本的車站輪廓。累了就把西堤島留待下次。",
         "tip": "奧賽通常週一休館。特展時段與常設展入場安排可能不同。",
         "lat": 48.86,
-        "lon": 2.3266
+        "lon": 2.3266,
+        "tipTitle": "週一休館",
+        "mapQueries": [
+          "Musée d'Orsay, Paris",
+          "Quai Anatole France, Paris",
+          "Pont des Arts, Paris",
+          "Île de la Cité, Paris"
+        ]
       },
       {
         "name": "先看鐵塔，再決定要不要登塔",
         "photo": "paris9",
-        "route": "夏佑宮廣場｜耶拿橋｜艾菲爾鐵塔｜塞納河碼頭",
+        "route": "夏佑宮廣場｜耶拿橋｜艾菲爾鐵塔｜布爾多內碼頭",
         "body": "從對岸廣場看鐵塔全貌，過橋再走到塔腳。喜歡街景的旅人，可以把登塔時間換成一趟遊船。若想登頂，先核對票面樓層和電梯選項，再決定晚餐訂幾點。",
-        "tip": "落日時間隨季節變動。遊船碼頭不只一處，依票券上的船公司及登船口集合。",
+        "tip": "搭 Bateaux Parisiens 的觀光船，地圖上找 Port de la Bourdonnais。若訂了別家船，照船票上的碼頭走。",
         "lat": 48.8584,
-        "lon": 2.2945
+        "lon": 2.2945,
+        "tipTitle": "登船口",
+        "mapQueries": [
+          "Esplanade du Trocadéro, Paris",
+          "Pont d'Iéna, Paris",
+          "Tour Eiffel, Paris",
+          "Bateaux Parisiens, Port de la Bourdonnais, Paris"
+        ]
       }
     ],
     "links": [
@@ -420,18 +582,25 @@
       {
         "label": "鐵塔票種",
         "url": "https://www.toureiffel.paris/en/rates-opening-times"
+      },
+      {
+        "label": "鐵塔旁的觀光船碼頭",
+        "url": "https://www.bateauxparisiens.com/index.cfm/page/LID/2/RID/4056/"
       }
     ],
     "options": [
       {
         "name": "鐵塔旁出發的塞納河遊船",
         "photo": "paris2",
-        "length": "依方案而定",
-        "detail": "單純看夜景可選觀光船，想用餐再選餐船。確認碼頭與最後登船時間。",
+        "length": "約 1 小時",
+        "detail": "這班觀光船從鐵塔附近出發。若打算先登塔，別把船班排得太緊，從觀景台下來還得走到登船口。",
         "kind": "遊船",
         "provider": "Klook",
         "day": 3,
-        "id": "seine-cruise"
+        "id": "seine-cruise",
+        "path": "seine-cruise",
+        "cta": "查塞納河船票",
+        "inline": "從鐵塔旁上船，沿塞納河看一小時的巴黎"
       },
       {
         "name": "艾菲爾鐵塔觀景台",
@@ -441,17 +610,23 @@
         "kind": "門票",
         "provider": "官方網站",
         "day": 3,
-        "id": "eiffel-tower"
+        "id": "eiffel-tower",
+        "path": "eiffel-tower",
+        "cta": "查各樓層票價",
+        "inline": "鐵塔二樓和頂樓差多少？查官方票價"
       },
       {
         "name": "羅浮宮入場預約",
         "photo": "paris13",
         "length": "建議半天",
-        "detail": "先看官方免費入場資格，再按日期與可選時段安排行程。",
+        "detail": "拿到有日期的票，還要看清楚進場時間。同行有人符合免費資格，也一起核對是否需要預約。",
         "kind": "門票",
         "provider": "官方網站",
         "day": 1,
-        "id": "louvre"
+        "id": "louvre",
+        "path": "louvre",
+        "cta": "查入館時間與票價",
+        "inline": "羅浮宮開館日、票價與免費入場資格"
       },
       {
         "id": "orsay",
@@ -461,7 +636,10 @@
         "photo": "orsay3",
         "day": 2,
         "detail": "喜歡印象派，這天的重心就放在奧賽。先決定想看的作品，離館後從塞納河畔慢慢走回市中心，別把兩座大館塞進同一天。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "orsay",
+        "cta": "選奧賽入館日期",
+        "inline": "奧賽美術館，按參觀日期選門票"
       },
       {
         "id": "montmartre",
@@ -471,7 +649,10 @@
         "photo": "montmartre0",
         "day": 0,
         "detail": "多留半天可往北走，在畫室、咖啡館和坡道之間認識蒙馬特。找集合點時先確認地鐵出口，坡上坡下的步行時間差很多。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "montmartre",
+        "cta": "看山丘散步路線",
+        "inline": "多留半天給蒙馬特的小巷"
       }
     ],
     "aliases": "paris france 法國 巴黎 鐵塔 美術館",
@@ -479,7 +660,11 @@
     "published": true,
     "summary": "巴黎三天怎麼排？用塞納河串起羅浮宮、奧賽美術館和艾菲爾鐵塔，分開看展和登塔的預約時段，另附河岸散步與遊船建議。",
     "question": "博物館預約撞期怎麼辦？",
-    "answer": "先保留最想看的特展或入場時段，把另一館移到隔天。杜樂麗花園和左岸都可以拆成短程步行，不必為了照順序走完而放棄已預約的場次。"
+    "answer": "先保留最想看的特展或入場時段，把另一館移到隔天。杜樂麗花園和左岸都可以拆成短程步行，不必為了照順序走完而放棄已預約的場次。",
+    "optionsTitle": "兩座美術館和一趟塞納河遊船",
+    "optionsNote": "先把兩座美術館的休館日標在行事曆上。想從鐵塔旁搭遊船，再對照那天的登塔時間。",
+    "sourceTitle": "巴黎三處景點的開館日",
+    "sourceNote": "展覽、登塔樓層和免費入場資格各有規定。同行有孩子，先核對館方的年齡分界。"
   },
   {
     "slug": "tokyo",
@@ -505,7 +690,15 @@
         "body": "先到雷門對面的觀光中心八樓，從高處看仲見世通一路延伸到淺草寺。下樓穿過雷門，再慢慢走到本堂。若店家還沒開門，回程再買點心。\n午後到隅田公園，沿水邊找晴空塔的角度。想拍整座塔就留在河邊，想從高處看城市再買票。兩處都去的話，記得把排隊時間算進去。",
         "tip": "觀光中心一般早上九時開放，觀景台開放至晚上十時，維修時除外。",
         "lat": 35.7119,
-        "lon": 139.7964
+        "lon": 139.7964,
+        "tipTitle": "免費觀景台",
+        "mapQueries": [
+          "浅草文化観光センター 東京都台東区",
+          "浅草寺 雷門 東京都台東区",
+          "仲見世商店街 東京都台東区 浅草",
+          "浅草寺 東京都台東区",
+          "台東区立隅田公園 浅草 東京"
+        ]
       },
       {
         "name": "從公園到市場，走一圈上野",
@@ -514,7 +707,14 @@
         "body": "從公園口出站，早上挑一座博物館。出館後走到不忍池，沿水邊休息，再繞回車站南側的阿美橫町。這裡節奏比公園快得多，肚子餓了再從巷子裡選小店。\n如果第一天沒有逛夠老街，也能改選從淺草經合羽橋走到上野的導覽，下午接市場。",
         "tip": "美術館與博物館各有休館日，先看當日展覽再挑一館。",
         "lat": 35.715,
-        "lon": 139.773
+        "lon": 139.773,
+        "tipTitle": "看展之前",
+        "mapQueries": [
+          "上野駅 東京都台東区",
+          "上野恩賜公園 東京都台東区",
+          "不忍池 上野恩賜公園 東京",
+          "アメ横商店街 上野 東京"
+        ]
       }
     ],
     "links": [
@@ -523,16 +723,20 @@
         "url": "https://www.culture.city.taito.lg.jp/en/facilities/00001c00000000000002000000540085"
       },
       {
-        "label": "東京官方淺草指南",
-        "url": "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/index.html"
+        "label": "從雷門逛到淺草寺",
+        "url": "https://www.gotokyo.org/tc/destinations/eastern-tokyo/asakusa/index.html"
       },
       {
-        "label": "隅田公園",
-        "url": "https://www.japan.travel/en/spot/2114/"
+        "label": "台東區立隅田公園",
+        "url": "https://www.gotokyo.org/tc/spot/506/index.html"
       },
       {
-        "label": "上野公園與商店街",
-        "url": "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno/index.html"
+        "label": "淺草往台場船班",
+        "url": "https://www.suijobus.co.jp/en/price/?getoff=odaiba&ride=asakusa"
+      },
+      {
+        "label": "上野公園與阿美橫町",
+        "url": "https://www.gotokyo.org/tc/destinations/northern-tokyo/ueno/index.html"
       }
     ],
     "options": [
@@ -540,11 +744,14 @@
         "name": "淺草、合羽橋與上野徒步導覽",
         "photo": "asakusa5",
         "length": "約 3 小時",
-        "detail": "從淺草走到上野，適合對老街與廚具店有興趣的旅人。預訂前確認是否有中文場。",
+        "detail": "喜歡逛廚具店，可以把上午的博物館換成這段老街散步。從淺草走到上野，下午接著逛阿美橫町。",
         "kind": "導覽",
         "provider": "Klook",
         "day": 2,
-        "id": "asakusa-ueno"
+        "id": "asakusa-ueno",
+        "path": "asakusa-ueno",
+        "cta": "看老街步行路線",
+        "inline": "從淺草經合羽橋走到上野，看看沿途停哪幾站"
       },
       {
         "name": "東京私人散步行程",
@@ -554,7 +761,10 @@
         "kind": "導覽",
         "provider": "GetYourGuide",
         "day": 0,
-        "id": "tokyo-private"
+        "id": "tokyo-private",
+        "path": "private-walk",
+        "cta": "選私人導覽時數",
+        "inline": "按同行人數和時間安排東京散步"
       },
       {
         "name": "東京晴空塔觀景台",
@@ -564,7 +774,10 @@
         "kind": "門票",
         "provider": "Klook",
         "day": 1,
-        "id": "tokyo-skytree"
+        "id": "tokyo-skytree",
+        "path": "skytree",
+        "cta": "比較兩層觀景票",
+        "inline": "晴空塔上到哪一層？比較天望甲板和迴廊票"
       },
       {
         "name": "淺草往台場水上巴士",
@@ -574,7 +787,10 @@
         "kind": "遊船",
         "provider": "官方網站",
         "day": 0,
-        "id": "odaiba-boat"
+        "id": "odaiba-boat",
+        "path": "odaiba-water-bus",
+        "cta": "查船班與船費",
+        "inline": "淺草到台場，查水上巴士班次"
       },
       {
         "id": "asakusa-rickshaw",
@@ -584,7 +800,10 @@
         "photo": "asakusa-rickshaw6",
         "day": 1,
         "detail": "走完雷門，想看商店街以外的巷子，可選短程人力車。不同路線的下車點可能不同，預約前確認能否接著步行到河岸。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "asakusa-rickshaw",
+        "cta": "選人力車路線",
+        "inline": "從雷門坐一段人力車，看看在哪裡下車"
       },
       {
         "id": "tokyo-museum",
@@ -594,7 +813,10 @@
         "photo": "ueno1",
         "day": 2,
         "detail": "沿上野公園走到博物館，先從本館選一個時代慢慢看。特展和常設展可能採不同票制，行前查清休館日與入場方式。",
-        "provider": "官方網站"
+        "provider": "官方網站",
+        "path": "national-museum",
+        "cta": "查休館日與票價",
+        "inline": "上野的東京國立博物館，查休館日和門票"
       }
     ],
     "aliases": "tokyo japan 東京 晴空塔 淺草 上野",
@@ -602,7 +824,11 @@
     "published": true,
     "summary": "淺草寺、晴空塔與上野公園兩日行程。從雷門走到隅田川，找免費觀景點，再比較水上巴士、人力車和博物館的時間安排。",
     "question": "不登晴空塔也有好視角嗎？",
-    "answer": "到淺草文化觀光中心先看仲見世通的街道紋理，再到隅田公園從橋邊拍河面和塔影。若兩處都想慢慢拍，就把水上巴士留給另一天。"
+    "answer": "到淺草文化觀光中心先看仲見世通的街道紋理，再到隅田公園從橋邊拍河面和塔影。若兩處都想慢慢拍，就把水上巴士留給另一天。",
+    "optionsTitle": "在淺草搭車、坐船，或走去上野",
+    "optionsNote": "人力車可以接在雷門之後。水上巴士一路開往台場，若要回上野看展，最好把搭船留給另一個下午。",
+    "sourceTitle": "淺草和上野的散步地圖",
+    "sourceNote": "想找雷門對面的觀景台，從觀光中心的地址下手。想拍晴空塔和河面，從隅田公園開始走。"
   },
   {
     "slug": "venice",
@@ -624,20 +850,34 @@
       {
         "name": "從里亞托橋走到聖馬可",
         "photo": "venice0",
-        "route": "里亞托橋｜聖馬可廣場｜總督宮外圍｜潟湖岸邊",
+        "route": "里亞托橋｜聖馬可廣場｜總督宮｜嘆息橋",
         "body": "早上先到橋上看大運河，再從商店街往聖馬可走。到了廣場先繞到水邊，看看船上的日常。想進教堂或總督宮，可選一處預約參觀，另一處留在外面看建築。\n傍晚轉進小運河旁的街巷，找座不擋路的橋看水面倒影。",
         "tip": "搭貢多拉前問清楚是共乘還是包船，步行導覽和實際乘船的時間分開看。",
         "lat": 45.438,
-        "lon": 12.3359
+        "lon": 12.3359,
+        "tipTitle": "貢多拉船程",
+        "mapQueries": [
+          "Ponte di Rialto, Venezia",
+          "Piazza San Marco, Venezia",
+          "Palazzo Ducale, Venezia",
+          "Ponte dei Sospiri, Venezia"
+        ]
       },
       {
         "name": "搭水上巴士到潟湖小島",
         "photo": "venice11",
-        "route": "北岸碼頭｜慕拉諾島｜布拉諾島｜北岸碼頭",
-        "body": "從北岸碼頭查水上巴士 12 號線，先到慕拉諾看玻璃工藝，再到布拉諾吃午餐。彩色房屋多是住家，離窗戶和門口遠一點，在橋的另一側也能拍下整排倒影。",
-        "tip": "查好回程船班與停靠站。若下午還要趕火車，建議只選一座島。",
+        "route": "北岸碼頭（F.te Nove）｜慕拉諾燈塔碼頭｜布拉諾島｜北岸碼頭（F.te Nove）",
+        "body": "在威尼斯北岸找 Fondamente Nove，時刻表上常縮寫成 F.te Nove。搭 12 號水上巴士往慕拉諾，在 Murano Faro 下船，逛完玻璃工藝店，再接下一程去布拉諾吃午餐。\n彩色小屋大多有人居住。退到橋的另一端，既能留出門前的通道，也能把一排房子的倒影收進照片。",
+        "tip": "回程再找一次 F.te Nove。若當天下午還要趕火車，只選一座島，免得整個午餐時間都在看錶。",
         "lat": 45.4854,
-        "lon": 12.4165
+        "lon": 12.4165,
+        "tipTitle": "回程船班",
+        "mapQueries": [
+          "Fondamente Nove, Venezia, ACTV",
+          "Murano Faro, Venezia",
+          "Burano, Venezia, ACTV",
+          "Fondamente Nove, Venezia, ACTV"
+        ]
       }
     ],
     "links": [
@@ -659,21 +899,27 @@
         "name": "大運河貢多拉共乘",
         "photo": "venice5",
         "length": "約 45 至 50 分鐘",
-        "detail": "包含集合與解說時間。選方案時先核對乘船時間、解說方式與語言。",
+        "detail": "集合、聽解說和實際坐船合計約 45 至 50 分鐘。若只想知道能在船上坐多久，訂票時找行程裡的乘船時間。",
         "kind": "遊船",
         "provider": "Klook",
         "day": 1,
-        "id": "venice-gondola"
+        "id": "venice-gondola",
+        "path": "gondola",
+        "cta": "查共乘船班",
+        "inline": "在大運河搭貢多拉，看看共乘時段"
       },
       {
         "name": "玻璃島與彩色島私人導覽",
         "photo": "venice11",
         "length": "半日",
-        "detail": "行程包含工藝示範。比較自己搭船與私人團的時間和費用，再決定怎麼走。",
+        "detail": "想看師傅吹玻璃，又想留時間逛彩色島，先比對兩島各停多久。自己搭船比較自由，私人團則能把工藝示範排進去。",
         "kind": "導覽",
         "provider": "Klook",
         "day": 2,
-        "id": "murano-burano"
+        "id": "murano-burano",
+        "path": "murano-burano",
+        "cta": "看兩島半日行程",
+        "inline": "想看玻璃工藝示範，查慕拉諾和布拉諾半日團"
       },
       {
         "id": "doges-palace",
@@ -683,7 +929,10 @@
         "photo": "doges-palace0",
         "day": 1,
         "detail": "站在水岸看橋，和從宮殿內部走過橋，是兩種體驗。想進總督宮，先確認入場時段與票種涵蓋的展區。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "doges-palace",
+        "cta": "查總督宮票種",
+        "inline": "從總督宮內走過嘆息橋，查參觀票種"
       },
       {
         "id": "venice-walk",
@@ -693,7 +942,10 @@
         "photo": "rialto-bridge0",
         "day": 1,
         "detail": "適合抵達後想先理清街區方向的人。預留找橋和小巷的時間，確認集合廣場的義大利文名稱，散團後再回喜歡的店家。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "rialto-san-marco",
+        "cta": "看街區導覽路線",
+        "inline": "從里亞托橋走向聖馬可，查街區導覽路線"
       }
     ],
     "aliases": "italy venice 義大利 意大利 威尼斯 水都",
@@ -701,7 +953,11 @@
     "published": true,
     "summary": "威尼斯兩天如何分配本島和外島？第一天從里亞托橋走到總督宮，第二天比較水上巴士與慕拉諾、布拉諾半日團，另附入城費查詢。",
     "question": "有大件行李，適合住在聖馬可附近嗎？",
-    "answer": "先用地圖數一數下船後要過多少座橋，再比較住宿價差。拖著行李從車站走到廣場和空手逛街的體感差很多，街道距離短也可能有階梯。"
+    "answer": "先用地圖數一數下船後要過多少座橋，再比較住宿價差。拖著行李從車站走到廣場和空手逛街的體感差很多，街道距離短也可能有階梯。",
+    "optionsTitle": "貢多拉、總督宮與潟湖小島",
+    "optionsNote": "第一天要進總督宮，先把入場時間定下來。第二天去外島，看看自己搭船和私人導覽哪個比較合適。",
+    "sourceTitle": "去外島前先看船班",
+    "sourceNote": "查水上巴士時，找 12 號線和碼頭名 F.te Nove。進城前也要核對當天的入城費規定。"
   },
   {
     "slug": "queenstown",
@@ -727,7 +983,14 @@
         "body": "沿湖岸步道走進花園，環形小徑約兩公里，沿途有長椅可歇腳。帶小朋友可以只走靠近水邊的一段，回到市中心吃午餐。下午先看山頂是否有雲，再考慮纜車。",
         "tip": "山頂活動結束時間與纜車末班時間不同。風大或下雨，出門前先查官網。",
         "lat": -45.036,
-        "lon": 168.661
+        "lon": 168.661,
+        "tipTitle": "下山前",
+        "mapQueries": [
+          "Queenstown Bay, Queenstown NZ",
+          "Queenstown Gardens Trail, Queenstown NZ",
+          "Queenstown Gardens, Queenstown NZ",
+          "Skyline Queenstown, Brecon Street, Queenstown NZ"
+        ]
       },
       {
         "name": "箭鎮的金礦往事",
@@ -736,7 +999,14 @@
         "body": "在白金漢街看老店外牆，再沿指標走到華人礦工聚落。現場小屋和解說牌讓人看見淘金故事的另一面。午餐後到河邊散步，傍晚前搭車回皇后鎮。",
         "tip": "建議預留半日。若要直接去機場，留足轉車和領行李時間。",
         "lat": -44.939,
-        "lon": 168.831
+        "lon": 168.831,
+        "tipTitle": "趕飛機的人",
+        "mapQueries": [
+          "Frankton Bus Hub, Queenstown NZ",
+          "Arrowtown, Otago, New Zealand",
+          "Buckingham Street, Arrowtown, New Zealand",
+          "Arrowtown Chinese Settlement, Arrowtown, New Zealand"
+        ]
       }
     ],
     "links": [
@@ -746,11 +1016,11 @@
       },
       {
         "label": "纜車營運資訊",
-        "url": "https://queenstown.skyline.co.nz/opening-hours//"
+        "url": "https://queenstown.skyline.co.nz/opening-hours/"
       },
       {
-        "label": "箭鎮歷史",
-        "url": "https://www.queenstownnz.co.nz/stories/post/queenstowns-pioneer-beginnings/"
+        "label": "箭鎮老街與淘金史",
+        "url": "https://www.queenstownnz.co.nz/stories/post/must-do-heritage-activities-in-arrowtown/"
       },
       {
         "label": "箭鎮公車班次",
@@ -766,7 +1036,10 @@
         "kind": "門票",
         "provider": "官方網站",
         "day": 1,
-        "id": "queenstown-gondola"
+        "id": "queenstown-gondola",
+        "path": "skyline",
+        "cta": "看纜車與滑板車票",
+        "inline": "上山看皇后鎮灣，查天空纜車和滑板車套票"
       },
       {
         "id": "earnslaw",
@@ -776,7 +1049,10 @@
         "photo": "queenstown2",
         "day": 1,
         "detail": "只想坐船看山，就選湖上往返。想上岸逛農場，另查含牧場活動的方案。先核對航行日，避開蒸汽船保養期。",
-        "provider": "官方網站"
+        "provider": "官方網站",
+        "path": "earnslaw",
+        "cta": "查蒸汽船航期",
+        "inline": "搭恩斯洛號遊湖，查航行日期"
       },
       {
         "id": "shotover",
@@ -786,7 +1062,10 @@
         "photo": "queenstown0",
         "day": 0,
         "detail": "從湖邊轉往峽谷，來回接駁時間另計。先確認乘客身高、身體狀況限制和集合地點，再決定是否安排在抵達當日。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "shotover-jet",
+        "cta": "看快艇出發時間",
+        "inline": "沙特歐瓦河的半小時快艇行程"
       },
       {
         "id": "arrowtown-wanaka",
@@ -796,7 +1075,10 @@
         "photo": "wanaka4",
         "day": 2,
         "detail": "不開車又想同一天去兩個小鎮，可把原來的公車行程改成跟團。若想慢慢看淘金史，先確認箭鎮有多少自由活動時間。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "arrowtown-wanaka",
+        "cta": "看兩鎮停留時間",
+        "inline": "想把瓦納卡排進同一天，看看小團怎麼走"
       },
       {
         "id": "milford",
@@ -806,7 +1088,10 @@
         "photo": "milford-sound3",
         "day": 0,
         "detail": "皇后鎮出發車程長，建議多住一晚，避免當晚趕飛機。選方案時要核對出發城市、回程時間與是否含餐。",
-        "provider": "Klook"
+        "provider": "Klook",
+        "path": "milford-sound",
+        "cta": "查峽灣來回行程",
+        "inline": "另留一天給米爾福德峽灣"
       }
     ],
     "aliases": "new zealand queenstown 紐西蘭 新西蘭 皇后鎮 南島",
@@ -814,7 +1099,11 @@
     "published": true,
     "summary": "紐西蘭皇后鎮兩天不自駕，從湖邊步道走到天空纜車，搭公車去箭鎮。比較蒸汽船、快艇與瓦納卡小團，了解峽灣一日遊該多留多久。",
     "question": "只有兩天，能加排米爾福德峽灣嗎？",
-    "answer": "從皇后鎮搭巴士來回要留完整一天。若不加住宿，就用峽灣取代箭鎮，並確認回程時間。抵達和離境各占半天時，留在湖區會比較從容。"
+    "answer": "從皇后鎮搭巴士來回要留完整一天。若不加住宿，就用峽灣取代箭鎮，並確認回程時間。抵達和離境各占半天時，留在湖區會比較從容。",
+    "optionsTitle": "湖上半天，還是去峽灣一整天？",
+    "optionsNote": "蒸汽船和纜車都能接在市中心散步之後。要去米爾福德峽灣，得另留一天，或把箭鎮那天換掉。",
+    "sourceTitle": "走到花園、搭車去箭鎮",
+    "sourceNote": "花園步道可以走一小段就折返。去箭鎮就得看回程公車，尤其傍晚還要領行李的人。"
   },
   {
     "slug": "japan-7-days",
@@ -840,20 +1129,24 @@
     "aliases": "日本自由行 日本七天六夜 日本旅遊 東京自由行 富士山 京都自由行 交通 三島轉車 日本行程 日本7天 Japan Tokyo Kyoto Fuji Kawaguchiko Mishima",
     "links": [
       {
-        "label": "山梨交通與富士山周邊",
-        "url": "https://www.japan.travel/en/destinations/tokai/yamanashi/mt-fuji-and-around/"
+        "label": "新宿往河口湖的高速巴士",
+        "url": "https://fuji.highwaybus.com/zh-hant/kawaguchiko/"
+      },
+      {
+        "label": "河口湖周遊巴士路線與班次（日文）",
+        "url": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
       },
       {
         "label": "三島・河口湖特急巴士",
         "url": "https://www.fujikyucitybus.com/highwaybus/kawaguchiko.html"
       },
       {
-        "label": "東海道新幹線購票指南",
-        "url": "https://global.jr-central.co.jp/en/goldenroute/shinkansen/"
+        "label": "JR 東海購票與乘車指南",
+        "url": "https://global.jr-central.co.jp/zh-TW/"
       },
       {
-        "label": "日本鐵路旅行指南",
-        "url": "https://www.japan.travel/en/guide/traveling-by-rail/"
+        "label": "新幹線特大行李與座位",
+        "url": "https://global.jr-central.co.jp/zh-TW/tickets/oversized-baggage/"
       }
     ],
     "days": [
@@ -864,7 +1157,13 @@
         "lat": 35.715,
         "lon": 139.773,
         "body": "班機在中午前抵達，下午可以先去上野公園。從樹蔭底下走回車站，再沿鐵路高架橋找阿美橫町入口。這一晚的目的只是吃頓熱飯，認一認明天用得上的車站出口。",
-        "tip": "如果天黑才抵達，直接在住宿附近吃飯。第一天不買指定時段的門票。"
+        "tip": "如果天黑才抵達，直接在住宿附近吃飯。第一天不買指定時段的門票。",
+        "tipTitle": "晚班機抵達",
+        "mapQueries": [
+          "上野駅 東京都台東区",
+          "上野恩賜公園 東京都台東区",
+          "アメ横商店街 上野 東京"
+        ]
       },
       {
         "name": "從淺草走向隅田川",
@@ -873,7 +1172,14 @@
         "lat": 35.7119,
         "lon": 139.7964,
         "body": "早些走過雷門，走到淺草寺後從側街回來，剛好看見店家陸續開門。下午往隅田川走，留一段時間坐在岸邊看船。想上晴空塔，先從河邊看看塔頂有沒有被雲遮住。",
-        "tip": "回到新宿先認明天的巴士月台。東京的車站大，從地鐵到巴士站還要走一段。"
+        "tip": "回到新宿先認明天的巴士月台。東京的車站大，從地鐵到巴士站還要走一段。",
+        "tipTitle": "隔天搭車",
+        "mapQueries": [
+          "浅草寺 雷門 東京都台東区",
+          "仲見世商店街 東京都台東区 浅草",
+          "浅草寺 東京都台東区",
+          "台東区立隅田公園 浅草 東京"
+        ]
       },
       {
         "name": "新宿出發，湖邊等一場日落",
@@ -882,7 +1188,13 @@
         "lat": 35.5231,
         "lon": 138.7464,
         "body": "到河口湖站先確認行李寄放和回程巴士站牌，再往北岸走。富士山露面時先拍照，之後再逛大石公園。若山一直躲在雲裡，把時間留給音樂森林美術館或一間能看湖的咖啡店。",
-        "tip": "別只查去程。日落前就要知道從北岸回旅宿的末班車時間。"
+        "tip": "別只查去程。日落前就要知道從北岸回旅宿的末班車時間。",
+        "tipTitle": "日落之前",
+        "mapQueries": [
+          "バスタ新宿 東京",
+          "河口湖駅 山梨県",
+          "大石公園 富士河口湖町 山梨県"
+        ]
       },
       {
         "name": "轉車日，從河口湖經三島到京都",
@@ -891,7 +1203,13 @@
         "lat": 35.4982,
         "lon": 138.7688,
         "body": "把特急巴士和新幹線當成兩段行程。先確認河口湖往三島的訂位，按巴士預計到站時間，再找往京都的列車。查詢時把出發站設為「三島」，核對車次是否直達京都。\n建議把午餐排在三島，至少留一小時找月台、取票和用餐。這是規劃時的緩衝，遇到塞車仍可能要改搭下一班。抵達京都後只辦入住，晚餐就在附近吃。",
-        "tip": "巴士與鐵路分開買票，事先看清楚改票條件。這晚別預約無法改期的餐廳。"
+        "tip": "巴士與鐵路分開買票，事先看清楚改票條件。這晚別預約無法改期的餐廳。",
+        "tipTitle": "分開買票",
+        "mapQueries": [
+          "河口湖駅 山梨県",
+          "三島駅 静岡県",
+          "京都駅 京都"
+        ]
       },
       {
         "name": "東山的石板路與祇園茶屋",
@@ -900,16 +1218,30 @@
         "lat": 34.99486,
         "lon": 135.785,
         "body": "早上先上坡看清水寺，再慢慢往下走。中午在八坂神社附近休息，下午在祇園挑一場茶道體驗。若還想散步，沿鴨川看天色變暗，比趕去另一頭的寺院更有餘裕。",
-        "tip": "和服換裝和歸還都要時間，安排前先確認茶室的位置。"
+        "tip": "和服換裝和歸還都要時間，安排前先確認茶室的位置。",
+        "tipTitle": "和服歸還",
+        "mapQueries": [
+          "清水寺 京都市東山区",
+          "二寧坂 京都市東山区",
+          "八坂神社 京都市東山区",
+          "祇園町 京都市東山区"
+        ]
       },
       {
-        "name": "嵐山留一段空白給河岸",
+        "name": "嵐山，先搭船還是先逛竹林？",
         "photo": "arashiyama5",
         "route": "嵯峨嵐山站｜竹林小徑｜天龍寺｜渡月橋",
         "lat": 35.017,
         "lon": 135.671,
-        "body": "從竹林小徑走到天龍寺，再找一間店吃午餐。走到渡月橋時，往上游多走一段，回頭看橋和山重疊。想從水面看風景，就改從龜岡搭船下來，下午再去竹林。",
-        "tip": "傍晚回京都整理行李，查清楚隔天往機場的車次與搭車地點。"
+        "body": "船是從龜岡往嵐山開的。想搭船，早上就直接去龜岡，靠岸後在渡月橋附近吃午餐，下午再走天龍寺和竹林。\n遇上停航，就搭車到嵯峨嵐山站，從竹林一路往河邊走。這樣走到渡月橋時，剛好可以坐下來休息。",
+        "tip": "傍晚回京都整理行李，查清楚隔天往機場的車次與搭車地點。",
+        "tipTitle": "離開京都前",
+        "mapQueries": [
+          "JR 嵯峨嵐山駅 京都",
+          "嵐山 竹林の小径 京都",
+          "天龍寺 京都 嵐山",
+          "渡月橋 京都 嵐山"
+        ]
       },
       {
         "name": "錦市場的最後一餐",
@@ -918,9 +1250,19 @@
         "lat": 35.005,
         "lon": 135.7648,
         "body": "如果是晚班機，就把上午留給市場。從一頭走到另一頭，選一兩樣想吃的東西，在店家指定的位置慢慢吃。回去拿行李前，繞進寺町通看看小店。",
-        "tip": "先從航空公司的報到時間倒推離開京都的時刻。早班機就取消市場行程，前一晚按需要改住機場附近。"
+        "tip": "先從航空公司的報到時間倒推離開京都的時刻。早班機就取消市場行程，前一晚按需要改住機場附近。",
+        "tipTitle": "回程班機",
+        "mapQueries": [
+          "錦市場 京都",
+          "寺町京極商店街 京都",
+          "京都駅 京都"
+        ]
       }
     ],
-    "options": []
+    "options": [],
+    "optionsTitle": "東京、河口湖、京都，哪些要先訂？",
+    "optionsNote": "先把第三天去河口湖的車票定下來。茶席和遊船跟著住宿日期排，最後一天的市場散步則要看回程班機。",
+    "sourceTitle": "從東京到京都的車次和行李規定",
+    "sourceNote": "分開查兩段。巴士從河口湖出發，鐵路那一段的出發站填「三島」。帶大行李上車前，再核對座位規定。"
   }
 ]

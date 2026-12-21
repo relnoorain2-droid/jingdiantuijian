@@ -25,4 +25,9 @@ export function resolveRule(s:Settings,g:Guide,slot:string){
 }
 export const bookingSlots=(s:Settings,g:Guide)=>Object.keys(slots).map(k=>resolveRule(s,g,k)).filter((r):r is Rule=>!!r)
 export const tourRule=(s:Settings,g:Guide,o:Offer)=>resolveRule(s,g,o.id)
-export function go(g:Guide,kind:string){return '/api/go?g='+encode(g.slug)+'&k='+encode(kind)}
+export const dayAnchor=(day:number)=>'#day-'+day
+export const itineraryFile=(slug:string)=>'/itineraries/'+slug+'.csv'
+export function go(g:Guide,choice:Offer|string){
+ const page=typeof choice==='string'?(choice==='hotel'?'hotels':choice):choice.path
+ return '/book/'+g.slug+'/'+page
+}

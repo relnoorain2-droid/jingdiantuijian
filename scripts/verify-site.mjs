@@ -70,7 +70,7 @@ for(const page of ['','guides','experiences','destinations','collaborate','priva
  const content=await (await fetchPage('/'+page)).text()
  check(content,'lang="zh-Hant"')
  checkBrand(content)
- if(page==='')check(content,'/guide/japan-7-days#d3')
+ if(page==='')check(content,'/guide/japan-7-days#day-4')
  if(page==='search'||page==='saved')check(content,'name="robots" content="noindex')
  else check(content,'rel="canonical" href="'+origin+'/'+page+'"')
  assert(!content.includes('href="/admin"'))
@@ -99,6 +99,19 @@ for(const g of posts){
  }
  check(content,g.days[0].name)
  const sheet=await (await fetchPage('/api/plan?guide='+g.slug)).text()
+ const download='/itineraries/'+g.slug+'.csv'
+ check(content,'href="'+download+'"')
+ const csv=await fetchPage(download)
+ assert.equal(await csv.text(),sheet)
+ assert(csv.headers.get('content-disposition')?.includes('attachment'))
+ check(content,g.optionsTitle)
+ check(content,g.sourceTitle)
+ for(const [i,d] of g.days.entries()){
+  check(content,'id="day-'+(i+1)+'"')
+  check(content,'id="d'+i+'"')
+  assert.equal(d.mapQueries.length,d.route.split('｜').length)
+  for(const term of d.mapQueries)check(content,encodeURIComponent(term).replaceAll("'","&#x27;"))
+ }
  check(sheet,g.days[0].route)
  check(sheet,origin+path)
  check(sheet,name)
@@ -118,7 +131,7 @@ for(const g of posts){
   count++
  }
 }
-for(const path of ['/admin','/admin/login','/api/manage','/api/go?g=kyoto&k=unknown','/guide/unknown'])await fetchPage(path,{},404)
+for(const path of ['/admin','/admin/login','/api/manage','/api/go?g=kyoto&k=unknown','/book/kyoto/unknown','/book/paris/gion-walk','/book/venice/hotels/extra','/book/tokyo','/guide/unknown'])await fetchPage(path,{},404)
 await fetchPage('/api/manage',{method:'POST'},404)
 const mail=body=>({method:'POST',headers:{origin:base,'Content-Type':'application/json'},body:JSON.stringify(body)})
 await fetchPage('/api/mail',mail({}),400)

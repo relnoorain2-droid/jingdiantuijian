@@ -2,7 +2,7 @@
 import {useState,useEffect,useRef,createContext,useContext} from 'react'
 import {Logo} from './logo'
 import {Bookmark,Search,Menu,X,MapPin,ChevronRight,ChevronLeft,ChevronDown,ArrowRight,Map,Clock,Compass,Check,Printer,Share2,TramFront,BedDouble,Utensils,Wallet,Smartphone,ExternalLink,Download} from 'lucide-react'
-import {Guide,Settings,Offer,img,brand,domain,dayCount,matches,toUrl,go,bookingSlots,tourRule,slots,encode,normalize} from '@/lib/site'
+import {Guide,Settings,Offer,img,brand,domain,dayCount,matches,toUrl,go,bookingSlots,tourRule,slots,encode,normalize,dayAnchor,itineraryFile} from '@/lib/site'
 type Props={guides:Guide[],s:Settings,path:string[],photos:string[][]}
 const Context=createContext({} as Props & {saved:string[],toggle:(s:string)=>void,notify:(s:string)=>void})
 const useSite=()=>useContext(Context)
@@ -44,7 +44,9 @@ function Featured(){
 }
 function Tour({g,o,small=false}:{g:Guide,o:Offer,small?:boolean}){
  const {s}=useSite(),link=tourRule(s,g,o)
- return <article id={'tour-'+o.id} className={'tour '+(small?'mini':'')}><a className="photo" href={toUrl(g.slug)+(small&&o.day?'#d'+(o.day-1):'#tour-'+o.id)}><img loading="lazy" src={img(o.photo,true)} alt={o.name}/></a><div><div className="meta"><span>{g.city}・{o.kind}</span><span><Clock/>{o.length}</span></div><h3>{o.name}</h3><p>{o.detail}</p><a className="inRoute" href={toUrl(g.slug)+(o.day?'#d'+(o.day-1):'#map')}><MapPin size={15}/>{o.day?'第 '+o.day+' 天的路線':'查看行程總覽'}</a><div className="tourLinks"><a className="textBtn" target="_blank" rel={link?'sponsored noopener':'noopener'} href={go(g,'tour-'+o.id)}>{!link&&o.provider==='官方網站'?'查看官方資訊':'查看方案與票價'}<ExternalLink size={15}/></a><small>{link?'合作連結 · ':''}{o.provider}</small></div></div></article>
+ const route=toUrl(g.slug)+(o.day?dayAnchor(o.day):'#map')
+ const preview=small?route:toUrl(g.slug)+'#tour-'+o.id
+ return <article id={'tour-'+o.id} className={'tour '+(small?'mini':'')}><a className="photo" href={preview}><img loading="lazy" src={img(o.photo,true)} alt={o.name}/></a><div><div className="meta"><span>{g.city}・{o.kind}</span><span><Clock/>{o.length}</span></div><h3>{o.name}</h3><p>{o.detail}</p><a className="inRoute" href={route}><MapPin size={15}/>{o.day?'第 '+o.day+' 天的路線':'查看行程總覽'}</a><div className="tourLinks"><a className="textBtn" target="_blank" rel={link?'sponsored noopener':'noopener'} href={go(g,o)} aria-label={o.cta+'，'+o.name+'，'+o.provider+(link?'，合作連結':'')}>{o.cta}<ExternalLink size={15}/></a><small>{link?'合作連結 · ':''}{o.provider}</small></div></div></article>
 }
 function RailNote(){
  return <aside className="wrap railNote" aria-labelledby="transfer-title">
@@ -52,7 +54,7 @@ function RailNote(){
    <div className="noteLabel">轉車筆記</div>
    <h2 id="transfer-title">從河口湖去京都，午餐留在三島吃</h2>
    <p>巴士和新幹線要分開買票。建議在三島至少留一小時，車子準點就能好好吃頓飯。遇上塞車，先確認車票能不能改搭下一班。</p>
-   <a className="textBtn" href="/guide/japan-7-days#d3">看第四天怎麼轉車 <ArrowRight size={17}/></a>
+   <a className="textBtn" href="/guide/japan-7-days#day-4">看第四天怎麼轉車 <ArrowRight size={17}/></a>
   </div>
   <div className="railArt">
    <svg viewBox="0 0 440 104" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -106,7 +108,7 @@ function Destinations(){
 function RouteMap({g}:{g:Guide}){
  const [idx,I]=useState(0),[show,T]=useState(false),d=g.days[idx],x=d.lon,y=d.lat
  return <div id="map" className="mapPanel"><div className="mapRows">{g.days.map((day,i)=><button key={i} aria-pressed={idx===i} onClick={()=>I(i)}><b>第 {i+1} 天</b><span>{day.route.replaceAll('｜',' ・ ')}</span></button>)}</div>
- <div className="mapView">{show?<iframe title="景點地圖" loading="lazy" src={'https://www.openstreetmap.org/export/embed.html?bbox='+[x-.012,y-.008,x+.012,y+.008].join('%2C')+'&layer=mapnik&marker='+y+'%2C'+x}/>:<button onClick={()=>T(true)}><img loading="lazy" src={img(d.photo,true)} alt=""/><span><Map/>顯示當日景點地圖</span></button>}<div className="line"><a className="textBtn" href={'#d'+idx}>閱讀第 {idx+1} 天</a><a className="textBtn" href={'https://www.google.com/maps/search/?api=1&query='+y+','+x} target="_blank" rel="noopener">開啟地圖 <ExternalLink size={15}/></a></div></div></div>
+ <div className="mapView">{show?<iframe title="景點地圖" loading="lazy" src={'https://www.openstreetmap.org/export/embed.html?bbox='+[x-.012,y-.008,x+.012,y+.008].join('%2C')+'&layer=mapnik&marker='+y+'%2C'+x}/>:<button onClick={()=>T(true)}><img loading="lazy" src={img(d.photo,true)} alt=""/><span><Map/>看這一天的地圖</span></button>}<div className="line"><a className="textBtn" href={dayAnchor(idx+1)}>閱讀第 {idx+1} 天</a><a className="textBtn" href={'https://www.google.com/maps/search/?api=1&query='+y+','+x} target="_blank" rel="noopener">在 Google 地圖查看 <ExternalLink size={15}/></a></div></div></div>
 }
 function TripDetails({g}:{g:Guide}){
  const {s}=useSite(),services=bookingSlots(s,g)
@@ -128,33 +130,53 @@ function TripDetails({g}:{g:Guide}){
  {other.length>0&&<div className="bookings">{other.map(booking)}</div>}
  </>
 }
+function shareGuide(g:Guide){
+ const oldDay=location.hash.match(/^#d(\d+)$/)
+ const section=oldDay?dayAnchor(Number(oldDay[1])+1):location.hash
+ const hash=section&&document.getElementById(section.slice(1))?section:''
+ return 'https://'+domain+toUrl(g.slug)+hash
+}
+const readingList:Record<string,string[]>={
+ kyoto:['fuji','tokyo'],fuji:['tokyo','kyoto'],tokyo:['fuji','kyoto'],
+ 'swiss-alps':['venice','paris','queenstown'],paris:['venice','swiss-alps'],
+ venice:['paris','swiss-alps'],queenstown:['swiss-alps','fuji'],
+ 'japan-7-days':['tokyo','fuji','kyoto']
+}
 function Article({g}:{g:Guide}){
  const {s,guides,notify}=useSite(),bookings=bookingSlots(s,g),ad=s.sponsor.guide===g.slug&&s.sponsor.url?s.sponsor:null
- const related=guides.filter(x=>x.slug!==g.slug).sort((a,b)=>Number(b.country===g.country)-Number(a.country===g.country)).slice(0,3)
+ const next=readingList[g.slug]||[]
+ const related=next.flatMap(slug=>guides.filter(x=>x.slug===slug))
  return <><article className="story"><div className="wrap"><div className="printName"><Logo/><span>{domain+toUrl(g.slug)}</span></div><div className="crumb"><a href="/">首頁</a> / <a href="/guides">行程攻略</a> / <span>{g.country}・{g.city}</span></div>
- <h1>{g.title}</h1><div className="storyBar"><span>{brand}　·　更新於 {g.date.replaceAll('-','.')}　·　{dayCount(g)}</span><div><Save g={g} show/><button onClick={()=>window.print()}><Printer/>列印行程</button><button onClick={async()=>{try{await navigator.clipboard.writeText(location.href);notify('已複製行程連結')}catch{window.prompt('複製行程連結',location.href)}}}><Share2/>分享</button></div></div>
+ <h1>{g.title}</h1><div className="storyBar"><span>{brand}　·　更新於 {g.date.replaceAll('-','.')}　·　{dayCount(g)}</span><div><Save g={g} show/><button onClick={()=>window.print()}><Printer/>列印行程</button><button onClick={async()=>{const url=shareGuide(g);try{await navigator.clipboard.writeText(url);notify('已複製行程連結')}catch{window.prompt('複製行程連結',url)}}}><Share2/>分享</button></div></div>
  <img className={'wide '+g.cover} src={img(g.cover)} srcSet={img(g.cover,true)+' 600w, '+img(g.cover)+' 1600w'} sizes="90vw" fetchPriority="high" alt={g.city}/></div>
  <div className="reading">
  {ad&&<div className="notice">本篇包含與 {ad.brand} 的贊助合作。<a href={go(g,'sponsor')} target="_blank" rel="sponsored noopener">{ad.copy}</a></div>}
  {(bookings.length>0||g.options.some(o=>tourRule(s,g,o)))&&<p className="notice">本文含合作連結，經連結完成預訂後，本站可能獲得佣金。<a href="/disclosure">了解詳情</a></p>}
  <p className="intro">{g.intro}</p>
- <div className="anchorbar"><a href="#map">路線總覽</a><a href="#d0">每日行程</a><a href="#tips">交通與住宿</a>{g.options.length>0&&<a href="#experiences">體驗與門票</a>}<a href="#sources">實用連結</a></div>
+ <div className="anchorbar"><a href="#map">路線總覽</a><a href="#day-1">每日行程</a><a href="#tips">交通與住宿</a>{g.options.length>0&&<a href="#experiences">體驗與門票</a>}<a href="#sources">實用連結</a></div>
  <h2><Map/>路線總覽</h2><RouteMap g={g}/>
- {g.days.map((d,i)=><section key={i} className="day" id={'d'+i}><div className="label">第 {i+1} 天</div><h2>{d.name}</h2><img loading="lazy" decoding="async" className="wide" src={img(d.photo)} srcSet={img(d.photo,true)+' 600w, '+img(d.photo)+' 1600w'} sizes="(max-width: 680px) 89vw, 790px" alt={d.name}/>
- <div className="stops">{d.route.split('｜').map((v,k)=><a key={k} href={'https://www.google.com/maps/search/?api=1&query='+encode(v+' '+g.country+(g.slug==='japan-7-days'||g.slug==='swiss-alps'?'':' '+g.city))} target="_blank" rel="noopener"><MapPin size={16}/>{v}</a>)}</div>
- {d.body.split('\n').map((p,n)=><p key={n}>{p}</p>)}{d.tip&&<aside><b>行前提醒</b>{d.tip}</aside>}
- {g.options.map((o,n)=>o.day===i+1&&<div key={n}><a className="textBtn inlineBook" href={go(g,'tour-'+o.id)} rel={tourRule(s,g,o)?'sponsored noopener':'noopener'} target="_blank">查看{o.name}的詳情 {tourRule(s,g,o)?'（合作連結）':''}<ExternalLink size={15}/></a></div>)}
+ {g.days.map((d,i)=><section key={i} className="day" id={'day-'+(i+1)}><div className="label" id={'d'+i}>第 {i+1} 天</div><h2>{d.name}</h2><img loading="lazy" decoding="async" className="wide" src={img(d.photo)} srcSet={img(d.photo,true)+' 600w, '+img(d.photo)+' 1600w'} sizes="(max-width: 680px) 89vw, 790px" alt={d.name}/>
+ <div className="stops">{d.route.split('｜').map((v,k)=><a key={k} href={'https://www.google.com/maps/search/?api=1&query='+encode(d.mapQueries[k])} target="_blank" rel="noopener"><MapPin size={16}/>{v}</a>)}</div>
+ {d.body.split('\n').map((p,n)=><p key={n}>{p}</p>)}{d.tip&&<aside><b>{d.tipTitle}</b>{d.tip}</aside>}
+ {g.options.filter(o=>o.day===i+1).map(o=>{
+   const partner=tourRule(s,g,o)
+   return <div key={o.id} className="dayBooking">
+    <a className="textBtn inlineBook" href={go(g,o)} rel={partner?'sponsored noopener':'noopener'} target="_blank">
+     <span>{o.inline}</span><ExternalLink size={15}/>
+    </a>
+    <small>{o.provider}{partner?' · 合作連結':''}</small>
+   </div>
+  })}
  </section>)}
- {g.slug==='japan-7-days'&&<div className="sources">{guides.filter(x=>x.country==='日本'&&x.slug!==g.slug).map(x=><a key={x.slug} href={toUrl(x.slug)}>{x.city}詳細行程</a>)}</div>}
  <section id="tips"><h2>交通、住宿與花費</h2>
  <TripDetails g={g}/>
  </section>
- {g.options.length>0&&<section id="experiences"><h2>體驗與門票</h2><p className="sub">按日期查看最新價格、集合地點、語言及取消政策。銷售與付款由預訂平台處理。</p>{g.options.map((o,i)=><Tour key={i} g={g} o={o} small/>)}</section>}
+ {g.options.length>0&&<section id="experiences"><h2>{g.optionsTitle}</h2><p className="sub">{g.optionsNote}</p>{[...g.options].sort((a,b)=>(a.day||Infinity)-(b.day||Infinity)).map(o=><Tour key={o.id} g={g} o={o} small/>)}</section>}
  <section id="reader-question"><h2>{g.question}</h2><p>{g.answer}</p></section>
- {g.country==='日本'&&g.slug!=='japan-7-days'&&<a className="tripNext" href="/guide/japan-7-days"><img src={img('kawaguchi-lake1',true)} alt="河口湖街道與遠方的富士山" loading="lazy"/><div><small>延伸閱讀</small><h3>日本自由行七天六夜，東京、河口湖和京都怎麼串在一起？</h3></div></a>}
- <section id="sources"><h2>班次與開放時間</h2><p>票價、班次及開放時間可能調整，出發前請查閱最新公告。</p><div className="sources">{g.links.map((a,i)=><a key={i} className="textBtn" href={a.url} rel="noopener" target="_blank">{a.label}<ExternalLink size={15}/></a>)}</div></section>
- <div className="take"><div><h3>把這份行程帶走</h3><small>下載可編輯的試算表，或列印成紙本。</small></div><a className="cta" href={'/api/plan?guide='+encode(g.slug)} download><Download size={18}/>下載行程表</a></div></div></article>
- {!!related.length&&<section className="wrap space"><Section text="延伸行程"/><Cards items={related}/></section>}</>
+ {g.country==='日本'&&g.slug!=='japan-7-days'&&guides.some(x=>x.slug==='japan-7-days')&&<a className="tripNext" href="/guide/japan-7-days"><img src={img('kawaguchi-lake1',true)} alt="河口湖街道與遠方的富士山" loading="lazy"/><div><small>延伸閱讀</small><h3>日本自由行七天六夜，東京、河口湖和京都怎麼串在一起？</h3></div></a>}
+ <section id="sources"><h2>{g.sourceTitle}</h2><p>{g.sourceNote}</p><div className="sources">{g.links.map((a,i)=><a key={i} className="textBtn" href={a.url} rel="noopener" target="_blank">{a.label}<ExternalLink size={15}/></a>)}</div></section>
+ <div className="take"><div><h3>把這份行程帶走</h3><small>下載可編輯的試算表，或列印成紙本。</small></div><a className="cta" href={itineraryFile(g.slug)} download={brand+'-'+g.slug+'.csv'}><Download size={18}/>下載行程表</a></div></div></article>
+ {!!related.length&&<section className={'wrap space'+(related.length===2?' readingPair':'')}><Section text={g.slug==='japan-7-days'?'分段看東京、河口湖和京都':'延伸行程'}/><Cards items={related}/></section>}</>
 }
 function Extra({page}:{page:string}){
  const {photos}=useSite()
@@ -169,7 +191,7 @@ function Extra({page}:{page:string}){
  return <article className="reading space">{page==='about'?<>
   <h1>關於「{brand}」</h1>
   <p className="intro">排完一整張「想去的地方」，往往還有個問題。這些地方，一天真的走得完嗎？</p>
-  <p>例如從東京玩到京都，中途在河口湖住一晚，地圖上看來很順。可是巴士要開到三島，還得換月台、取票、找午餐。於是<a href="/guide/japan-7-days#d3">第四天的行程</a>只寫了三個車站，沒再塞進一座寺院。</p>
+  <p>例如從東京玩到京都，中途在河口湖住一晚，地圖上看來很順。可是巴士要開到三島，還得換月台、取票、找午餐。於是<a href="/guide/japan-7-days#day-4">第四天的行程</a>只寫了三個車站，沒再塞進一座寺院。</p>
   <img className="wide" src={img('kawaguchi-lake1')} alt="街道盡頭的富士山"/>
   <h2>一份能自己改的行程</h2>
   <p>「{brand}」整理給台灣與香港讀者的自由行路線。每天列出沿途停靠的地方、移動方式和需要預約的活動。你可以從地圖挑幾站，或下載行程表，刪掉走不完的路段，填上自己的車次與預算。</p>

@@ -4,7 +4,7 @@ Traditional Chinese travel guides for Taiwan and Hong Kong readers. This reposit
 
 ## Publishing
 
-The production branch is `main`. Cloudflare Pages uses the GitHub integration, repository root, `npm run build` and `dist` output directory. The build bundles the API as a Pages module worker and limits function invocations to `/api/*`. The HTML, sitemap, robots file, images and content-hashed JavaScript, CSS and font files are served as static assets. Only the API uses the Worker for a matching public route. Cloudflare D1 provides the `DB` binding. Apply schema changes separately before releasing code that depends on them. Run `npx wrangler d1 migrations apply DB --remote` from an authorized session for the correct account. Initial table creation is idempotent.
+The production branch is `main`. Cloudflare Pages uses the GitHub integration, repository root, `npm run build` and `dist` output directory. The build bundles the API as a Pages module worker and limits function invocations to `/api/*` and `/book/*`. The HTML, sitemap, robots file, images and content-hashed JavaScript, CSS and font files are served as static assets. Only the API uses the Worker for a matching public route. Cloudflare D1 provides the `DB` binding. Apply schema changes separately before releasing code that depends on them. Run `npx wrangler d1 migrations apply DB --remote` from an authorized session for the correct account. Initial table creation is idempotent.
 
 ## Local checks
 
@@ -21,7 +21,9 @@ In a second terminal run `npm run check -- 8595`. Use `--isolated-forms` only wi
 
 ## Content
 
-- Update the itineraries in `lib/seed.json`. Keep slugs and product IDs stable. The cross-country trip reuses six listings from the individual routes through `lib/catalog.ts`. Metadata and page data are assembled in `app/render.ts`, and `scripts/render.tsx` writes static pages at build time.
+- Update the itineraries in `lib/seed.json`. Keep slugs and product IDs stable. The seven-day Japan trip reuses six listings from the individual routes through `lib/catalog.ts`. Metadata and page data are assembled in `app/render.ts`, and `scripts/render.tsx` writes static pages at build time.
+- Each activity has a stable `path`, a short action label in `cta` and an itinerary link in `inline`. Choose a distinct path per guide. Retain the ID and the path when changing partners. The Worker resolves `/book/<guide>/<path>` against the guide's products and placements. Legacy `/api/go` addresses still work.
+- Match each route stop to its local place name in `mapQueries`. Day links start at `#day-1`. The old numbered fragments still resolve. Downloads are generated at `/itineraries/<guide>.csv` from the same data as `/api/plan`.
 - The header and footer share `public/brand/logo.svg`. The icon set and individual 1200 × 630 social cards live alongside it. Supply one matching card per new guide, plus small and full WebP versions of each photo. Keep the actual source and credit in `lib/credits.json`. The photographs are credited on the About page. Noto Serif TC is distributed with its license in `public/OFL.txt`.
 - Product configuration lives in `lib/partners.json`. Use `node scripts/partner-link.mjs list` to check the product IDs. Use `node scripts/partner-link.mjs set PRODUCT_ID "APPROVED_HTTPS_URL" "Travelpayouts" SUB_ID` for a matching partner URL, or `node scripts/partner-link.mjs clear PRODUCT_ID` to restore the provider address. Review the stored link history before publishing changes. Keep all secrets and personal information out of this repository.
 - The same file stores accommodation by guide and eSIMs by country under `placements`. Keep the original URL, provider, Sub ID, caption and issued URL together. Use each product’s own link as supplied in the Jingdiantuijian project. Direct links stay in place when there is no corresponding approved link. Share article URLs with readers. Keep paid search traffic away from Klook promotions.

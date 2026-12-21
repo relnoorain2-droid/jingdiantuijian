@@ -49,3 +49,12 @@ footer{border-top:1px solid var(--line);background:#f9faf8}footer>div{padding:38
 @media(max-width:380px){.tools{gap:12px}.tools svg{width:20px}.signup button{font-size:.92rem}.featured .tabs{gap:20px}.heroCopy{margin-bottom:82px}}
 @media print{.printName{display:flex;align-items:center;justify-content:space-between;font-size:9pt}.printName .logo{width:146px}.story .crumb,.tripNext,.inlineBook,.railNote{display:none}.storyBar{margin:10px 0}.reading .day img,.reading .tour .photo{display:none}.reading .day{padding-top:10px}.reading .day p{margin:6px 0}}
 
+
+.dayBooking{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:2px;margin:10px 0}
+.dayBooking .inlineBook{flex:0 1 auto;min-width:0;max-width:100%;margin:0;font-weight:500;line-height:1.72;align-items:baseline;text-align:left}
+.dayBooking small{color:var(--note);white-space:nowrap;font-size:.84rem}
+.mapView .line{flex-wrap:wrap;gap:5px 12px}
+.day:target,.day .label:target,.story .reading section:target{scroll-margin-top:22px}
+@media(min-width:681px){.readingPair .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.readingPair{max-width:1020px}}
+@media print{.dayBooking{display:none}}
+

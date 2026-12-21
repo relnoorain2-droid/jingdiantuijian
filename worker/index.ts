@@ -11,7 +11,8 @@ export default {
   if(hostname==='www.'+domain||(hostname===domain&&protocol==='http:')){
    return Response.redirect(canonicalOrigin+pathname+search,308)
   }
-  if(!pathname.startsWith('/api/'))return env.ASSETS.fetch(req)
+  const booking=pathname.startsWith('/book/')
+  if(!booking&&!pathname.startsWith('/api/'))return env.ASSETS.fetch(req)
   const empty=(status:number)=>new Response(null,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
   try{
    // Verify form storage without accessing individual messages or sending mail.
@@ -20,10 +21,10 @@ export default {
     return empty(204)
    }
    if(pathname==='/api/mail')return req.method==='POST'?await mail(req,env):empty(405)
-   if(pathname!=='/api/plan'&&pathname!=='/api/go')return empty(404)
+   if(!booking&&pathname!=='/api/plan'&&pathname!=='/api/go')return empty(404)
    if(!['GET','HEAD'].includes(req.method))return empty(405)
    if(pathname==='/api/plan')return plan(req)
-   if(pathname==='/api/go')return go(req,env,ctx)
+   if(booking||pathname==='/api/go')return go(req,env,ctx)
    return empty(404)
   }catch{
    return empty(503)

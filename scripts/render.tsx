@@ -1,7 +1,8 @@
 import {renderToString} from 'react-dom/server'
 import {mkdir,writeFile,appendFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
-import {brand,canonicalOrigin,paths} from '@/lib/site'
+import {brand,canonicalOrigin,itineraryFile,paths} from '@/lib/site'
+import {GET as itinerary} from '@/app/api/plan/route'
 import {library} from '@/lib/catalog'
 import {meta,sitePage} from '@/app/render'
 import {GET as sitemap} from '@/app/sitemap.xml/route'
@@ -68,5 +69,11 @@ export async function render(out:string,{style,script,font}:{style:string,script
  await appendFile(join(out,'_headers'),'\n'+hints+'\n')
  await writeFile(join(out,'sitemap.xml'),await (await sitemap()).text())
  await writeFile(join(out,'robots.txt'),await (await robots()).text())
+ await mkdir(join(out,'itineraries'),{recursive:true})
+ for(const guide of guides){
+  const csv=await itinerary(new Request(canonicalOrigin+'/api/plan?guide='+guide.slug))
+  if(!csv.ok)throw Error('No itinerary for '+guide.slug)
+  await writeFile(join(out,itineraryFile(guide.slug)),new Uint8Array(await csv.arrayBuffer()))
+ }
  console.log('Built '+pages.length+' pages including the error page, sitemap and robots file.')
 }

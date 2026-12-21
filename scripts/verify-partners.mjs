@@ -7,6 +7,12 @@ export async function verifyPartners(base){
  assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(base)||base==='https://jingdiantuijian.com')
  const guides=data('seed').filter(g=>g.published)
  const {placements,tours}=data('partners')
+ const products=new Map(guides.flatMap(g=>g.options.map(o=>[o.id,o])))
+ for(const guide of guides){
+  const paths=guide.options.map(o=>o.path)
+  assert.equal(new Set(paths).size,paths.length)
+  assert(paths.every(value=>/^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)))
+ }
  const pages=['/','/experiences',...guides.map(g=>'/guide/'+g.slug)]
  const check=new Map(),paid=new Set(),ids=new Set()
  let num=0,buttons=0
@@ -15,17 +21,22 @@ export async function verifyPartners(base){
   assert.equal(page.status,200,path)
   const html=await page.text()
   const body=html.split('<main>').at(-1).split('</main>')[0]
-  const links=Array.from(body.matchAll(/<a [^>]*?href="(\/api\/go\?[^"]*)"[^>]*?>/g))
+  assert(!body.includes('href="/api/'),path)
+  const links=Array.from(body.matchAll(/<a [^>]*?href="(\/book\/[^"]*)"[^>]*?>/g))
   assert(links.length>0,path)
   let ads=0
   for(const [anchor,href] of links){
    const target=new URL(href.replaceAll('&amp;','&'),base)
-   const slug=target.searchParams.get('g'),key=target.searchParams.get('k')
+   const [,,slug,product]=target.pathname.split('/')
+   assert.equal(target.href,base+'/book/'+slug+'/'+product)
+   const key=product==='hotels'?'hotel':product
    if(key==='sponsor')continue
    const guide=guides.find(g=>g.slug===slug)
    assert(guide,href)
    if(path.startsWith('/guide/'))assert.equal(slug,path.split('/').at(-1))
-   const tour=key.startsWith('tour-')?tours[key.slice(5)]:null
+   const local=guide.options.find(o=>o.path===product)
+   const offer=local||(slug==='japan-7-days'&&[...products.values()].find(o=>o.path===product))
+   const tour=offer?tours[offer.id]:null
    const service=[''+slug,'city:'+guide.city,'country:'+guide.country,'*']
     .map(scope=>placements.find(r=>r.enabled&&r.scope===scope&&r.slot===key)).find(Boolean)
    assert(tour||service,href)
@@ -41,6 +52,12 @@ export async function verifyPartners(base){
    assert(anchor.includes('noopener')&&anchor.includes('target="_blank"'),anchor)
    assert.equal(new URL(dest).protocol,'https:')
    check.set(target.href,new URL(dest).href)
+  }
+  if(path==='/experiences'){
+   for(const o of products.values()){
+    const card=body.split('<article id="tour-'+o.id+'"').at(1)?.split('</article>')[0]
+    assert(card?.includes('/'+o.path+'"')&&card.includes(o.cta),o.id)
+   }
   }
   if(ads){
    assert(body.includes('佣金')&&body.includes('href="/disclosure"'),path)
