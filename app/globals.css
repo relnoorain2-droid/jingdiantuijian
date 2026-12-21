@@ -69,3 +69,16 @@ footer{border-top:1px solid var(--line);background:#f9faf8}footer>div{padding:38
 .transfer .textBtn{font-size:.98rem}
 @media print{.transfer .textBtn{display:none}}
 
+.reading .linkNotice{margin:15px 0 19px;line-height:1.65}
+.anchorbar a[href="#experiences"]{font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.routeChoice,.routeChoice:target{scroll-margin-top:25px}
+.routeChoice p{font-size:1.02rem;line-height:1.95;margin:16px 0}
+.routeChoice a{font-weight:600;text-underline-offset:4px}
+.routeChoice a svg{margin-inline-start:4px;vertical-align:-1px}
+.routeChoice .sourceTag{font-size:.85rem;color:var(--note);white-space:nowrap}
+.openingChoice p{margin:16px 0 0}
+.routeChoice:target{border-left:3px solid #83a297;padding-left:14px}
+.jumpChoices{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px;padding:7px 0 22px;font-size:.94rem;line-height:1.8;color:var(--note)}
+.jumpChoices a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+@media print{.jumpChoices,.routeChoice a,.routeChoice .sourceTag{display:none}}
+

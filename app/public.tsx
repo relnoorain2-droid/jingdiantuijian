@@ -201,8 +201,36 @@ function MishimaTransfer(){
   <a className="textBtn" href="/itineraries/mishima-transfer.csv" download="三島轉車筆記.csv"><Download size={17}/>下載轉車表與問路日語</a>
  </div>
 }
+// Each activity has one home in a guide. The opening choice answers a timing
+// question, and a few activities fit better next to the walk that leads there.
+const routeChoices:Record<string,{first:string,lead:string,onRoute:string[]}>={
+ kyoto:{first:'hozugawa-boat',lead:'想坐船進嵐山，第二天就得先去龜岡。保津川遊船從那裡出發，下船後再慢慢走到渡月橋。',onRoute:['gion-tea','fushimi-walk']},
+ 'swiss-alps':{first:'first-cable-car',lead:'打算去費爾斯特走懸崖步道，查票時先選手上的交通通票，再看來回纜車還要付多少。',onRoute:['lucerne-yacht']},
+ fuji:{first:'kawaguchiko-bus',lead:'在新宿搭高速巴士，先把回程時間也查好。隔天想上忠靈塔拍五重塔，別訂太早回東京的車。',onRoute:['kawaguchi-cruise']},
+ paris:{first:'orsay',lead:'第二天的散步從奧賽美術館開始。先選好入館時間，再決定午餐要留在館內，還是往藝術橋走。',onRoute:['seine-cruise']},
+ tokyo:{first:'tokyo-skytree',lead:'想換個角度俯瞰東京？晴空塔有 350 公尺的天望甲板，也有加上 450 公尺天望迴廊的票種。',onRoute:['asakusa-ueno']},
+ venice:{first:'doges-palace',lead:'想從嘆息橋裡面往外看，得先進總督宮。把入場時間記下來，再倒推幾點從里亞托橋出發。',onRoute:['venice-gondola']},
+ queenstown:{first:'shotover',lead:'想在湖邊散步之外加一趟沙特歐瓦河快艇，記得把來回接駁也算進去。先核對集合地點與乘客限制。',onRoute:['arrowtown-wanaka']},
+ 'japan-7-days':{first:'kawaguchiko-bus',lead:'第三天從新宿出發。先查抵達河口湖的時間，扣掉寄放行李和轉車的空檔，再決定能不能趕到大石公園看日落。',onRoute:['tokyo-skytree','gion-tea']}
+}
+function RouteChoice({g,o,lead}:{g:Guide,o:Offer,lead?:string}){
+ const {s}=useSite()
+ const partner=tourRule(s,g,o)
+ return <article id={'tour-'+o.id} className={'routeChoice'+(lead?' openingChoice':'')} aria-label={o.name}>
+  <p>{lead||o.detail}{' '}
+   <a href={go(g,o)} rel={partner?'sponsored noopener':'noopener'} target="_blank" aria-label={o.name+'，'+o.cta+'，'+o.provider+(partner?'，合作連結':'')}>
+    {o.cta}<ExternalLink size={14}/>
+   </a>{' '}
+   <span className="sourceTag" data-nosnippet="">{o.provider}{partner?' · 合作連結':''}</span>
+  </p>
+ </article>
+}
 function Article({g}:{g:Guide}){
  const {s,guides,notify}=useSite(),bookings=bookingSlots(s,g),ad=s.sponsor.guide===g.slug&&s.sponsor.url?s.sponsor:null
+ const choice=routeChoices[g.slug]
+ const first=g.options.find(o=>o.id===choice?.first)
+ const onRoute=g.options.filter(o=>o!==first&&o.day>0&&o.day<=g.days.length&&choice?.onRoute.includes(o.id))
+ const otherOptions=g.options.filter(o=>o!==first&&!onRoute.includes(o)).sort((a,b)=>(a.day||Infinity)-(b.day||Infinity))
  const next=readingList[g.slug]||[]
  const related=next.flatMap(slug=>guides.filter(x=>x.slug===slug))
  return <><article className="story"><div className="wrap"><div className="printName" data-nosnippet=""><Logo/><span>{domain+toUrl(g.slug)}</span></div><div className="crumb" data-nosnippet=""><a href="/">首頁</a> / <a href="/guides">行程攻略</a> / <span>{g.country}・{g.city}</span></div>
@@ -211,18 +239,20 @@ function Article({g}:{g:Guide}){
  <div className="reading">
  {ad&&<div className="notice">本篇包含與 {ad.brand} 的贊助合作。<a href={go(g,'sponsor')} target="_blank" rel="sponsored noopener">{ad.copy}</a></div>}
  <p className="intro">{g.intro}</p>
- <div className="anchorbar" data-nosnippet=""><a href="#map">路線總覽</a><a href="#day-1">每日行程</a><a href="#tips">交通與住宿</a>{g.options.length>0&&<a href="#experiences">體驗與門票</a>}<a href="#sources">實用連結</a></div>
+ <div className="anchorbar" data-nosnippet=""><a href="#map">路線總覽</a><a href="#day-1">每日行程</a>{g.options.length>0&&<a href="#experiences">門票與體驗預訂</a>}<a href="#tips">住宿與交通</a><a href="#sources">實用連結</a></div>
+ {(bookings.length>0||g.options.some(o=>tourRule(s,g,o)))&&<div className="linkNotice" data-nosnippet="">透過下方標有「合作連結」的網址預訂，本站可能獲得佣金。<a href="/disclosure">合作聲明</a></div>}
+ {first&&<RouteChoice g={g} o={first} lead={choice.lead}/>}
  <h2><Map/>路線總覽</h2><RouteMap g={g}/>
  {g.days.map((d,i)=><section key={i} className="day" id={'day-'+(i+1)}><div className="label" id={'d'+i}>第 {i+1} 天</div><h2>{d.name}</h2><img loading="lazy" decoding="async" className="wide" src={img(d.photo)} srcSet={img(d.photo,true)+' 600w, '+img(d.photo)+' 1600w'} sizes="(max-width: 680px) 89vw, 790px" alt={d.name}/>
  <div className="stops">{d.route.split('｜').map((v,k)=><a key={k} href={'https://www.google.com/maps/search/?api=1&query='+encode(d.mapQueries[k])} target="_blank" rel="noopener"><MapPin size={16}/>{v}</a>)}</div>
  {d.body.split('\n').map((p,n)=><p key={n}>{p}</p>)}{d.tip&&<aside><b>{d.tipTitle}</b>{d.tip}</aside>}
+ {onRoute.filter(o=>o.day===i+1).map(o=><RouteChoice key={o.id} g={g} o={o}/>)}
  {g.slug==='japan-7-days'&&i===3&&<MishimaTransfer/>}
  </section>)}
  <section id="tips"><h2>交通、住宿與花費</h2>
- {(bookings.length>0||g.options.some(o=>tourRule(s,g,o)))&&<div className="linkNotice" data-nosnippet="">透過下方標有「合作連結」的網址預訂，本站可能獲得佣金。<a href="/disclosure">合作聲明</a></div>}
  <TripDetails g={g}/>
  </section>
- {g.options.length>0&&<section id="experiences"><h2>{g.optionsTitle}</h2><p className="sub">{g.optionsNote}</p>{[...g.options].sort((a,b)=>(a.day||Infinity)-(b.day||Infinity)).map(o=><Tour key={o.id} g={g} o={o} small/>)}</section>}
+ {g.options.length>0&&<section id="experiences"><h2>{g.optionsTitle}</h2><p className="sub">{g.optionsNote}</p>{first&&<div className="jumpChoices" data-nosnippet=""><span>回看沿途提過的安排</span>{[first,...onRoute].map(o=><a key={o.id} href={'#tour-'+o.id}>{o.name}</a>)}</div>}{otherOptions.map(o=><Tour key={o.id} g={g} o={o} small/>)}</section>}
  <section id="reader-question"><h2>{g.question}</h2><p>{g.answer}</p></section>
  {g.country==='日本'&&g.slug!=='japan-7-days'&&guides.some(x=>x.slug==='japan-7-days')&&<a className="tripNext" href="/guide/japan-7-days"><img src={img('kawaguchi-lake1',true)} alt="河口湖街道與遠方的富士山" loading="lazy"/><div><small>延伸閱讀</small><h3>日本自由行七天六夜，東京、河口湖和京都怎麼串在一起？</h3></div></a>}
  <section id="sources"><h2>{g.sourceTitle}</h2><p>{g.sourceNote}</p><div className="sources">{g.links.map((a,i)=><a key={i} className="textBtn" href={a.url} rel="noopener" target="_blank">{a.label}<ExternalLink size={15}/></a>)}</div></section>

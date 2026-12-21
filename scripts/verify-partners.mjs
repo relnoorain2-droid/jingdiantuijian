@@ -36,7 +36,14 @@ export async function verifyPartners(base){
   }else{
    assert(links.length>0,path)
    assert.equal(new Set(links.map(m=>m[1])).size,links.length,'Repeated booking call on '+path)
-   assert(!body.split('id="tips"')[0].match(/href="\/book\/[^/]+\/(?!sponsor")/),'Keep everyday itinerary text free of sales links')
+   const byMap=body.split('id="map"')[0]
+   const beforeDays=body.split('id="day-1"')[0]
+   assert.equal((byMap.match(/href="\/book\/[^/]+\/(?!sponsor")/g)||[]).length,1,path+' needs one opening recommendation')
+   assert(beforeDays.includes('href="#experiences"')&&beforeDays.includes('href="#tips"'))
+   assert(byMap.indexOf('佣金')>=0&&byMap.indexOf('佣金')<byMap.indexOf('class="routeChoice'),path+' disclosure precedes the first recommendation')
+   const days=body.split('<section class="day"').slice(1).map(s=>s.split('</section>')[0])
+   assert(days.some(s=>s.includes('href="/book/')),path+' needs a booking option on the relevant day')
+   assert(days.every(s=>(s.match(/href="\/book\//g)||[]).length<=1),path+' has a crowded day')
    const details=[...body.matchAll(/<article id="tour-([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/article>/g)]
    const guide=guides.find(g=>path==='/guide/'+g.slug)
    if(guide.options.length)assert.equal(details.length,guide.options.length)
@@ -77,6 +84,7 @@ export async function verifyPartners(base){
   }
   if(ads){
    assert(body.includes('佣金')&&body.includes('href="/disclosure"'),path)
+   assert(ads>=2,path+' needs multiple relevant partner links')
    assert((body.match(/合作連結/g)||[]).length>=ads,path)
   }
   buttons+=links.length
