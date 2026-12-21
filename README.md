@@ -4,7 +4,7 @@ Traditional Chinese travel guides for Taiwan and Hong Kong readers. This reposit
 
 ## Publishing
 
-The production branch is `main`. Cloudflare Workers Builds uses the repository root, `npm run build` and `npx wrangler deploy` with the committed lockfile. The HTML, sitemap, robots file, images and content-hashed JavaScript and CSS are served as static assets. Only the API uses the Worker for a matching public route. Cloudflare D1 provides the `DB` binding. Apply schema changes separately before releasing code that depends on them. Run `npx wrangler d1 migrations apply DB --remote` from an authorized session for the correct account. Initial table creation is idempotent.
+The production branch is `main`. Cloudflare Pages uses the GitHub integration, repository root, `npm run build` and `dist` output directory. The build bundles the API as a Pages module worker and limits function invocations to `/api/*`. The HTML, sitemap, robots file, images and content-hashed JavaScript and CSS are served as static assets. Only the API uses the Worker for a matching public route. Cloudflare D1 provides the `DB` binding. Apply schema changes separately before releasing code that depends on them. Run `npx wrangler d1 migrations apply DB --remote` from an authorized session for the correct account. Initial table creation is idempotent.
 
 ## Local checks
 
@@ -14,10 +14,10 @@ Use Node 22.13+ or 24. From the repository root run
 npm ci
 npm run build
 npm run db:local
-npm run dev -- --port 8594
+npm run dev -- --port 8595
 ```
 
-In a second terminal run `npm run check -- 8594`. Use `--isolated-forms` only with an isolated local database on port 8594. The verifier checks the public routes, structured data, images, sitemap, branding, downloadable itineraries and all partner redirects without opening bookings.
+In a second terminal run `npm run check -- 8595`. Use `--isolated-forms` only with an isolated local database on port 8595. The verifier checks the public routes, structured data, images, sitemap, branding, downloadable itineraries and all partner redirects without opening bookings.
 
 ## Content
 

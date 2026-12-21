@@ -7,7 +7,7 @@ const posts=data('seed').filter(g=>g.published)
 const config=data('partners')
 const origin='https://jingdiantuijian.com'
 const name='景點推薦'
-const base='http://127.0.0.1:'+Number(process.argv[2]||5173)
+const base='http://127.0.0.1:'+Number(process.argv[2]||8595)
 const fetchPage=async(path,init={},status=200)=>{
  const r=await fetch(base+path,{redirect:'manual',...init})
  assert.equal(r.status,status,path+' '+r.status)
@@ -105,7 +105,7 @@ const mail=body=>({method:'POST',headers:{origin:base,'Content-Type':'applicatio
 await fetchPage('/api/mail',mail({}),400)
 assert(!map.includes('/admin'))
 console.log('Public routes, crawler rules, retired paths, '+posts.length+' articles and CSVs, all images, '+count+' tour redirects passed.')
-if(process.argv.includes('--isolated-forms')&&base.endsWith(':8594')){
+if(process.argv.includes('--isolated-forms')&&base.endsWith(':8595')){
  for(const kind of ['Partner','Subscriber']){
   const record={kind,name:'Test',email:'forms@example.invalid',note:'Isolated check',consent:'yes',trap:''}
   await fetchPage('/api/mail',mail(record))

@@ -23,3 +23,9 @@ const assets={script:await asset('js',browser.outputFiles[0].contents),style:awa
 await build({entryPoints:['scripts/render.tsx'],outfile:'.build/render.mjs',bundle:true,platform:'node',format:'esm',packages:'external',define:production})
 const {render}=await import('../.build/render.mjs')
 await render(out,assets)
+
+await build({
+ entryPoints:['worker/index.ts'],outfile:'dist/_worker.js',
+ bundle:true,platform:'browser',format:'esm',minify:true,
+ external:['cloudflare:workers'],target:'es2022',define:production
+})

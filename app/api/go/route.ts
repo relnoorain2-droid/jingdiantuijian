@@ -1,7 +1,7 @@
-import {db} from "../../../worker/db"
+import type {Bindings} from "../../../worker/db"
 import {library,settings,original} from "@/lib/store"
 import {tourRule,bookingSlots} from "@/lib/site"
-export async function GET(req:Request){
+export async function GET(req:Request,env:Bindings){
  const p=new URL(req.url).searchParams
  const g=(await library()).find(x=>x.slug===p.get('g'))
  if(!g)return new Response(null,{status:404})
@@ -12,7 +12,7 @@ export async function GET(req:Request){
  const target=ad?s.sponsor.url:item?.url||(offer&&original(offer))
  if(!target||!target.startsWith('https://'))return new Response(null,{status:404})
  if(req.method==='GET'&&!req.headers.get('sec-purpose')?.includes('prefetch')){
- try{await db().prepare("INSERT INTO clicks(slug,label,provider,time) VALUES(?,?,?,?)").bind(g.slug,ad?s.sponsor.brand:offer?.name||k,ad?'Sponsor':item?.network||'Direct (untracked)',new Date().toISOString()).run()}catch{console.warn("Could not record outgoing click")}
+ try{await env.DB.prepare("INSERT INTO clicks(slug,label,provider,time) VALUES(?,?,?,?)").bind(g.slug,ad?s.sponsor.brand:offer?.name||k,ad?'Sponsor':item?.network||'Direct (untracked)',new Date().toISOString()).run()}catch{console.warn("Could not record outgoing click")}
  }
  return new Response(null,{status:302,headers:{Location:new URL(target).href,'Cache-Control':'private,no-store','X-Robots-Tag':'noindex'}})
 }

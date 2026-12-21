@@ -3,7 +3,7 @@ import {GET as plan} from '../app/api/plan/route'
 import {POST as mail} from '../app/api/mail/route'
 import {canonicalOrigin, domain} from '../lib/site'
 
-interface Bindings { DB:D1Database, ASSETS:Fetcher }
+import type {Bindings} from './db'
 
 export default {
  async fetch(req:Request, env:Bindings):Promise<Response> {
@@ -14,11 +14,11 @@ export default {
   if(!pathname.startsWith('/api/'))return env.ASSETS.fetch(req)
   const fail=(status:number)=>new Response(null,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
   try{
-   if(pathname==='/api/mail')return req.method==='POST'?await mail(req):fail(405)
+   if(pathname==='/api/mail')return req.method==='POST'?await mail(req,env):fail(405)
    if(pathname!=='/api/plan'&&pathname!=='/api/go')return fail(404)
    if(!['GET','HEAD'].includes(req.method))return fail(405)
    if(pathname==='/api/plan')return plan(req)
-   if(pathname==='/api/go')return go(req)
+   if(pathname==='/api/go')return go(req,env)
    return fail(404)
   }catch{
    return fail(503)

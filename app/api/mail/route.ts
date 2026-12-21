@@ -1,6 +1,5 @@
-import {env} from 'cloudflare:workers'
 import {brand} from '@/lib/site'
-import {db} from '../../../worker/db'
+import type {Bindings} from '../../../worker/db'
 import {z} from 'zod'
 
 const entry=z.object({
@@ -10,8 +9,8 @@ const entry=z.object({
  consent:z.literal('yes'),trap:z.literal('').optional()
 })
 // Only a publisher-supplied destination can receive a notification.
-async function notify(m:z.infer<typeof entry>){
- const {RESEND_API_KEY,CONTACT_FROM,CONTACT_TO}=env as unknown as Record<string,string>
+async function notify(m:z.infer<typeof entry>,env:Bindings){
+ const {RESEND_API_KEY,CONTACT_FROM,CONTACT_TO}=env
  if(m.kind!=='Partner'||!RESEND_API_KEY||!CONTACT_TO||!CONTACT_FROM)return
  try{
  const result=await fetch('https://api.resend.com/emails',{method:'POST',headers:{
@@ -23,14 +22,14 @@ async function notify(m:z.infer<typeof entry>){
  if(!result.ok)console.warn('Contact notification failed. Message stored.',result.status)
  }catch{console.warn('Contact notification unavailable. Message stored.')}
 }
-export async function POST(req:Request){
+export async function POST(req:Request,env:Bindings){
  const bad=()=>new Response(null,{status:400})
  if(req.headers.get('origin')!==new URL(req.url).origin||!req.headers.get('content-type')?.includes('application/json')||Number(req.headers.get('content-length'))>18000)return bad()
  const parsed=entry.safeParse(await req.json().catch(()=>null))
  if(!parsed.success)return bad()
  const m=parsed.data,now=new Date().toISOString()
  if(m.kind==='Partner'&&(!m.name||!m.note))return bad()
- const result=await db().prepare("INSERT INTO mail(kind,name,email,note,time,status) SELECT ?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM mail WHERE email=? AND kind=? AND (kind='Subscriber' OR time>?))").bind(m.kind,m.name,m.email,m.note,now,'New',m.email,m.kind,new Date(Date.now()-60000).toISOString()).run()
- if(result.meta.changes>0)await notify(m)
+ const result=await env.DB.prepare("INSERT INTO mail(kind,name,email,note,time,status) SELECT ?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM mail WHERE email=? AND kind=? AND (kind='Subscriber' OR time>?))").bind(m.kind,m.name,m.email,m.note,now,'New',m.email,m.kind,new Date(Date.now()-60000).toISOString()).run()
+ if(result.meta.changes>0)await notify(m,env)
  return Response.json({ok:true},{headers:{'Cache-Control':'no-store'}})
 }

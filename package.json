@@ -8,9 +8,8 @@
   },
   "scripts": {
     "build": "tsc --noEmit && node scripts/build.mjs",
-    "dev": "wrangler dev --local --ip 127.0.0.1",
+    "dev": "wrangler pages dev dist --ip 127.0.0.1",
     "db:local": "wrangler d1 migrations apply DB --local",
-    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
     "check": "node scripts/verify-site.mjs"
   },
   "dependencies": {
