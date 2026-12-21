@@ -66,10 +66,30 @@ function Featured(){
  return <section className="wrap featured"><Section text="精選行程"><Tabs list={regions.filter(r=>r==='全部'||guides.some(g=>g.region===r))} value={reg} on={R}/></Section><Cards items={sorted.filter(g=>reg==='全部'||g.region===reg).slice(0,6)}/><div className="center"><a className="borderBtn" href="/guides"><Map size={18}/>瀏覽所有行程</a></div></section>
 }
 function Tour({g,o,small=false}:{g:GuideCard,o:Offer,small?:boolean}){
- const {s}=useSite(),link=tourRule(s,g,o)
- const route=toUrl(g.slug)+(o.day?dayAnchor(o.day):'#map')
- const preview=small?route:toUrl(g.slug)+'#tour-'+o.id
- return <article id={'tour-'+o.id} className={'tour '+(small?'mini':'')}><a className="photo" href={preview}><img loading="lazy" src={img(o.photo,true)} alt={o.name}/></a><div><div className="meta" data-nosnippet=""><span>{g.city}・{o.kind}</span><span><Clock/>{o.length}</span></div><h3>{o.name}</h3><p>{o.detail}</p><a className="inRoute" href={route}><MapPin size={15}/>{o.day?'第 '+o.day+' 天的路線':'查看行程總覽'}</a><div className="tourLinks" data-nosnippet=""><a className="textBtn" target="_blank" rel={link?'sponsored noopener':'noopener'} href={go(g,o)} aria-label={o.cta+'，'+o.name+'，'+o.provider+(link?'，合作連結':'')}>{o.cta}<ExternalLink size={15}/></a><small>{link?'合作連結 · ':''}{o.provider}</small></div></div></article>
+ const {s}=useSite()
+ const partner=small&&tourRule(s,g,o)
+ const route=o.day?dayAnchor(o.day):'#map'
+ const preview=toUrl(g.slug)+'#tour-'+o.id
+ return <article id={'tour-'+o.id} className={'tour '+(small?'mini':'preview')}>
+  <a className="photo" href={small?route:preview} aria-label={small?o.name+'的路線':o.name+'的行程說明'}>
+   <img loading="lazy" decoding="async" src={img(o.photo,true)} alt={o.name}/>
+  </a>
+  <div>
+   <div className="meta" data-nosnippet="">
+    <span>{g.city}・{o.kind}</span><span><Clock/>{o.length}</span>
+    {small&&<a className="routeDay" href={route}>{o.day?'第 '+o.day+' 天':'路線總覽'}</a>}
+   </div>
+   <h3>{o.name}</h3><p>{o.detail}</p>
+   {small?<div className="tourLinks" data-nosnippet="">
+    <a className="textBtn" target="_blank" rel={partner?'sponsored noopener':'noopener'} href={go(g,o)} aria-label={o.cta+'，'+o.name+'，'+o.provider+(partner?'，合作連結':'')}>
+     {o.cta}<ExternalLink size={15}/>
+    </a>
+    <small>{o.provider}{partner?' · 合作連結':''}</small>
+   </div>:<a className="inRoute" href={preview}>
+    {o.day?g.city+'第 '+o.day+' 天的安排':'看'+g.city+'的行程建議'}<ArrowRight size={16}/>
+   </a>}
+  </div>
+ </article>
 }
 function RailNote(){
  return <aside className="wrap railNote" aria-labelledby="transfer-title">
@@ -92,13 +112,10 @@ function RailNote(){
   </div>
  </aside>
 }
-function LinkNotice(){
- return <p className="linkNotice">透過「合作連結」完成預訂，本站可能獲得佣金。<a href="/disclosure">合作聲明</a></p>
-}
 function Home(){
- const {guides,s}=useSite(),tours=['kyoto','venice','swiss-alps'].flatMap(k=>guides.filter(g=>g.slug===k&&g.options.length))
+ const {guides}=useSite(),tours=['kyoto','venice','swiss-alps'].flatMap(k=>guides.filter(g=>g.slug===k&&g.options.length))
  const picks=tours.map(g=>({g,o:g.options[0]}))
- return <><Hero/><Featured/>{guides.some(g=>g.slug==='japan-7-days')&&<RailNote/>}{!!tours.length&&<section className="tint"><div className="wrap"><Section text="在地體驗"><a className="textBtn" href="/experiences">所有體驗</a></Section>{picks.some(({g,o})=>tourRule(s,g,o))&&<LinkNotice/>}<div className="grid">{picks.map(({g,o})=><Tour key={g.slug} g={g} o={o}/>)}</div></div></section>}<div className="wrap letter" data-nosnippet=""><div><h2>新行程來信</h2><p>有新路線時，寄一份行程和沿途的交通筆記給你。</p></div><Contact/></div></>
+ return <><Hero/><Featured/>{guides.some(g=>g.slug==='japan-7-days')&&<RailNote/>}{!!tours.length&&<section className="tint"><div className="wrap"><Section text="在地體驗"><a className="textBtn" href="/experiences">所有體驗</a></Section><div className="grid">{picks.map(({g,o})=><Tour key={g.slug} g={g} o={o}/>)}</div></div></section>}<div className="wrap letter" data-nosnippet=""><div><h2>新行程來信</h2><p>有新路線時，寄一份行程和沿途的交通筆記給你。</p></div><Contact/></div></>
 }
 function Contact({partner=false}:{partner?:boolean}){
  const [state,S]=useState(''),[busy,B]=useState(false)
@@ -111,7 +128,7 @@ function Contact({partner=false}:{partner?:boolean}){
  {state==='error'&&<p role="alert">未能送出，請檢查內容並重試。</p>}</form>
 }
 function Listing({page}:{page:string}){
- const {guides,saved,s,intro}=useSite(),tour=page==='experiences',savedOnly=page==='saved'
+ const {guides,saved,intro}=useSite(),tour=page==='experiences',savedOnly=page==='saved'
  const [q,Q]=useState(''),[city,C]=useState(''),[reg,R]=useState('全部'),[kind,K]=useState('全部'),[days,N]=useState('')
  useEffect(()=>{const params=new URLSearchParams(location.search);Q(params.get('q')||'');C(params.get('city')||'')},[])
  const {matches,pending}=useGuideSearch(q,!tour&&!!q)
@@ -122,7 +139,6 @@ function Listing({page}:{page:string}){
  <div className="filters" data-nosnippet=""><label><Search size={19}/><input placeholder="目的地、景點或關鍵字" aria-label="搜尋攻略" value={q} onChange={e=>Q(e.target.value)}/></label><select aria-label="目的地" value={city} onChange={e=>{C(e.target.value);R('全部')}}><option value="">全部目的地</option>{cities(guides.filter(g=>!tour||g.slug!=='japan-7-days')).map(c=><option key={c}>{c}</option>)}</select>
  {!tour&&<select aria-label="天數" value={days} onChange={e=>N(e.target.value)}><option value="">所有天數</option><option value="1">一日遊</option><option value="2">兩天</option><option value="3">三天</option><option value="4">四天以上</option></select>}<button className="textBtn" onClick={()=>{Q('');C('');N('');K('全部');R('全部');window.history.replaceState(null,'',location.pathname)}}>清除篩選</button></div>
  <div className="sectionTitle" data-nosnippet=""><Tabs list={tour?['全部',...new Set(guides.flatMap(g=>g.options.map(o=>o.kind)))]:regions.filter(r=>r==='全部'||guides.some(g=>g.region===r))} value={tour?kind:reg} on={v=>{if(tour)K(v);else{R(v);C('')}}}/><small>共 {tour?activities.length:items.length} {tour?'項體驗':'篇行程'}</small></div>
- {tour&&activities.some(({g,o})=>tourRule(s,g,o))&&<LinkNotice/>}
  {pending&&!items.length?<p role="status">正在查找行程…</p>:!(tour?activities.length:items.length)?<div className="empty"><Compass/><h3>{savedOnly&&!saved.length?'按一下書籤，就能把行程留在這裡。':'找不到符合條件的結果'}</h3><a className="borderBtn" href={tour?'/experiences':'/guides'}>瀏覽全部{tour?'體驗':'行程'}</a></div>:tour?<div className="grid">{activities.map(({g,o})=><Tour key={g.slug+o.name} g={g} o={o}/>)}</div>:<Cards items={items}/>}</div>
 }
 function Destinations(){
@@ -194,7 +210,6 @@ function Article({g}:{g:Guide}){
  <img className={'wide '+g.cover} src={img(g.cover)} srcSet={img(g.cover,true)+' 600w, '+img(g.cover)+' 1600w'} sizes="90vw" fetchPriority="high" alt={g.city}/></div>
  <div className="reading">
  {ad&&<div className="notice">本篇包含與 {ad.brand} 的贊助合作。<a href={go(g,'sponsor')} target="_blank" rel="sponsored noopener">{ad.copy}</a></div>}
- {(bookings.length>0||g.options.some(o=>tourRule(s,g,o)))&&<p className="notice">本文含合作連結，經連結完成預訂後，本站可能獲得佣金。<a href="/disclosure">了解詳情</a></p>}
  <p className="intro">{g.intro}</p>
  <div className="anchorbar" data-nosnippet=""><a href="#map">路線總覽</a><a href="#day-1">每日行程</a><a href="#tips">交通與住宿</a>{g.options.length>0&&<a href="#experiences">體驗與門票</a>}<a href="#sources">實用連結</a></div>
  <h2><Map/>路線總覽</h2><RouteMap g={g}/>
@@ -202,17 +217,9 @@ function Article({g}:{g:Guide}){
  <div className="stops">{d.route.split('｜').map((v,k)=><a key={k} href={'https://www.google.com/maps/search/?api=1&query='+encode(d.mapQueries[k])} target="_blank" rel="noopener"><MapPin size={16}/>{v}</a>)}</div>
  {d.body.split('\n').map((p,n)=><p key={n}>{p}</p>)}{d.tip&&<aside><b>{d.tipTitle}</b>{d.tip}</aside>}
  {g.slug==='japan-7-days'&&i===3&&<MishimaTransfer/>}
- {g.options.filter(o=>o.day===i+1).map(o=>{
-   const partner=tourRule(s,g,o)
-   return <div key={o.id} className="dayBooking" data-nosnippet="">
-    <a className="textBtn inlineBook" href={go(g,o)} rel={partner?'sponsored noopener':'noopener'} target="_blank">
-     <span>{o.inline}</span><ExternalLink size={15}/>
-    </a>
-    <small>{o.provider}{partner?' · 合作連結':''}</small>
-   </div>
-  })}
  </section>)}
  <section id="tips"><h2>交通、住宿與花費</h2>
+ {(bookings.length>0||g.options.some(o=>tourRule(s,g,o)))&&<div className="linkNotice" data-nosnippet="">透過下方標有「合作連結」的網址預訂，本站可能獲得佣金。<a href="/disclosure">合作聲明</a></div>}
  <TripDetails g={g}/>
  </section>
  {g.options.length>0&&<section id="experiences"><h2>{g.optionsTitle}</h2><p className="sub">{g.optionsNote}</p>{[...g.options].sort((a,b)=>(a.day||Infinity)-(b.day||Infinity)).map(o=><Tour key={o.id} g={g} o={o} small/>)}</section>}

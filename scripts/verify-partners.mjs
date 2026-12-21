@@ -23,7 +23,29 @@ export async function verifyPartners(base){
   const body=html.split('<main>').at(-1).split('</main>')[0]
   assert(!body.includes('href="/api/'),path)
   const links=Array.from(body.matchAll(/<a [^>]*?href="(\/book\/[^"]*)"[^>]*?>/g))
-  assert(links.length>0,path)
+  if(path==='/'||path==='/experiences'){
+   assert.equal(links.length,0,'No direct booking links on '+path)
+   assert(!body.includes('rel="sponsored'),path)
+   const cards=[...body.matchAll(/<article id="tour-([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+   assert.equal(cards.length,path==='/'?3:products.size,path)
+   for(const [,id,card] of cards){
+    const guide=guides.find(g=>g.options.some(o=>o.id===id))
+    assert(guide&&card.includes('href="/guide/'+guide.slug+'#tour-'+id+'"'),id)
+    assert(!card.includes('target="_blank"'),id)
+   }
+  }else{
+   assert(links.length>0,path)
+   assert.equal(new Set(links.map(m=>m[1])).size,links.length,'Repeated booking call on '+path)
+   assert(!body.split('id="tips"')[0].match(/href="\/book\/[^/]+\/(?!sponsor")/),'Keep everyday itinerary text free of sales links')
+   const details=[...body.matchAll(/<article id="tour-([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+   const guide=guides.find(g=>path==='/guide/'+g.slug)
+   if(guide.options.length)assert.equal(details.length,guide.options.length)
+   for(const [,id,card] of details){
+    const o=products.get(id)
+    assert(o&&card.includes('href="/book/'+guide.slug+'/'+o.path+'"')&&card.includes(o.cta),id)
+    assert.equal((card.match(/href="\/book\//g)||[]).length,1,id)
+   }
+  }
   let ads=0
   for(const [anchor,href] of links){
    const target=new URL(href.replaceAll('&amp;','&'),base)
@@ -52,12 +74,6 @@ export async function verifyPartners(base){
    assert(anchor.includes('noopener')&&anchor.includes('target="_blank"'),anchor)
    assert.equal(new URL(dest).protocol,'https:')
    check.set(target.href,new URL(dest).href)
-  }
-  if(path==='/experiences'){
-   for(const o of products.values()){
-    const card=body.split('<article id="tour-'+o.id+'"').at(1)?.split('</article>')[0]
-    assert(card?.includes('/'+o.path+'"')&&card.includes(o.cta),o.id)
-   }
   }
   if(ads){
    assert(body.includes('佣金')&&body.includes('href="/disclosure"'),path)

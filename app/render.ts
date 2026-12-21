@@ -33,7 +33,7 @@ export async function sitePage(path:string[]){
   return {slug,city,country,en,region,aliases,title,cover,hero,lead,days:{length:days.length},
    options:key==='experiences'&&slug!=='japan-7-days'?options:featured}
  })
- const visible=guide?[guide]:cards
+ const visible=guide?[guide]:[]
  prefs.rules=prefs.rules.filter(r=>r.enabled&&visible.some(g=>
   ((!!guide&&Object.hasOwn(slots,r.slot))||g.options.some(o=>o.id===r.slot))&&
   ["*",g.slug,"country:"+g.country,"city:"+g.city].includes(r.scope)
