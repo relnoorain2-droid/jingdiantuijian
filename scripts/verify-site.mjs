@@ -90,6 +90,11 @@ for(const g of posts){
  const structured=JSON.parse(content.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
  assert(structured['@graph'].some(x=>x['@type']==='BreadcrumbList'))
  if(g.slug==='japan-7-days'){
+ check(content,'id="mishima"')
+ check(content,'href="/itineraries/mishima-transfer.csv"')
+ const note=await fetchPage('/itineraries/mishima-transfer.csv')
+ check(note.headers.get('content-disposition')||'','attachment')
+ check(await note.text(),'新幹線の改札はどこですか。')
  const ids=[...content.matchAll(/<article id="tour-([a-z0-9-]+)"/g)].map(m=>m[1])
  assert.equal(ids.length,6)
  for(const id of ids){

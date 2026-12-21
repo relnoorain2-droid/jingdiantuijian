@@ -166,6 +166,25 @@ const readingList:Record<string,string[]>={
  venice:['paris','swiss-alps'],queenstown:['swiss-alps','fuji'],
  'japan-7-days':['tokyo','fuji','kyoto']
 }
+function MishimaTransfer(){
+ const [bus,setBus]=useState(''),[train,setTrain]=useState('')
+ const minutes=(time:string)=>{const [hour,min]=time.split(':').map(Number);return hour*60+min}
+ const gap=minutes(train)-minutes(bus)
+ const result=!bus||!train?'輸入同一天的兩個時間，就能算出轉車空檔。':
+  gap<=0?'巴士到站後沒有轉車時間，請查下一班車。':
+  gap<=30?'只有 '+gap+' 分鐘。巴士若晚到半小時，就趕不上這班車。':
+  '原本有 '+gap+' 分鐘。巴士若晚到半小時，還剩 '+(gap-30)+' 分鐘取行李、找月台。'
+ return <div className="transfer" id="mishima">
+  <h3>三島轉車，來得及吃午餐嗎？</h3>
+  <p>時刻表上有三島站北口與南口兩行，請用自己下車的站口來算。兩段車程都填日本當地時間。</p>
+  <div className="transferTimes" data-nosnippet="">
+   <label>巴士預計到站<input type="time" value={bus} onChange={e=>setBus(e.target.value)}/></label>
+   <label>新幹線開車<input type="time" value={train} onChange={e=>setTrain(e.target.value)}/></label>
+  </div>
+  <div className="transferReply" data-nosnippet=""><output aria-live="polite">{result}</output></div>
+  <a className="textBtn" href="/itineraries/mishima-transfer.csv" download="三島轉車筆記.csv"><Download size={17}/>下載轉車表與問路日語</a>
+ </div>
+}
 function Article({g}:{g:Guide}){
  const {s,guides,notify}=useSite(),bookings=bookingSlots(s,g),ad=s.sponsor.guide===g.slug&&s.sponsor.url?s.sponsor:null
  const next=readingList[g.slug]||[]
@@ -182,6 +201,7 @@ function Article({g}:{g:Guide}){
  {g.days.map((d,i)=><section key={i} className="day" id={'day-'+(i+1)}><div className="label" id={'d'+i}>第 {i+1} 天</div><h2>{d.name}</h2><img loading="lazy" decoding="async" className="wide" src={img(d.photo)} srcSet={img(d.photo,true)+' 600w, '+img(d.photo)+' 1600w'} sizes="(max-width: 680px) 89vw, 790px" alt={d.name}/>
  <div className="stops">{d.route.split('｜').map((v,k)=><a key={k} href={'https://www.google.com/maps/search/?api=1&query='+encode(d.mapQueries[k])} target="_blank" rel="noopener"><MapPin size={16}/>{v}</a>)}</div>
  {d.body.split('\n').map((p,n)=><p key={n}>{p}</p>)}{d.tip&&<aside><b>{d.tipTitle}</b>{d.tip}</aside>}
+ {g.slug==='japan-7-days'&&i===3&&<MishimaTransfer/>}
  {g.options.filter(o=>o.day===i+1).map(o=>{
    const partner=tourRule(s,g,o)
    return <div key={o.id} className="dayBooking" data-nosnippet="">

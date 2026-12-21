@@ -58,3 +58,13 @@ footer{border-top:1px solid var(--line);background:#f9faf8}footer>div{padding:38
 @media(min-width:681px){.readingPair .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.readingPair{max-width:1020px}}
 @media print{.dayBooking{display:none}}
 
+.transfer{margin:28px 0;padding:23px clamp(15px,4vw,30px);border-block:1px solid #bcd2c9;background:#f2f7f3;scroll-margin-top:20px;break-inside:avoid}
+.transfer h3{font:700 1.3rem/1.5 var(--serif)}
+.transfer p{margin:8px 0 16px;font-size:1rem}
+.transferTimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:12px 18px}
+.transferTimes label{font-size:.96rem;font-weight:600;min-width:0}
+.transferTimes input{display:block;background:white;border:1px solid #96aea3;border-radius:3px;width:100%;min-width:0;margin-top:4px;padding:9px;color:var(--ink);font:normal 1.1rem/1.4 system-ui}
+.transferReply{margin:12px 0 16px;font-size:1rem}
+.transfer .textBtn{font-size:.98rem}
+@media print{.transfer .textBtn{display:none}}
+
