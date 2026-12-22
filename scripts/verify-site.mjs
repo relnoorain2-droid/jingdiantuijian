@@ -75,8 +75,9 @@ const storage=await fetchPage('/api/mail',{method:'HEAD'},204)
 check(storage.headers.get('cache-control')||'','no-store')
 await fetchPage('/api/mail',{},405)
 const index=await (await fetchPage('/experiences')).text()
-assert.equal((index.match(/<article id="tour-/g)||[]).length,Object.keys(config.tours).length)
-for(const id of Object.keys(config.tours))check(index,'id="tour-'+id+'"')
+const active=Object.keys(config.tours).filter(id=>config.tours[id].affiliate)
+assert.equal((index.match(/<article id="tour-/g)||[]).length,active.length)
+for(const id of active)check(index,'id="tour-'+id+'"')
 for(const page of ['','guides','experiences','destinations','collaborate','privacy','disclosure','about','saved','search']){
  const content=await (await fetchPage('/'+page)).text()
  check(content,'lang="zh-Hant"')
@@ -101,36 +102,38 @@ for(const g of posts){
  assert(structured['@graph'].some(x=>x['@type']==='BreadcrumbList'))
  if(g.slug==='japan-7-days'){
  check(content,'id="mishima"')
- check(content,'href="/itineraries/mishima-transfer.csv"')
- const note=await fetchPage('/itineraries/mishima-transfer.csv')
- check(note.headers.get('content-disposition')||'','attachment')
- check(await note.text(),'新幹線の改札はどこですか。')
+ check(content,'新幹線の改札はどこですか。')
+ assert.equal((content.match(/<dd lang="ja">/g)||[]).length,4)
+ const note=await fetchPage('/itineraries/mishima-transfer.csv',{},302)
+ assert.equal(note.headers.get('location'),base+path+'#mishima')
  const ids=[...content.matchAll(/<article id="tour-([a-z0-9-]+)"/g)].map(m=>m[1])
  assert.equal(ids.length,6)
  for(const id of ids){
  const r=await fetchPage('/api/go?g='+g.slug+'&k=tour-'+id,{method:'HEAD'},302)
  const t=config.tours[id]
- assert.equal(r.headers.get('location'),new URL(t.affiliate||t.original).href)
+ assert.equal(r.headers.get('location'),new URL(t.affiliate).href)
  }
  }
  check(content,g.days[0].name)
- const sheet=await (await fetchPage('/api/plan?guide='+g.slug)).text()
- const download='/itineraries/'+g.slug+'.csv'
- check(content,'href="'+download+'"')
- const csv=await fetchPage(download)
- assert.equal(await csv.text(),sheet)
- assert(csv.headers.get('content-disposition')?.includes('attachment'))
+ check(content,'href="#schedule"')
+ const schedule=content.split('id="schedule"')[1].split('</section>')[0]
+ assert.equal((schedule.match(/<li>/g)||[]).length,g.days.length)
+ for(const old of ['/api/plan?guide='+g.slug,'/itineraries/'+g.slug+'.csv']){
+  const redirect=await fetchPage(old,{},302)
+  assert.equal(redirect.headers.get('location'),base+path+'#schedule')
+  assert(!redirect.headers.has('content-disposition'))
+ }
  check(content,g.optionsTitle)
  check(content,g.sourceTitle)
  for(const [i,d] of g.days.entries()){
   check(content,'id="day-'+(i+1)+'"')
+  check(schedule,'href="#day-'+(i+1)+'"')
+  check(schedule,d.name)
+  check(schedule,d.route.replaceAll('｜',' → '))
   check(content,'id="d'+i+'"')
   assert.equal(d.mapQueries.length,d.route.split('｜').length)
   for(const term of d.mapQueries)check(content,encodeURIComponent(term).replaceAll("'","&#x27;"))
  }
- check(sheet,g.days[0].route)
- check(sheet,origin+path)
- check(sheet,name)
  for (let id of [g.cover,...g.days.map(d=>d.photo),...g.options.map(o=>o.photo)]) for(const size of ['','-sm']){
   const name=id+size+'.webp'
   assert(existsSync(new URL('../public/photos/'+name,import.meta.url)),name)
@@ -138,10 +141,9 @@ for(const g of posts){
  for(const offer of g.options){
   const item=config.tours[offer.id]
   assert.equal(offer.provider,item.provider)
-  const target=item.affiliate||item.original
-  assert.match(target,/^https:\/\//)
+  const target=item.affiliate||base+'/guide/'+g.slug+'#experiences'
   const path='/api/go?g='+g.slug+'&k=tour-'+offer.id
-  check(content,'tour-'+offer.id)
+  if(item.affiliate)check(content,'tour-'+offer.id)
   const out=await fetchPage(path,{method:'HEAD'},302)
   assert.equal(out.headers.get('location'),new URL(target).href,path)
   count++
@@ -154,7 +156,7 @@ await fetchPage('/api/mail',mail({}),400)
 assert(!map.includes('/admin'))
 await verifySearch(base)
 await verifyPartners(base)
-console.log('Public routes, crawler rules, retired paths, '+posts.length+' articles and CSVs, all images, '+count+' tour redirects passed.')
+console.log('Public routes, crawler rules, retired paths, '+posts.length+' on-page schedules, all images, '+count+' tour routes passed.')
 if(process.argv.includes('--isolated-forms')&&base.endsWith(':8595')){
  for(const kind of ['Partner','Subscriber']){
   const record={kind,name:'Test',email:'forms@example.invalid',note:'Isolated check',consent:'yes',trap:''}

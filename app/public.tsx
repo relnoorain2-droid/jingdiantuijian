@@ -4,8 +4,8 @@ import {DestinationArticle} from './destination'
 import type {Destination} from '@/lib/destinations'
 import {Logo} from './logo'
 import {photoAlt} from '@/lib/preview'
-import {Bookmark,Search,Menu,X,MapPin,ChevronRight,ChevronLeft,ChevronDown,ArrowRight,Map,Clock,Compass,Check,Printer,Share2,TramFront,BedDouble,Utensils,Wallet,Smartphone,ExternalLink,Download} from 'lucide-react'
-import {Guide,GuideCard,Settings,Offer,img,brand,domain,dayCount,cardText,toUrl,go,bookingSlots,tourRule,slots,encode,normalize,dayAnchor,itineraryFile} from '@/lib/site'
+import {Bookmark,Search,Menu,X,MapPin,ChevronRight,ChevronLeft,ChevronDown,ArrowRight,Map,Clock,Compass,Check,Printer,Share2,TramFront,BedDouble,Utensils,Wallet,Smartphone,ExternalLink,ArrowUpRight} from 'lucide-react'
+import {Guide,GuideCard,Settings,Offer,img,brand,domain,dayCount,cardText,toUrl,go,bookingSlots,tourRule,slots,encode,normalize,dayAnchor} from '@/lib/site'
 type Props={guides:GuideCard[],guide?:Guide,destination?:Destination,searchURL:string,s:Settings,path:string[],photos:string[][],intro:string}
 const Context=createContext({} as Props & {saved:string[],toggle:(s:string)=>void,notify:(s:string)=>void})
 const useSite=()=>useContext(Context)
@@ -90,12 +90,12 @@ function Tour({g,o,small=false}:{g:GuideCard,o:Offer,small?:boolean}){
     {small&&<a className="routeDay" href={route}>{o.day?'第 '+o.day+' 天':'路線總覽'}</a>}
    </div>
    <h3>{o.name}</h3><p>{o.detail}</p>
-   {small?<div className="tourLinks" data-nosnippet="">
-    <a className="textBtn" target="_blank" rel={partner?'sponsored noopener':'noopener'} href={go(g,o)} aria-label={o.cta+'，'+o.name+'，'+o.provider+(partner?'，合作連結':'')}>
+   {partner?<div className="tourLinks" data-nosnippet="">
+    <a className="textBtn" target="_blank" rel="sponsored noopener" href={go(g,o)} aria-label={o.cta+'，'+o.name+'，'+o.provider+'，合作連結'}>
      {o.cta}<ExternalLink size={15}/>
     </a>
-    <small>{o.provider}{partner?' · 合作連結':''}</small>
-   </div>:<a className="inRoute" href={preview}>
+    <small>{o.provider} · 合作連結</small>
+   </div>:small?null:<a className="inRoute" href={preview}>
     {o.day?g.city+'第 '+o.day+' 天的安排':'看'+g.city+'的行程建議'}<ArrowRight size={16}/>
    </a>}
   </div>
@@ -214,6 +214,27 @@ const readingList:Record<string,string[]>={
  venice:['paris','swiss-alps'],queenstown:['swiss-alps','fuji'],
  'japan-7-days':['tokyo','fuji','kyoto']
 }
+function Schedule({g}:{g:Guide}){
+ return <section className="schedule" id="schedule" aria-labelledby="schedule-title">
+  <div className="scheduleHeading">
+   <h2 id="schedule-title">{g.city} {g.days.length} 天行程表</h2>
+   <Save g={g} show/>
+  </div>
+  <p>點選一天，回到當天的景點、交通和地圖。</p>
+  <ol>{g.days.map((day,i)=><li key={i}>
+   <a href={dayAnchor(i+1)}>
+    <b>第 {i+1} 天</b>
+    <span><strong>{day.name}</strong><span>{day.route.replaceAll('｜',' → ')}</span></span>
+    <ArrowUpRight aria-hidden="true" size={19}/>
+   </a>
+  </li>)}</ol>
+  <div className="scheduleLinks" data-nosnippet="">
+   <a href="#map"><Map size={17}/>路線地圖</a>
+   <a href="#tips">交通與住宿</a>
+   {g.options.length>0&&<a href="#experiences">門票與體驗預訂 <ArrowUpRight size={16}/></a>}
+  </div>
+ </section>
+}
 function MishimaTransfer(){
  const [bus,setBus]=useState(''),[train,setTrain]=useState('')
  const minutes=(time:string)=>{const [hour,min]=time.split(':').map(Number);return hour*60+min}
@@ -230,7 +251,17 @@ function MishimaTransfer(){
    <label>新幹線開車<input type="time" value={train} onChange={e=>setTrain(e.target.value)}/></label>
   </div>
   <div className="transferReply" data-nosnippet=""><output aria-live="polite">{result}</output></div>
-  <a className="textBtn" href="/itineraries/mishima-transfer.csv" download="三島轉車筆記.csv"><Download size={17}/>下載轉車表與問路日語</a>
+  <details className="stationHelp">
+   <summary>三島轉車提醒與問路日語</summary>
+   <p>巴士和新幹線要分開買票。記下河口湖的上車站牌、三島站下車的出口，再核對車次、座位和大件行李規定。若巴士晚到，先確認能否改票，再查下一班往京都的車和旅館最晚入住時間。</p>
+   <h4>在車站可以直接把日文給站務人員看</h4>
+   <dl>
+    <dt>這班巴士會停三島站北口嗎？</dt><dd lang="ja">このバスは三島駅北口に停まりますか。</dd>
+    <dt>請問新幹線的驗票口在哪裡？</dt><dd lang="ja">新幹線の改札はどこですか。</dd>
+    <dt>這班車不用換車就能到京都嗎？</dt><dd lang="ja">この列車で京都まで乗り換えなしで行けますか。</dd>
+    <dt>這張票可以改搭下一班嗎？</dt><dd lang="ja">この切符で次の列車に変更できますか。</dd>
+   </dl>
+  </details>
  </div>
 }
 // Each activity has one home in a guide. The opening choice answers a timing
@@ -250,10 +281,10 @@ function RouteChoice({g,o,lead}:{g:Guide,o:Offer,lead?:string}){
  const partner=tourRule(s,g,o)
  return <article id={'tour-'+o.id} className={'routeChoice'+(lead?' openingChoice':'')} aria-label={o.name}>
   <p>{lead||o.detail}{' '}
-   <a href={go(g,o)} rel={partner?'sponsored noopener':'noopener'} target="_blank" aria-label={o.name+'，'+o.cta+'，'+o.provider+(partner?'，合作連結':'')}>
+   {partner&&<><a href={go(g,o)} rel="sponsored noopener" target="_blank" aria-label={o.name+'，'+o.cta+'，'+o.provider+'，合作連結'}>
     {o.cta}<ExternalLink size={14}/>
    </a>{' '}
-   <span className="sourceTag" data-nosnippet="">{o.provider}{partner?' · 合作連結':''}</span>
+   <span className="sourceTag" data-nosnippet="">{o.provider} · 合作連結</span></>}
   </p>
  </article>
 }
@@ -272,7 +303,7 @@ function Article({g}:{g:Guide}){
  <div className="reading">
  {ad&&<div className="notice">本篇包含與 {ad.brand} 的贊助合作。<a href={go(g,'sponsor')} target="_blank" rel="sponsored noopener">{ad.copy}</a></div>}
  <p className="intro">{g.intro}</p>
- <div className="anchorbar" data-nosnippet=""><a href="#map">路線總覽</a><a href="#day-1">每日行程</a>{g.options.length>0&&<a href="#experiences">門票與體驗預訂</a>}<a href="#tips">住宿與交通</a><a href="#sources">實用連結</a></div>
+ <div className="anchorbar" data-nosnippet=""><a href="#map">路線總覽</a><a href="#day-1">每日行程</a>{g.options.length>0&&<a href="#experiences">門票與體驗預訂</a>}<a href="#tips">住宿與交通</a><a href="#sources">實用連結</a><a href="#schedule">行程表</a></div>
  {(bookings.length>0||g.options.some(o=>tourRule(s,g,o)))&&<div className="linkNotice" data-nosnippet="">透過下方標有「合作連結」的網址預訂，本站可能獲得佣金。<a href="/disclosure">合作聲明</a></div>}
  {first&&<RouteChoice g={g} o={first} lead={choice.lead}/>}
  <h2><Map/>路線總覽</h2><RouteMap g={g}/>
@@ -290,7 +321,7 @@ function Article({g}:{g:Guide}){
  <section id="reader-question"><h2>{g.question}</h2><p>{g.answer}</p></section>
  {g.country==='日本'&&g.slug!=='japan-7-days'&&guides.some(x=>x.slug==='japan-7-days')&&<a className="tripNext" href="/guide/japan-7-days"><img src={img('kawaguchi-lake1',true)} alt={photoAlt('kawaguchi-lake1','遠方的富士山')} loading="lazy"/><div><small>延伸閱讀</small><h3>日本自由行七天六夜，東京、河口湖和京都怎麼串在一起？</h3></div></a>}
  <section id="sources"><h2>{g.sourceTitle}</h2><p>{g.sourceNote}</p><div className="sources">{g.links.map((a,i)=><a key={i} className="textBtn" href={a.url} rel="noopener" target="_blank">{a.label}<ExternalLink size={15}/></a>)}</div></section>
- <div className="take" data-nosnippet=""><div><h3>把這份行程帶走</h3><small>下載可編輯的試算表，或列印成紙本。</small></div><a className="cta" href={itineraryFile(g.slug)} download={brand+'-'+g.slug+'.csv'}><Download size={18}/>下載行程表</a></div></div></article>
+ <Schedule g={g}/></div></article>
  {!!related.length&&<section className={'wrap space'+(related.length===2?' readingPair':'')}><Section text={g.slug==='japan-7-days'?'分段看東京、河口湖和京都':'延伸行程'}/><Cards items={related}/></section>}</>
 }
 function Extra({page}:{page:string}){
@@ -309,7 +340,7 @@ function Extra({page}:{page:string}){
   <p>例如從東京玩到京都，中途在河口湖住一晚，地圖上看來很順。可是巴士要開到三島，還得換月台、取票、找午餐。於是<a href="/guide/japan-7-days#day-4">第四天的行程</a>只寫了三個車站，沒再塞進一座寺院。</p>
   <img className="wide" src={img('kawaguchi-lake1')} alt={photoAlt('kawaguchi-lake1','街道盡頭的富士山')}/>
   <h2>一份能自己改的行程</h2>
-  <p>「{brand}」整理給台灣與香港讀者的自由行路線。每天列出沿途停靠的地方、移動方式和需要預約的活動。你可以從地圖挑幾站，或下載行程表，刪掉走不完的路段，填上自己的車次與預算。</p>
+  <p>「{brand}」整理給台灣與香港讀者的自由行路線。每天列出沿途停靠的地方、移動方式和需要預約的活動。從行程表點進想看的那一天，就能查沿途的景點和地圖。喜歡的路線可以收藏在這個瀏覽器，下次再接著看。</p>
   <h2>資料從哪裡來？</h2>
   <p>行程根據觀光局、交通業者、景點和訂票平台的公開資料整理，並非親身遊記。文中時間是規劃建議，實際班次、票價和休館日請以文末的官方公告為準。</p>
   <p>發現車站改名、路線停駛或連結失效，請在<a href="/collaborate">聯絡表單</a>貼上文章網址和需要修正的段落。</p>

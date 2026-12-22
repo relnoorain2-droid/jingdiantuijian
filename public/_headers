@@ -17,10 +17,5 @@
   Cache-Control: public, max-age=300
 /sitemap.xml
   Cache-Control: public, max-age=900
-/itineraries/*
-  Content-Type: text/csv; charset=utf-8
-  Content-Disposition: attachment
-  Cache-Control: public, max-age=300
-  X-Robots-Tag: noindex
 https://jingdiantuijian.pages.dev/*
   X-Robots-Tag: noindex

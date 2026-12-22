@@ -72,7 +72,7 @@ export const destinations:Destination[]=[
      '從新宿搭高速巴士到河口湖站，下車後先認清晚上回東京的乘車處，再換紅線往大石公園。回程從時刻表選兩班能趕上高速巴士的車，照較早那班離開湖邊。遇上排隊或塞車，還有一班可以調整。',
      '在大石公園往湖邊走，天氣好時能隔著湖面看山。若雲只遮住山尖，可以先沿花街道散步，回頭再看一次。整座山都在雲裡時，留在北岸喝杯咖啡，或在回程途中挑間美術館，少一次跨區趕車。'
     ],
-    links:[['富士急巴士的紅線站牌與時刻表','https://bus.fujikyu.co.jp/fujitour/kawaguchiko/'],['新宿往返河口湖的高速巴士','https://fuji.highwaybus.com/zh-hant/kawaguchiko/'],['比較從東京出發的富士山一日遊','/guide/fuji#tour-fuji-day-trip']]
+    links:[['富士急巴士的紅線站牌與時刻表','https://bus.fujikyu.co.jp/fujitour/kawaguchiko/'],['新宿往返河口湖的高速巴士','/guide/fuji#tour-kawaguchiko-bus'],['比較從東京出發的富士山一日遊','/guide/fuji#tour-fuji-day-trip']]
    },
    {
     heading:'住一晚，行李放車站還是帶去湖邊？',
@@ -111,7 +111,7 @@ export const destinations:Destination[]=[
      '為了《蒙娜麗莎》或勝利女神而來，選羅浮宮。先在館方平面圖標出最想看的兩三件作品，確認當天展廳有開，再看同一翼還能順道看什麼。逛到累了，從花園一側離開，散步到噴泉邊找張椅子。',
      '如果心裡想的是莫內筆下的光線，選奧賽。舊車站大廳本身就值得多看兩眼。週四通常有夜間開放，白天想去別處的人可以把這一館留到傍晚。入口整修期間，請依官網當日指示排隊。'
     ],
-    links:[['羅浮宮開館時間與休館日','https://www.louvre.fr/en/visit/hours-admission'],['奧賽美術館開放時間與入口公告','https://www.musee-orsay.fr/en/visit'],['看奧賽入場票與左岸散步路線','/guide/paris#tour-orsay']]
+    links:[['從羅浮宮步行到杜樂麗花園','/guide/paris#day-1'],['奧賽美術館開放時間與入口公告','https://www.musee-orsay.fr/en/visit'],['看奧賽入場票與左岸散步路線','/guide/paris#tour-orsay']]
    },
    {
     heading:'看鐵塔、上鐵塔，留的時間不一樣',
@@ -119,7 +119,7 @@ export const destinations:Destination[]=[
      '只想把整座鐵塔拍進畫面，可以先到夏佑宮前的特羅卡德羅廣場（Trocadéro），沿花園下坡走向塞納河，過耶拿橋到塔下。想上塔看巴黎屋頂，先決定要到二樓還是頂樓，再看票面寫的樓層、時段和上樓方式。',
      '接著要搭遊船，找的是船公司的登船口。以 Bateaux Parisiens 的鐵塔碼頭為例，導航要輸入 Port de la Bourdonnais，抵達河邊再對照票上的碼頭編號。其他公司的船可能在別座橋旁。若船票指定班次，別把下塔、過馬路和報到都擠在同一刻鐘。'
     ],
-    links:[['艾菲爾鐵塔各樓層票種','https://www.toureiffel.paris/en/rates-opening-times'],['船公司公布的碼頭位置','https://www.bateauxparisiens.com/index.cfm/page/LID/2/RID/4056/'],['看鐵塔旁出發的塞納河遊船','/guide/paris#tour-seine-cruise']]
+    links:[['艾菲爾鐵塔到碼頭的步行路線','/guide/paris#day-3'],['船公司公布的碼頭位置','https://www.bateauxparisiens.com/index.cfm/page/LID/2/RID/4056/'],['看鐵塔旁出發的塞納河遊船','/guide/paris#tour-seine-cruise']]
    },
    {
     heading:'第一次住巴黎，先選晚餐後想散步的那一岸',
@@ -150,7 +150,7 @@ export const destinations:Destination[]=[
      '搭琉森往因特拉肯的景觀列車，先查 Luzern 到 Interlaken Ost。在東站下車後，若只剩下午，寄放行李去湖邊散步，隔天一早再進山。想連住兩晚拍山谷晨光，就把抵達日當成移動日，一次把行李帶到村裡。',
      '比房價時，順手查一趟晚餐後回旅館的車。車站旁的住宿和半山腰的木屋在地圖上可能只隔幾條街，拉著行李爬坡、等接駁車的時間卻差很多。'
     ],
-    links:[['琉森至因特拉肯列車與行車公告','https://www.zentralbahn.ch/en/experience/leisure/luzern-interlaken-express'],['用瑞士國鐵查完整轉乘路線','https://www.sbb.ch/en'],['看因特拉肯住宿與五天交通預算','/guide/swiss-alps#tips']]
+    links:[['琉森到因特拉肯的沿途停靠站','/guide/swiss-alps#day-2'],['瑞士國鐵時刻表查詢說明','https://www.sbb.ch/en/help-and-contact/products-services/timetable.html'],['看因特拉肯住宿與五天交通預算','/guide/swiss-alps#tips']]
    },
    {
     heading:'少女峰和費爾斯特，車票分開看',
@@ -197,7 +197,7 @@ export const destinations:Destination[]=[
      '剛抵達的下午，從皇后鎮灣沿 Marine Parade 走進花園。半島邊的環狀步道約兩公里，先看湖岸和對面的山，回程穿過花園走回街上。有人想早點坐下來，就約在原本出發的湖邊碰面。',
      '雲層高、山稜線很清楚時，把纜車留給傍晚，從山上看剛才走過的半島伸進瓦卡蒂普湖。想玩滑板車，另外確認最後入場時間，別只看纜車最後下山的時間。'
     ],
-    links:[['皇后鎮觀光局的短程步道','https://www.queenstownnz.co.nz/stories/post/best-short-walks-in-queenstown-ranked-by-difficulty/'],['纜車和滑板車各自的營運時間','https://queenstown.skyline.co.nz/opening-hours/'],['比較天空纜車和滑板車套票','/guide/queenstown#tour-queenstown-gondola']]
+    links:[['皇后鎮觀光局的短程步道','https://www.queenstownnz.co.nz/stories/post/best-short-walks-in-queenstown-ranked-by-difficulty/'],['纜車和滑板車各自的營運時間','https://queenstown.skyline.co.nz/opening-hours/'],['皇后鎮花園到纜車站的步行路線','/guide/queenstown#day-1']]
    },
    {
     heading:'想把瓦納卡一起排進去，先算留在老街的時間',

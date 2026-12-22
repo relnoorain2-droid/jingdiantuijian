@@ -290,10 +290,6 @@
         "url": "https://www.luzern.com/en/poi/chapel-bridge"
       },
       {
-        "label": "景觀列車",
-        "url": "https://www.zentralbahn.ch/en/experience/leisure/luzern-interlaken-express"
-      },
-      {
         "label": "瀑布步道",
         "url": "https://www.jungfrau.ch/en-gb/lauterbrunnen/staubbach-falls/"
       },
@@ -426,10 +422,6 @@
       }
     ],
     "links": [
-      {
-        "label": "新宿往河口湖的高速巴士",
-        "url": "https://fuji.highwaybus.com/zh-hant/kawaguchiko/"
-      },
       {
         "label": "河口湖周遊巴士路線與班次（日文）",
         "url": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
@@ -576,16 +568,12 @@
     ],
     "links": [
       {
-        "label": "羅浮宮票價與開放時間",
-        "url": "https://www.louvre.fr/en/visit/hours-admission"
+        "label": "巴黎博物館每週休館日",
+        "url": "https://parisjetaime.com/eng/article/weekly-closing-days-of-cultural-sites-in-Paris-a975"
       },
       {
         "label": "奧賽參觀資訊",
         "url": "https://www.musee-orsay.fr/en/visit"
-      },
-      {
-        "label": "鐵塔票種",
-        "url": "https://www.toureiffel.paris/en/rates-opening-times"
       },
       {
         "label": "鐵塔旁的觀光船碼頭",
@@ -734,10 +722,6 @@
       {
         "label": "台東區立隅田公園",
         "url": "https://www.gotokyo.org/tc/spot/506/index.html"
-      },
-      {
-        "label": "淺草往台場船班",
-        "url": "https://www.suijobus.co.jp/en/price/?getoff=odaiba&ride=asakusa"
       },
       {
         "label": "上野公園與阿美橫町",
@@ -1137,20 +1121,12 @@
     "aliases": "日本自由行 日本七天六夜 日本旅遊 東京自由行 富士山 京都自由行 交通 三島轉車 日本行程 日本7天 Japan Tokyo Kyoto Fuji Kawaguchiko Mishima",
     "links": [
       {
-        "label": "新宿往河口湖的高速巴士",
-        "url": "https://fuji.highwaybus.com/zh-hant/kawaguchiko/"
-      },
-      {
         "label": "河口湖周遊巴士路線與班次（日文）",
         "url": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
       },
       {
         "label": "三島・河口湖特急巴士",
         "url": "https://www.fujikyucitybus.com/highwaybus/kawaguchiko.html"
-      },
-      {
-        "label": "JR 東海購票與乘車指南",
-        "url": "https://global.jr-central.co.jp/zh-TW/"
       },
       {
         "label": "新幹線特大行李與座位",

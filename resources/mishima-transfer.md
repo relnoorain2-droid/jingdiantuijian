@@ -38,6 +38,6 @@
 | 這班車不用換車就能到京都嗎？ | この列車で京都まで乗り換えなしで行けますか。 |
 | 這張票可以改搭下一班嗎？ | この切符で次の列車に変更できますか。 |
 
-如果前一天還在富士山一帶，先看[河口湖兩天一夜的湖岸與五重塔路線](https://jingdiantuijian.com/guide/fuji)。接著打開[東京到京都七日行程的第四天](https://jingdiantuijian.com/guide/japan-7-days#day-4)，把查好的車次填進下載的行程表。
+如果前一天還在富士山一帶，先看[河口湖兩天一夜的湖岸與五重塔路線](https://jingdiantuijian.com/guide/fuji)。接著打開[東京到京都七日行程的第四天](https://jingdiantuijian.com/guide/japan-7-days#day-4)，用[三島轉車試算](https://jingdiantuijian.com/guide/japan-7-days#mishima)核對轉車時間，並在頁面上查看問路日語。
 
 班次、站牌和行李規定以出發日業者公告為準。

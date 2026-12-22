@@ -2,10 +2,11 @@ import {base,library,settings} from '@/lib/store'
 import {brand,domain,shareCard,paths,toUrl,slots,Guide} from '@/lib/site'
 import {photoAlt,primaryPhoto,previewFiles} from '@/lib/preview'
 import {destinations,destinationFor,destinationPath} from '@/lib/destinations'
+import {approvedTour} from '@/lib/approved'
 import credits from '@/lib/credits.json'
 const pages:Record<string,[string,string]>={
- '':['日本、歐洲與紐西蘭自由行攻略','從東京經河口湖到京都、搭火車進瑞士山谷，或在皇后鎮沿湖散步。規劃日本、歐洲與紐西蘭自由行，可逐日查看景點地圖、交通和住宿建議，下載行程表自己修改。'],
- 'guides':['自由行攻略與地圖，兩天到七天的行程表','只有兩天，可以從淺草逛到上野。有一週，就在東京和京都之間加住一晚河口湖。按城市和天數挑選自由行路線，查看每日景點地圖，下載可編輯的行程表。'],
+ '':['日本、歐洲與紐西蘭自由行攻略','從東京經河口湖到京都、搭火車進瑞士山谷，或在皇后鎮沿湖散步。規劃日本、歐洲與紐西蘭自由行，從行程表選一天，查看景點地圖、交通和住宿建議。'],
+ 'guides':['自由行攻略與地圖，兩天到七天的行程表','只有兩天，可以從淺草逛到上野。有一週，就在東京和京都之間加住一晚河口湖。按城市和天數挑選自由行路線，從行程表查看每天的景點、車站和步行順序。'],
  'destinations':['日本、歐洲與紐西蘭旅遊目的地指南','想看富士山、逛巴黎美術館，還是搭船去威尼斯彩色島？按地區挑選目的地，看看當地適合留幾天、住哪一區，以及每天從哪一站出發。'],
  'experiences':['景點門票、遊船與在地導覽怎麼選？','京都保津川遊船結束後，還來得及逛嵐山嗎？按城市查找景點門票、遊船和步行導覽，比較活動時間與出發地，再對照每日路線，決定排在哪一天。'],
  'collaborate':['旅遊品牌合作、行程贊助與體驗邀約','歡迎旅宿、在地導覽團隊與觀光單位洽談目的地專題、行程贊助或體驗邀約。請在合作表單留下地點、活動網址、預計日期、預算與聯絡方式。'],
@@ -37,11 +38,11 @@ export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof 
  // Send the browser only the stories and offers it can display on this page.
  const cards=guides.map(({slug,city,country,en,region,aliases,title,cover,hero,lead,days,options})=>{
   const featured=key===''&&slug!=='japan-7-days'
-   ?options.filter(o=>['hozugawa-boat','first-cable-car','venice-gondola'].includes(o.id)):[]
+   ?options.filter(o=>approvedTour(o.id)&&['hozugawa-boat','first-cable-car','venice-gondola'].includes(o.id)):[]
   const d=destinations.find(d=>d.guide===slug)
   return {slug,city,country,en,region,aliases,title,cover,hero,lead,days:{length:days.length},
    destination:d?{url:'/'+destinationPath(d),name:d.name,title:d.title,photo:d.photo}:undefined,
-   options:key==='experiences'&&slug!=='japan-7-days'?options:featured}
+   options:key==='experiences'&&slug!=='japan-7-days'?options.filter(o=>approvedTour(o.id)):featured}
  })
  const visible=guide?[guide]:[]
  prefs.rules=prefs.rules.filter(r=>r.enabled&&visible.some(g=>

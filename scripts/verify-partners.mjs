@@ -8,6 +8,7 @@ export async function verifyPartners(base){
  const guides=data('seed').filter(g=>g.published)
  const {placements,tours}=data('partners')
  const products=new Map(guides.flatMap(g=>g.options.map(o=>[o.id,o])))
+ const active=Object.values(tours).filter(t=>t.affiliate)
  for(const guide of guides){
   const paths=guide.options.map(o=>o.path)
   assert.equal(new Set(paths).size,paths.length)
@@ -27,8 +28,9 @@ export async function verifyPartners(base){
    assert.equal(links.length,0,'No direct booking links on '+path)
    assert(!body.includes('rel="sponsored'),path)
    const cards=[...body.matchAll(/<article id="tour-([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/article>/g)]
-   assert.equal(cards.length,path==='/'?3:products.size,path)
+   assert.equal(cards.length,path==='/'?3:active.length,path)
    for(const [,id,card] of cards){
+    assert(tours[id].affiliate,id+' must have an issued link')
     const guide=guides.find(g=>g.options.some(o=>o.id===id))
     assert(guide&&card.includes('href="/guide/'+guide.slug+'#tour-'+id+'"'),id)
     assert(!card.includes('target="_blank"'),id)
@@ -46,9 +48,13 @@ export async function verifyPartners(base){
    assert(days.every(s=>(s.match(/href="\/book\//g)||[]).length<=1),path+' has a crowded day')
    const details=[...body.matchAll(/<article id="tour-([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/article>/g)]
    const guide=guides.find(g=>path==='/guide/'+g.slug)
-   if(guide.options.length)assert.equal(details.length,guide.options.length)
+   if(guide.options.length)assert.equal(details.length,guide.options.filter(o=>o.provider==='官方網站'||tours[o.id].affiliate).length)
    for(const [,id,card] of details){
     const o=products.get(id)
+    if(!tours[id].affiliate){
+     assert(!card.includes('/book/')&&!card.includes('target="_blank"'),id)
+     continue
+    }
     assert(o&&card.includes('href="/book/'+guide.slug+'/'+o.path+'"')&&card.includes(o.cta),id)
     assert.equal((card.match(/href="\/book\//g)||[]).length,1,id)
    }
@@ -70,7 +76,12 @@ export async function verifyPartners(base){
     .map(scope=>placements.find(r=>r.enabled&&r.scope===scope&&r.slot===key)).find(Boolean)
    assert(tour||service,href)
    const link=tour?.affiliate||service?.url
-   const dest=link||tour.original
+   assert(link,'Booking route without an affiliate link '+href)
+   assert.equal((tour||service).network,'Travelpayouts')
+   assert.match(link,/^https:\/\/(klook|airalo)\.tpx\.lt\/[a-zA-Z0-9_-]+$/)
+   assert.equal(new URL(link).hostname,(tour||service).provider.toLowerCase()+'.tpx.lt')
+   assert((tour||service).subId)
+   const dest=link
    if(link){
     ads++
     paid.add(link)
@@ -97,6 +108,14 @@ export async function verifyPartners(base){
   if(item.subId)assert(ids.has(item.subId))
  }
  const routes=Array.from(check)
+ assert.equal(buttons,num)
+ for(const g of guides)for(const o of g.options.filter(o=>!tours[o.id].affiliate)){
+  for(const old of ['/book/'+g.slug+'/'+o.path,'/api/go?g='+g.slug+'&k=tour-'+o.id]){
+   const r=await fetch(base+old,{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(18000)})
+   assert.equal(r.status,302,old)
+   assert.equal(r.headers.get('location'),base+'/guide/'+g.slug+'#experiences',old)
+  }
+ }
  for(let i=0;i<routes.length;i+=4){
   await Promise.all(routes.slice(i,i+4).map(async([url,expected])=>{
    const r=await fetch(url,{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(18000)})

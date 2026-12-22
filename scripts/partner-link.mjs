@@ -24,7 +24,7 @@ if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  const all=JSON.parse(readFileSync(catalog,'utf8'))
  const [action,id,link,network,subId]=process.argv.slice(2)
  if(action==='list'){
-  console.table(Object.entries(all.tours).map(([key,t])=>({key,provider:t.provider,title:t.title,network:t.affiliate?t.network:'Direct'})))
+  console.table(Object.entries(all.tours).map(([key,t])=>({key,provider:t.provider,title:t.title,network:t.affiliate?t.network:'Inactive'})))
  }else if((action==='set'&&id&&link)||(action==='clear'&&id)){
   if(update(all,id,action==='clear'?'':link,network,undefined,subId)){
    const temp=catalog+'.'+randomUUID()+'.tmp'
