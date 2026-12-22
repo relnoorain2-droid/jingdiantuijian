@@ -1,10 +1,12 @@
 'use client'
 import {useState,useEffect,useRef,createContext,useContext} from 'react'
+import {DestinationArticle} from './destination'
+import type {Destination} from '@/lib/destinations'
 import {Logo} from './logo'
 import {photoAlt} from '@/lib/preview'
 import {Bookmark,Search,Menu,X,MapPin,ChevronRight,ChevronLeft,ChevronDown,ArrowRight,Map,Clock,Compass,Check,Printer,Share2,TramFront,BedDouble,Utensils,Wallet,Smartphone,ExternalLink,Download} from 'lucide-react'
 import {Guide,GuideCard,Settings,Offer,img,brand,domain,dayCount,cardText,toUrl,go,bookingSlots,tourRule,slots,encode,normalize,dayAnchor,itineraryFile} from '@/lib/site'
-type Props={guides:GuideCard[],guide?:Guide,searchURL:string,s:Settings,path:string[],photos:string[][],intro:string}
+type Props={guides:GuideCard[],guide?:Guide,destination?:Destination,searchURL:string,s:Settings,path:string[],photos:string[][],intro:string}
 const Context=createContext({} as Props & {saved:string[],toggle:(s:string)=>void,notify:(s:string)=>void})
 const useSite=()=>useContext(Context)
 const regions=['全部','亞洲','歐洲','大洋洲','北美洲','南美洲','非洲','南極洲']
@@ -31,19 +33,26 @@ function useGuideSearch(q:string,active:boolean){
  const term=normalize(q)
  const matches=(g:GuideCard)=>!term||(index?.[g.slug]??cardText(g)).includes(term)
  const pending=active&&!!term&&!index&&!failed
- return {matches,pending}
+ const matchingPlaces=(guides:GuideCard[])=>guides.flatMap(g=>{
+  const d=g.destination
+  return term&&d&&(index?.[d.url]??normalize(d.title)).includes(term)?[d]:[]
+ })
+ return {matches,matchingPlaces,pending}
 }
 function Header(){
  const {guides,path,saved}=useSite(),[menu,M]=useState(false),[drop,D]=useState(false),[q,Q]=useState(''),[search,S]=useState(false)
- const {matches,pending}=useGuideSearch(q,search)
+ const {matches,matchingPlaces,pending}=useGuideSearch(q,search)
+ const places=matchingPlaces(guides)
  const input=useRef<HTMLInputElement>(null),dialog=useRef<HTMLDialogElement>(null)
  useEffect(()=>{const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'){D(false);M(false)}};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape)},[])
  useEffect(()=>{if(search){dialog.current?.showModal();input.current?.focus()}else dialog.current?.close()},[search])
- return <header><div className="wrap mast" data-nosnippet=""><Logo/><nav className={menu?'open':''}>{nav.map(([k,t])=>k==='destinations'?<div className="dropdown" key={k} onMouseLeave={()=>D(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))D(false)}}><button className={path[0]===k?'active':''} onClick={()=>D(!drop)} aria-expanded={drop}>{t}<ChevronDown size={15}/></button>{drop&&<div className="pop"><a href="/destinations">探索所有目的地</a>{guides.map(g=><a href={toUrl(g.slug)} key={g.slug}>{g.city}</a>)}</div>}</div>:<a href={'/'+k} key={k} className={k===(path[0]==='guide'?'guides':path[0]||'')?'active':''}>{t}</a>)}</nav>
+ return <header><div className="wrap mast" data-nosnippet=""><Logo/><nav className={menu?'open':''}>{nav.map(([k,t])=>k==='destinations'?<div className="dropdown" key={k} onMouseLeave={()=>D(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))D(false)}}><button className={path[0]===k?'active':''} onClick={()=>D(!drop)} aria-expanded={drop}>{t}<ChevronDown size={15}/></button>{drop&&<div className="pop"><a href="/destinations">探索所有目的地</a>{guides.map(g=><a href={g.destination?.url||toUrl(g.slug)} key={g.slug}>{g.city}</a>)}</div>}</div>:<a href={'/'+k} key={k} className={k===(path[0]==='guide'?'guides':path[0]||'')?'active':''}>{t}</a>)}</nav>
  <div className="tools"><button onClick={()=>{S(true);M(false)}} aria-label="搜尋"><Search size={23}/></button><span/><a href="/saved" aria-label="我的收藏"><Bookmark fill={saved.length?'currentColor':'none'} size={22}/>{saved.length>0&&<i>{saved.length}</i>}<b>我的收藏</b></a><button className="mobile" onClick={()=>M(!menu)} aria-label="選單" aria-expanded={menu}>{menu?<X/>:<Menu/>}</button></div></div>
  <dialog ref={dialog} className="search" onClose={()=>S(false)} onClick={e=>{if(e.currentTarget===e.target)S(false)}}><div data-nosnippet=""><div className="line"><h2>想去哪裡？</h2><button onClick={()=>S(false)} aria-label="關閉搜尋"><X/></button></div>
  <form action="/search" className="query"><Search/><input ref={input} placeholder="搜尋城市、景點或行程" value={q} onChange={e=>Q(e.target.value)} name="q"/><button>搜尋</button></form>
- <p>{q?'相關攻略':'按目的地找行程'}</p><div className="result">{search&&guides.filter(matches).map(g=><a key={g.slug} href={toUrl(g.slug)}><img loading="lazy" src={img(g.cover,true)} alt=""/><span>{g.title}</span><ChevronRight size={18}/></a>)}{pending?<p role="status">正在查找行程…</p>:!guides.some(matches)&&<p>找不到這段行程。試試城市名，或搜尋附近的車站。</p>}</div></div></dialog></header>
+ <p>{q?'相關攻略':'按目的地找行程'}</p><div className="result">
+ {search&&places.map(d=><a key={d.url} href={d.url}><img loading="lazy" src={img(d.photo,true)} alt=""/><span>{d.title}</span><ChevronRight size={18}/></a>)}
+ {search&&guides.filter(matches).map(g=><a key={g.slug} href={toUrl(g.slug)}><img loading="lazy" src={img(g.cover,true)} alt=""/><span>{g.title}</span><ChevronRight size={18}/></a>)}{pending?<p role="status">正在查找行程…</p>:!places.length&&!guides.some(matches)&&<p>找不到這段行程。試試城市名，或搜尋附近的車站。</p>}</div></div></dialog></header>
 }
 function Hero(){
  const {guides}=useSite(),[idx,set]=useState(0),start=useRef(0)
@@ -113,10 +122,17 @@ function RailNote(){
   </div>
  </aside>
 }
+function PlaceLinks(){
+ const {guides}=useSite()
+ return <section className="wrap placeLinks">
+  <h2>自由行目的地指南</h2>
+  <div>{guides.map(g=>g.destination&&<a href={g.destination.url} key={g.slug}>{g.destination.name}自由行 <ArrowRight size={15}/></a>)}</div>
+ </section>
+}
 function Home(){
  const {guides}=useSite(),tours=['kyoto','venice','swiss-alps'].flatMap(k=>guides.filter(g=>g.slug===k&&g.options.length))
  const picks=tours.map(g=>({g,o:g.options[0]}))
- return <><Hero/><Featured/>{guides.some(g=>g.slug==='japan-7-days')&&<RailNote/>}{!!tours.length&&<section className="tint"><div className="wrap"><Section text="在地體驗"><a className="textBtn" href="/experiences">所有體驗</a></Section><div className="grid">{picks.map(({g,o})=><Tour key={g.slug} g={g} o={o}/>)}</div></div></section>}<div className="wrap letter" data-nosnippet=""><div><h2>新行程來信</h2><p>有新路線時，寄一份行程和沿途的交通筆記給你。</p></div><Contact/></div></>
+ return <><Hero/><Featured/><PlaceLinks/>{guides.some(g=>g.slug==='japan-7-days')&&<RailNote/>}{!!tours.length&&<section className="tint"><div className="wrap"><Section text="在地體驗"><a className="textBtn" href="/experiences">所有體驗</a></Section><div className="grid">{picks.map(({g,o})=><Tour key={g.slug} g={g} o={o}/>)}</div></div></section>}<div className="wrap letter" data-nosnippet=""><div><h2>新行程來信</h2><p>有新路線時，寄一份行程和沿途的交通筆記給你。</p></div><Contact/></div></>
 }
 function Contact({partner=false}:{partner?:boolean}){
  const [state,S]=useState(''),[busy,B]=useState(false)
@@ -132,19 +148,34 @@ function Listing({page}:{page:string}){
  const {guides,saved,intro}=useSite(),tour=page==='experiences',savedOnly=page==='saved'
  const [q,Q]=useState(''),[city,C]=useState(''),[reg,R]=useState('全部'),[kind,K]=useState('全部'),[days,N]=useState('')
  useEffect(()=>{const params=new URLSearchParams(location.search);Q(params.get('q')||'');C(params.get('city')||'')},[])
- const {matches,pending}=useGuideSearch(q,!tour&&!!q)
+ const {matches,matchingPlaces,pending}=useGuideSearch(q,!tour&&!!q)
+ const places=!tour&&!savedOnly&&!days?matchingPlaces(guides.filter(g=>(!city||g.city===city)&&(reg==='全部'||g.region===reg))):[]
  let items=guides.filter(g=>(!tour||g.slug!=='japan-7-days')&&(!savedOnly||saved.includes(g.slug))&&(tour||matches(g))&&(!city||g.city===city)&&(reg==='全部'||g.region===reg)&&(!days||(days==='4'?g.days.length>=4:g.days.length===+days)))
  let activities=items.flatMap(g=>g.options.filter(o=>(kind==='全部'||o.kind===kind)&&(!q||normalize([g.country,g.city,g.en,g.region,o.provider,o.kind,o.name,o.detail].join(' ')).includes(normalize(q)))).map(o=>({g,o})))
  const title=tour?'在地體驗與門票':savedOnly?'我的收藏':page==='search'?'搜尋行程':'自由行行程攻略'
  return <div className="wrap space"><div className="heading"><h1>{title}</h1><p>{intro}</p></div>
  <div className="filters" data-nosnippet=""><label><Search size={19}/><input placeholder="目的地、景點或關鍵字" aria-label="搜尋攻略" value={q} onChange={e=>Q(e.target.value)}/></label><select aria-label="目的地" value={city} onChange={e=>{C(e.target.value);R('全部')}}><option value="">全部目的地</option>{cities(guides.filter(g=>!tour||g.slug!=='japan-7-days')).map(c=><option key={c}>{c}</option>)}</select>
  {!tour&&<select aria-label="天數" value={days} onChange={e=>N(e.target.value)}><option value="">所有天數</option><option value="1">一日遊</option><option value="2">兩天</option><option value="3">三天</option><option value="4">四天以上</option></select>}<button className="textBtn" onClick={()=>{Q('');C('');N('');K('全部');R('全部');window.history.replaceState(null,'',location.pathname)}}>清除篩選</button></div>
- <div className="sectionTitle" data-nosnippet=""><Tabs list={tour?['全部',...new Set(guides.flatMap(g=>g.options.map(o=>o.kind)))]:regions.filter(r=>r==='全部'||guides.some(g=>g.region===r))} value={tour?kind:reg} on={v=>{if(tour)K(v);else{R(v);C('')}}}/><small>共 {tour?activities.length:items.length} {tour?'項體驗':'篇行程'}</small></div>
- {pending&&!items.length?<p role="status">正在查找行程…</p>:!(tour?activities.length:items.length)?<div className="empty"><Compass/><h3>{savedOnly&&!saved.length?'按一下書籤，就能把行程留在這裡。':'找不到符合條件的結果'}</h3><a className="borderBtn" href={tour?'/experiences':'/guides'}>瀏覽全部{tour?'體驗':'行程'}</a></div>:tour?<div className="grid">{activities.map(({g,o})=><Tour key={g.slug+o.name} g={g} o={o}/>)}</div>:<Cards items={items}/>}</div>
+ <div className="sectionTitle" data-nosnippet=""><Tabs list={tour?['全部',...new Set(guides.flatMap(g=>g.options.map(o=>o.kind)))]:regions.filter(r=>r==='全部'||guides.some(g=>g.region===r))} value={tour?kind:reg} on={v=>{if(tour)K(v);else{R(v);C('')}}}/><small>共 {!!places.length&&places.length+' 篇指南・'}{tour?activities.length:items.length} {tour?'項體驗':'篇行程'}</small></div>
+ {!!places.length&&<div className="placeResults">{places.map(d=><a key={d.url} href={d.url}>{d.title} <ArrowRight size={16}/></a>)}</div>}
+ {pending&&!items.length&&!places.length?<p role="status">正在查找行程…</p>:!(tour?activities.length:items.length)?places.length?null:<div className="empty"><Compass/><h3>{savedOnly&&!saved.length?'按一下書籤，就能把行程留在這裡。':'找不到符合條件的結果'}</h3><a className="borderBtn" href={tour?'/experiences':'/guides'}>瀏覽全部{tour?'體驗':'行程'}</a></div>:tour?<div className="grid">{activities.map(({g,o})=><Tour key={g.slug+o.name} g={g} o={o}/>)}</div>:<Cards items={items}/>}</div>
 }
 function Destinations(){
  const {guides,intro}=useSite()
- return <div className="wrap space"><div className="heading"><h1>探索目的地</h1><p>{intro}</p></div>{[...new Set(guides.map(g=>g.region))].map(r=><section key={r} className="continent"><Section text={r}/><div className="grid">{cities(guides.filter(g=>g.region===r)).map(c=>{const g=guides.find(g=>g.city===c)!;return <a key={c} className="dest photo" href={toUrl(g.slug)}><img loading="lazy" decoding="async" src={img(g.cover,true)} alt={photoAlt(g.cover,g.city)}/><div><span>{g.country}</span><h2>{g.city}</h2></div></a>})}</div></section>)}</div>
+ return <div className="wrap space"><div className="heading"><h1>探索目的地</h1><p>{intro}</p></div>
+  {[...new Set(guides.map(g=>g.region))].map(r=><section key={r} className="continent">
+   <Section text={r}/><div className="grid">{guides.filter(g=>g.region===r).map(g=>{
+    const d=g.destination,photo=g.cover
+    return <div className="placeTile" key={g.slug}>
+     <a href={d?.url||toUrl(g.slug)}>
+      <div className="dest photo"><img loading="lazy" decoding="async" src={img(photo,true)} alt={photoAlt(photo,g.city)}/><div><span>{g.country}</span><strong>{g.city}</strong></div></div>
+      <h3>{d?.title||g.title}</h3>
+     </a>
+     {d&&<a className="textBtn" href={toUrl(g.slug)}>{dayCount(g)}行程地圖 <ArrowRight size={15}/></a>}
+    </div>
+   })}</div>
+  </section>)}
+ </div>
 }
 function RouteMap({g}:{g:Guide}){
  const [idx,I]=useState(0),[show,T]=useState(false),d=g.days[idx],x=d.lon,y=d.lat
@@ -228,6 +259,7 @@ function RouteChoice({g,o,lead}:{g:Guide,o:Offer,lead?:string}){
 }
 function Article({g}:{g:Guide}){
  const {s,guides,notify}=useSite(),bookings=bookingSlots(s,g),ad=s.sponsor.guide===g.slug&&s.sponsor.url?s.sponsor:null
+ const place=guides.find(card=>card.slug===g.slug)?.destination
  const choice=routeChoices[g.slug]
  const first=g.options.find(o=>o.id===choice?.first)
  const onRoute=g.options.filter(o=>o!==first&&o.day>0&&o.day<=g.days.length&&choice?.onRoute.includes(o.id))
@@ -252,6 +284,7 @@ function Article({g}:{g:Guide}){
  </section>)}
  <section id="tips"><h2>交通、住宿與花費</h2>
  <TripDetails g={g}/>
+ {place&&<p className="backToPlace"><a href={place.url}>{place.title} <ArrowRight size={16}/></a></p>}
  </section>
  {g.options.length>0&&<section id="experiences"><h2>{g.optionsTitle}</h2><p className="sub">{g.optionsNote}</p>{first&&<div className="jumpChoices" data-nosnippet=""><span>回看沿途提過的安排</span>{[first,...onRoute].map(o=><a key={o.id} href={'#tour-'+o.id}>{o.name}</a>)}</div>}{otherOptions.map(o=><Tour key={o.id} g={g} o={o} small/>)}</section>}
  <section id="reader-question"><h2>{g.question}</h2><p>{g.answer}</p></section>
@@ -307,6 +340,8 @@ export default function Public(props:Props){
  useEffect(()=>{try{const list=JSON.parse(localStorage.getItem(domain+':saved')||'[]');if(Array.isArray(list))A(list.filter(k=>guides.some(g=>g.slug===k)))}catch{}},[guides])
  useEffect(()=>{if(toast){const id=setTimeout(()=>T(''),2000);return()=>clearTimeout(id)}},[toast])
  function toggle(k:string){const has=saved.includes(k),a=has?saved.filter(x=>x!==k):[...saved,k];A(a);try{localStorage.setItem(domain+':saved',JSON.stringify(a));T(has?'已取消收藏':'已加入我的收藏')}catch{T('目前僅能暫存於此頁面')}}
- return <Context.Provider value={{...props,saved,toggle,notify:T}}><Header/><main>{props.guide?<Article g={props.guide}/>:page==='destinations'?<Destinations/>:['guides','experiences','saved','search'].includes(page)?<Listing page={page}/>:page?<Extra page={page}/>:<Home/>}</main>
+ const destination=props.destination
+ const itinerary=destination&&guides.find(g=>g.slug===destination.guide)
+ return <Context.Provider value={{...props,saved,toggle,notify:T}}><Header/><main>{destination&&itinerary?<DestinationArticle d={destination} g={itinerary}/>:props.guide?<Article g={props.guide}/>:page==='destinations'?<Destinations/>:['guides','experiences','saved','search'].includes(page)?<Listing page={page}/>:page?<Extra page={page}/>:<Home/>}</main>
  <footer><div className="wrap" data-nosnippet=""><Logo/><div>{[['about','關於本站'],['collaborate','合作邀約'],['disclosure','合作聲明'],['privacy','隱私政策']].map(([k,t])=><a key={k} href={'/'+k}>{t}</a>)}</div><small>© {new Date().getFullYear()} {brand}</small></div></footer>{toast&&<div role="status" className="toast">{toast}</div>}</Context.Provider>
 }

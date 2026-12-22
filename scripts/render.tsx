@@ -1,7 +1,8 @@
 import {renderToString} from 'react-dom/server'
 import {mkdir,writeFile,appendFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
-import {brand,canonicalOrigin,itineraryFile,paths,searchText} from '@/lib/site'
+import {brand,canonicalOrigin,itineraryFile,normalize,paths,searchText} from '@/lib/site'
+import {destinations,destinationPath} from '@/lib/destinations'
 import {GET as itinerary} from '@/app/api/plan/route'
 import {library} from '@/lib/catalog'
 import {meta,sitePage} from '@/app/render'
@@ -14,8 +15,15 @@ import Missing from '@/app/not-found'
 const json=(value:unknown)=>JSON.stringify(value).replace(/</g,'\\u003c')
 export async function render(out:string,{style,script,font}:{style:string,script:string,font:string},writeAsset:(ext:string,content:string)=>Promise<string>){
  const guides=library()
- const searchURL=await writeAsset('json',json(Object.fromEntries(guides.map(g=>[g.slug,searchText(g)]))))
- const pages=[...paths,'saved','search',...guides.map(g=>'guide/'+g.slug),'404']
+ const index=Object.fromEntries(guides.map(g=>[g.slug,searchText(g)]))
+ for(const d of destinations){
+  const g=guides.find(g=>g.slug===d.guide)
+  if(!g)throw Error('No itinerary for '+d.slug)
+  index['/'+destinationPath(d)]=normalize([d.title,d.summary,d.intro,d.comparison,...d.choices.flat(),
+   ...d.sections.flatMap(s=>[s.heading,...s.body]),g.country,g.city,g.en,g.aliases,d.itinerary].join(' '))
+ }
+ const searchURL=await writeAsset('json',json(index))
+ const pages=[...paths,'saved','search',...destinations.map(destinationPath),...guides.map(g=>'guide/'+g.slug),'404']
  const photos=new Set<string>()
  for(const key of pages){
   const path=key?key.split('/'):[]
@@ -23,7 +31,7 @@ export async function render(out:string,{style,script,font}:{style:string,script
   const page=key==='404'?null:await sitePage(path,m)
   if(m.photo)photos.add(m.photo)
   const img=m.openGraph.images[0]
-  const data=page?{s:page.s,path,photos:page.photos,intro:page.intro,guides:page.guides,guide:page.guide,searchURL}:null
+  const data=page?{s:page.s,path,photos:page.photos,intro:page.intro,guides:page.guides,guide:page.guide,destination:page.destination,searchURL}:null
   const content=data?<Public {...data}/>:<Missing/>
   const title=m.title,description=m.description
   const doc=<html lang="zh-Hant"><head>

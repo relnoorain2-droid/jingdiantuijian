@@ -5,6 +5,7 @@ import {previewFiles,ratios} from '@/lib/preview'
 
 // Positions refer to the available movement of the crop, like CSS object-position.
 const positions:Record<string,[number,number]>={
+ paris9:[0.67,0.05],'mount-fuji11':[0.5,0.67],queenstown0:[0.5,0.58],
  kyoto6:[0.65,0.23],kyoto4:[0.58,0.5],kyoto0:[1,0.5],arashiyama11:[0.85,0.83],
  'mount-fuji8':[0.58,0],paris5:[0.5,0.22],asakusa0:[0.5,0.41],
  'kawaguchi-lake1':[0.5,0],lauterbrunnen0:[0.59,0.47]

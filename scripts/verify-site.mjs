@@ -5,6 +5,16 @@ const data=file=>JSON.parse(readFileSync(new URL('../lib/'+file+'.json',import.m
 import {update} from './partner-link.mjs'
 import {verifyPartners} from './verify-partners.mjs'
 import {verifySearch} from './verify-search.mjs'
+import {parisPlan} from '../lib/paris.ts'
+for(let firstDay=0;firstDay<7;firstDay++){
+ const plan=parisPlan(firstDay)
+ assert.equal(new Set(plan.map(d=>d.route)).size,3)
+ assert.equal(plan[0].weekday,'週'+'一二三四五六日'[firstDay])
+ for(const {weekday,route} of plan){
+  if(weekday==='週一')assert(!route.includes('奧賽'))
+  if(weekday==='週二')assert(!route.includes('羅浮宮'))
+ }
+}
 const posts=data('seed').filter(g=>g.published)
 const config=data('partners')
 const origin='https://jingdiantuijian.com'

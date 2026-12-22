@@ -9,6 +9,11 @@ export const primaryPhoto=(key:string,guide?:Guide):string|undefined=>
  Object.hasOwn(selections,key)?selections[key]:guide?.cover
 
 const captions:Record<string,string>={
+ kyoto12:'陽光穿過京都伏見稻荷大社的千本鳥居',
+ 'mount-fuji11':'湖面倒映著積雪的富士山',
+ paris9:'隔著塞納河眺望巴黎艾菲爾鐵塔與耶拿橋',
+ lauterbrunnen13:'勞特布龍嫩山谷裡的溪流、木屋與峭壁上的瀑布',
+ queenstown0:'暮色下的皇后鎮灣、花園半島與瓦卡蒂普湖',
  kyoto6:'夕陽下的京都清水寺三重塔',
  kyoto4:'傍晚的京都東山街道與八坂塔',
  kyoto0:'暮色中的京都市街與山邊的三重塔',

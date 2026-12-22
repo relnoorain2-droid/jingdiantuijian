@@ -1,6 +1,7 @@
 import {base,library,settings} from '@/lib/store'
 import {brand,domain,shareCard,paths,toUrl,slots,Guide} from '@/lib/site'
 import {photoAlt,primaryPhoto,previewFiles} from '@/lib/preview'
+import {destinations,destinationFor,destinationPath} from '@/lib/destinations'
 import credits from '@/lib/credits.json'
 const pages:Record<string,[string,string]>={
  '':['日本、歐洲與紐西蘭自由行攻略','從東京經河口湖到京都、搭火車進瑞士山谷，或在皇后鎮沿湖散步。規劃日本、歐洲與紐西蘭自由行，可逐日查看景點地圖、交通和住宿建議，下載行程表自己修改。'],
@@ -18,24 +19,28 @@ const matchGuide=(path:string[],gs:Guide[])=>path.length===2&&path[0]==='guide'?
 export async function meta(path:string[]){
  const g=matchGuide(path,library()),key=path.join('/'),origin=await base()
  const info=Object.hasOwn(pages,key)?pages[key]:null
- const title=(g?.searchTitle||g?.title||info?.[0]||'找不到頁面')+'｜'+brand
- const canonical=origin+'/'+key,description=g?.summary||info?.[1]||''
- const photo=primaryPhoto(key,g)
+ const destination=destinationFor(key),article=g||destination
+ const title=(g?.searchTitle||article?.title||info?.[0]||'找不到頁面')+'｜'+brand
+ const canonical=origin+'/'+key,description=article?.summary||info?.[1]||''
+ const photo=destination?.photo||primaryPhoto(key,g)
  const image=photo?{url:origin+previewFiles(photo)[0],width:1200,height:675,alt:photoAlt(photo,title)}:undefined
  return {title,description,photo,alternates:{canonical},
-  openGraph:{title,description,siteName:brand,locale:'zh_TW',alternateLocale:['zh_HK'],type:g?'article':'website',url:canonical,images:image?[image]:[]},
-  twitter:{card:'summary_large_image',title,description,images:[origin+shareCard(g?.slug)]},
-  robots:{index:!!g||paths.includes(key),follow:true,'max-image-preview':'large'}}
+  openGraph:{title,description,siteName:brand,locale:'zh_TW',alternateLocale:['zh_HK'],type:article?'article':'website',url:canonical,images:image?[image]:[]},
+  twitter:{card:'summary_large_image',title,description,images:[destination&&image?image.url:origin+shareCard(g?.slug)]},
+  robots:{index:!!article||paths.includes(key),follow:true,'max-image-preview':'large'}}
 }
 export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof meta>>){
  const guides=library(),prefs=settings(),origin=await base()
  const guide=matchGuide(path,guides),key=path.join('/'),url=origin+'/'+key
- if(!guide&&!Object.hasOwn(pages,key))throw new Error('Unknown page '+key)
+ const destination=destinationFor(key),article=guide||destination
+ if(!article&&!Object.hasOwn(pages,key))throw new Error('Unknown page '+key)
  // Send the browser only the stories and offers it can display on this page.
  const cards=guides.map(({slug,city,country,en,region,aliases,title,cover,hero,lead,days,options})=>{
   const featured=key===''&&slug!=='japan-7-days'
    ?options.filter(o=>['hozugawa-boat','first-cable-car','venice-gondola'].includes(o.id)):[]
+  const d=destinations.find(d=>d.guide===slug)
   return {slug,city,country,en,region,aliases,title,cover,hero,lead,days:{length:days.length},
+   destination:d?{url:'/'+destinationPath(d),name:d.name,title:d.title,photo:d.photo}:undefined,
    options:key==='experiences'&&slug!=='japan-7-days'?options:featured}
  })
  const visible=guide?[guide]:[]
@@ -53,22 +58,26 @@ export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof 
  const images=metadata.photo?previewFiles(metadata.photo).map(file=>origin+file):undefined
  const doc={
   '@type':['destinations','guides','experiences'].includes(key)?'CollectionPage':key==='about'?'AboutPage':key==='collaborate'?'ContactPage':'WebPage',
-  '@id':url+'#webpage',url,name:guide?.title||pages[key][0],description:metadata.description,
-  isPartOf:{'@id':site['@id']},inLanguage:'zh-Hant',primaryImageOfPage,image:guide?undefined:images,
-  mainEntity:guide?{'@id':url+'#article'}:undefined
+  '@id':url+'#webpage',url,name:article?.title||pages[key][0],description:metadata.description,
+  isPartOf:{'@id':site['@id']},inLanguage:'zh-Hant',primaryImageOfPage,image:article?undefined:images,
+  mainEntity:article?{'@id':url+'#article'}:undefined
  }
  const graph:object[]=[site,publisher,doc]
- if(guide){
- graph.push({'@type':'BlogPosting','@id':url+'#article',headline:guide.title,image:images,
-  description:guide.summary,inLanguage:'zh-Hant',dateModified:guide.date,author:{'@id':publisher['@id']},
+ if(article){
+ graph.push({'@type':'BlogPosting','@id':url+'#article',headline:article.title,image:images,
+  description:article.summary,inLanguage:'zh-Hant',dateModified:article.date,author:{'@id':publisher['@id']},
   publisher:{'@id':publisher['@id']},mainEntityOfPage:{'@id':doc['@id']},url,isPartOf:{'@id':site['@id']}})
- const crumbs=[['首頁',origin+'/'],['行程攻略',origin+'/guides'],[guide.country+'・'+guide.city,url]]
+ const crumbs=guide?[['首頁',origin+'/'],['行程攻略',origin+'/guides'],[guide.country+'・'+guide.city,url]]
+  :[['首頁',origin+'/'],['目的地',origin+'/destinations'],[destination!.name,url]]
  graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))})
  }else if(key==='guides'||key==='destinations'){
- graph.push({'@type':'ItemList',itemListElement:guides.map((g,i)=>({'@type':'ListItem',position:i+1,url:origin+toUrl(g.slug),name:key==='guides'?g.title:g.city}))})
+ graph.push({'@type':'ItemList',itemListElement:cards.map((g,i)=>{
+  const d=key==='destinations'?g.destination:undefined
+  return {'@type':'ListItem',position:i+1,url:origin+(d?.url||toUrl(g.slug)),name:d?.title||g.title}
+ })})
  }
  const schema={'@context':'https://schema.org','@graph':graph}
  const photos=path[0]==='about'?Object.values(credits).map(r=>[String(r[1]),String(r[2])]):[]
  const intro=['destinations','guides','experiences','saved','search'].includes(key)?pages[key][1]:''
- return {schema,photos,s:prefs,guides:cards,guide,path,intro}
+ return {schema,photos,s:prefs,guides:cards,guide,destination,path,intro}
 }

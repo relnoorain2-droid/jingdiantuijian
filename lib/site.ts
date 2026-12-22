@@ -1,7 +1,8 @@
 import type seed from "./seed.json"
 export type Guide=(typeof seed)[number]
 export type Offer=Guide['options'][number]
-export type GuideCard=Pick<Guide,'slug'|'city'|'country'|'en'|'region'|'aliases'|'title'|'cover'|'hero'|'lead'|'options'> & {days:{length:number}}
+export type DestinationLink={url:string,name:string,title:string,photo:string}
+export type GuideCard=Pick<Guide,'slug'|'city'|'country'|'en'|'region'|'aliases'|'title'|'cover'|'hero'|'lead'|'options'> & {days:{length:number},destination?:DestinationLink}
 export type Settings={rules:Rule[],sponsor:{guide:string,brand:string,copy:string,url:string,until:string},adsense:string,ads:boolean}
 export const defaults:Settings={rules:[],sponsor:{guide:'',brand:'',copy:'',url:'',until:''},adsense:'',ads:false}
 export const brand="景點推薦"
