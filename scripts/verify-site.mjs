@@ -107,7 +107,7 @@ for(const g of posts){
  const note=await fetchPage('/itineraries/mishima-transfer.csv',{},302)
  assert.equal(note.headers.get('location'),base+path+'#mishima')
  const ids=[...content.matchAll(/<article id="tour-([a-z0-9-]+)"/g)].map(m=>m[1])
- assert.equal(ids.length,6)
+ assert.deepEqual(ids.sort(),['arashiyama-walk','gion-tea','hozugawa-boat','kawaguchi-cruise','kawaguchiko-bus','nishiki-tasting','tokyo-private','tokyo-skytree'])
  for(const id of ids){
  const r=await fetchPage('/api/go?g='+g.slug+'&k=tour-'+id,{method:'HEAD'},302)
  const t=config.tours[id]

@@ -142,20 +142,48 @@
       "subId": "seinecruise"
     },
     "eiffel-tower": {
-      "title": "Eiffel Tower observation deck",
-      "provider": "官方網站",
-      "original": "https://www.toureiffel.paris/en/rates-opening-times",
-      "network": "Travelpayouts",
-      "affiliate": "",
-      "history": []
+      "title": "Paris: Eiffel Tower Entry Ticket with Optional Summit Access",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/paris-l16/paris-eiffel-tower-entry-ticket-with-optional-summit-access-t149861/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/paris-l16/paris-eiffel-tower-entry-ticket-with-optional-summit-access-t149861/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_paris_eiffel",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "Travelpayouts",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/paris-l16/paris-eiffel-tower-entry-ticket-with-optional-summit-access-t149861/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_paris_eiffel",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_paris_eiffel",
+          "previousProvider": "官方網站",
+          "previousOriginal": "https://www.toureiffel.paris/en/rates-opening-times",
+          "previousTitle": "Eiffel Tower observation deck"
+        }
+      ],
+      "subId": "jdtj_paris_eiffel"
     },
     "louvre": {
-      "title": "Louvre timed entry",
-      "provider": "官方網站",
-      "original": "https://www.louvre.fr/en/visit/hours-admission",
-      "network": "Travelpayouts",
-      "affiliate": "",
-      "history": []
+      "title": "Paris: Reserved Access, Guided Louvre Museum Tour with an Expert Guide",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/paris-l16/paris-priority-access-guided-louvre-museum-tour-w-expert-t3393/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/paris-l16/paris-priority-access-guided-louvre-museum-tour-w-expert-t3393/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_paris_louvre",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "Travelpayouts",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/paris-l16/paris-priority-access-guided-louvre-museum-tour-w-expert-t3393/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_paris_louvre",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_paris_louvre",
+          "previousProvider": "官方網站",
+          "previousOriginal": "https://www.louvre.fr/en/visit/hours-admission",
+          "previousTitle": "Louvre timed entry"
+        }
+      ],
+      "subId": "jdtj_paris_louvre"
     },
     "asakusa-ueno": {
       "title": "Asakusa and Ueno walk",
@@ -177,12 +205,23 @@
       "subId": "asakusaueno"
     },
     "tokyo-private": {
-      "title": "Private Tokyo walk",
+      "title": "Tokyo: Private Customized Tour with a Friendly Local Guide",
       "provider": "GetYourGuide",
       "original": "https://www.getyourguide.com/tokyo-l193/tokyo-private-walking-tour-with-fresh-eyes-local-hearts-t1101082/",
-      "network": "Travelpayouts",
-      "affiliate": "",
-      "history": []
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/tokyo-l193/tokyo-private-walking-tour-with-fresh-eyes-local-hearts-t1101082/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_tokyo_private",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "Travelpayouts",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/tokyo-l193/tokyo-private-walking-tour-with-fresh-eyes-local-hearts-t1101082/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_tokyo_private",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_tokyo_private"
+        }
+      ],
+      "subId": "jdtj_tokyo_private"
     },
     "tokyo-skytree": {
       "title": "Tokyo Skytree observatory",
@@ -403,12 +442,26 @@
       "subId": "asakusarickshaw"
     },
     "tokyo-museum": {
-      "title": "Tokyo National Museum",
-      "provider": "官方網站",
-      "original": "https://www.tnm.jp/modules/r_free_page/index.php?id=113l&lang=en",
-      "network": "Travelpayouts",
-      "affiliate": "",
-      "history": []
+      "title": "Tokyo National Museum Private Tour",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/tokyo-l193/tokyo-national-museum-private-tour-by-govt-licenced-guide-t601494/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/tokyo-l193/tokyo-national-museum-private-tour-by-govt-licenced-guide-t601494/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_tokyo_museum",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "Travelpayouts",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/tokyo-l193/tokyo-national-museum-private-tour-by-govt-licenced-guide-t601494/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_tokyo_museum",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_tokyo_museum",
+          "previousProvider": "官方網站",
+          "previousOriginal": "https://www.tnm.jp/modules/r_free_page/index.php?id=113l&lang=en",
+          "previousTitle": "Tokyo National Museum"
+        }
+      ],
+      "subId": "jdtj_tokyo_museum"
     },
     "orsay": {
       "title": "Musée d’Orsay admission",
@@ -487,12 +540,26 @@
       "subId": "venicewalk"
     },
     "earnslaw": {
-      "title": "TSS Earnslaw lake cruise",
-      "provider": "官方網站",
-      "original": "https://www.realnz.com/en/experiences/day-cruises/tss-earnslaw-lake-cruises/",
-      "network": "Travelpayouts",
-      "affiliate": "",
-      "history": []
+      "title": "Queenstown: TSS Earnslaw Cruise of Lake Wakatipu",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/queenstown-l498/tss-earnslaw-steamship-15-hour-cruise-from-queenstown-t181334/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/queenstown-l498/tss-earnslaw-steamship-15-hour-cruise-from-queenstown-t181334/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_queenstown_earnslaw",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "Travelpayouts",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/queenstown-l498/tss-earnslaw-steamship-15-hour-cruise-from-queenstown-t181334/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_queenstown_earnslaw",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_queenstown_earnslaw",
+          "previousProvider": "官方網站",
+          "previousOriginal": "https://www.realnz.com/en/experiences/day-cruises/tss-earnslaw-lake-cruises/",
+          "previousTitle": "TSS Earnslaw lake cruise"
+        }
+      ],
+      "subId": "jdtj_queenstown_earnslaw"
     },
     "shotover": {
       "title": "Shotover Jet canyon ride",
@@ -550,6 +617,82 @@
         }
       ],
       "subId": "milford"
+    },
+    "venice-basilica": {
+      "title": "Venice: St. Mark’s Basilica Skip-the-Line Tickets & Tours",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/venice-l35/venice-st-mark-s-basilica-skip-the-line-ticket-audio-app-t395051/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/venice-l35/venice-st-mark-s-basilica-skip-the-line-ticket-audio-app-t395051/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_venice_basilica",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "GetYourGuide",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/venice-l35/venice-st-mark-s-basilica-skip-the-line-ticket-audio-app-t395051/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_venice_basilica",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_venice_basilica"
+        }
+      ],
+      "subId": "jdtj_venice_basilica"
+    },
+    "lucerne-walk": {
+      "title": "Lucerne: Guided Walking Tour with an Official Guide",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/lucerne-l867/lucerne-2-hour-walking-tour-through-the-city-of-lights-t14399/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/lucerne-l867/lucerne-2-hour-walking-tour-through-the-city-of-lights-t14399/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_lucerne_walk",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "GetYourGuide",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/lucerne-l867/lucerne-2-hour-walking-tour-through-the-city-of-lights-t14399/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_lucerne_walk",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_lucerne_walk"
+        }
+      ],
+      "subId": "jdtj_lucerne_walk"
+    },
+    "arashiyama-walk": {
+      "title": "Kyoto: Arashiyama Bamboo Forest & Tenryu-ji Walking Tour",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/kyoto-l96826/kyoto-arashiyama-bamboo-forest-tenryu-ji-walking-tour-t1369260/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/kyoto-l96826/kyoto-arashiyama-bamboo-forest-tenryu-ji-walking-tour-t1369260/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_kyoto_arashiyama",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "GetYourGuide",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/kyoto-l96826/kyoto-arashiyama-bamboo-forest-tenryu-ji-walking-tour-t1369260/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_kyoto_arashiyama",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_kyoto_arashiyama"
+        }
+      ],
+      "subId": "jdtj_kyoto_arashiyama"
+    },
+    "kawaguchiko-return": {
+      "title": "One-Way Bus from Kawaguchiko or Highland Hotel to Tokyo",
+      "provider": "GetYourGuide",
+      "original": "https://www.getyourguide.com/takayama-l32150/one-way-bus-from-kawaguchiko-or-highland-hotel-to-tokyo-t639878/",
+      "network": "GetYourGuide",
+      "affiliate": "https://www.getyourguide.com/takayama-l32150/one-way-bus-from-kawaguchiko-or-highland-hotel-to-tokyo-t639878/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_kawaguchiko_return",
+      "history": [
+        {
+          "changedAt": "2026-12-22T11:55:59.790Z",
+          "affiliate": "",
+          "network": "GetYourGuide",
+          "subId": "",
+          "replacement": "https://www.getyourguide.com/takayama-l32150/one-way-bus-from-kawaguchiko-or-highland-hotel-to-tokyo-t639878/?partner_id=MR1046J&utm_medium=online_publisher&cmp=jdtj_kawaguchiko_return",
+          "replacementNetwork": "GetYourGuide",
+          "replacementSubId": "jdtj_kawaguchiko_return"
+        }
+      ],
+      "subId": "jdtj_kawaguchiko_return"
     }
   },
   "placements": [

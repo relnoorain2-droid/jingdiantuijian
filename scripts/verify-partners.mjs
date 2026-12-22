@@ -9,6 +9,9 @@ export async function verifyPartners(base){
  const {placements,tours}=data('partners')
  const products=new Map(guides.flatMap(g=>g.options.map(o=>[o.id,o])))
  const active=Object.values(tours).filter(t=>t.affiliate)
+ const direct=active.filter(t=>t.provider==='GetYourGuide')
+ assert.equal(new Set(direct.map(t=>t.subId)).size,direct.length,'Each activity needs a distinct reporting campaign')
+ assert.equal(new Set(direct.map(t=>t.original)).size,direct.length,'Repeated GetYourGuide activity')
  for(const guide of guides){
   const paths=guide.options.map(o=>o.path)
   assert.equal(new Set(paths).size,paths.length)
@@ -21,6 +24,7 @@ export async function verifyPartners(base){
   const page=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(20000)})
   assert.equal(page.status,200,path)
   const html=await page.text()
+  assert.doesNotMatch(html,/getyourguide\.com|\.tpx\.lt\/|partner_id=|utm_medium=/i,path)
   const body=html.split('<main>').at(-1).split('</main>')[0]
   assert(!body.includes('href="/api/'),path)
   const links=Array.from(body.matchAll(/<a [^>]*?href="(\/book\/[^"]*)"[^>]*?>/g))
@@ -77,9 +81,22 @@ export async function verifyPartners(base){
    assert(tour||service,href)
    const link=tour?.affiliate||service?.url
    assert(link,'Booking route without an affiliate link '+href)
-   assert.equal((tour||service).network,'Travelpayouts')
-   assert.match(link,/^https:\/\/(klook|airalo)\.tpx\.lt\/[a-zA-Z0-9_-]+$/)
-   assert.equal(new URL(link).hostname,(tour||service).provider.toLowerCase()+'.tpx.lt')
+   if(tour?.provider==='GetYourGuide'){
+    assert.equal(offer.provider,tour.provider)
+    assert.equal(tour.network,'GetYourGuide')
+    assert.match(tour.subId,/^jdtj_[a-z0-9_]+$/)
+    const u=new URL(link)
+    assert.equal(u.origin,'https://www.getyourguide.com')
+    assert.match(u.pathname,/^\/[a-z0-9-]+-l\d+\/[a-z0-9-]+-t\d+\/$/)
+    assert.equal(u.origin+u.pathname,tour.original)
+    assert.deepEqual([...u.searchParams],[['partner_id','MR1046J'],['utm_medium','online_publisher'],['cmp',tour.subId]])
+    assert(!u.username&&!u.password&&!u.hash)
+    assert(anchor.includes('GetYourGuide，合作連結'),href)
+   }else{
+    assert.equal((tour||service).network,'Travelpayouts')
+    assert.match(link,/^https:\/\/(klook|airalo)\.tpx\.lt\/[a-zA-Z0-9_-]+$/)
+    assert.equal(new URL(link).hostname,(tour||service).provider.toLowerCase()+'.tpx.lt')
+   }
    assert((tour||service).subId)
    const dest=link
    if(link){
@@ -132,6 +149,6 @@ export async function verifyPartners(base){
    assert.equal(p.headers.get('location'),null)
   }
  }
- console.log({pages:pages.length,buttons,sponsoredButtons:num,uniquePartnerLinks:paid.size,redirects:check.size})
+ console.log({pages:pages.length,buttons,sponsoredButtons:num,uniquePartnerLinks:paid.size,directProducts:direct.length,redirects:check.size})
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await verifyPartners(process.argv[2])

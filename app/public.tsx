@@ -267,14 +267,14 @@ function MishimaTransfer(){
 // Each activity has one home in a guide. The opening choice answers a timing
 // question, and a few activities fit better next to the walk that leads there.
 const routeChoices:Record<string,{first:string,lead:string,onRoute:string[]}>={
- kyoto:{first:'hozugawa-boat',lead:'想坐船進嵐山，第二天就得先去龜岡。保津川遊船從那裡出發，下船後再慢慢走到渡月橋。',onRoute:['gion-tea','fushimi-walk']},
+ kyoto:{first:'hozugawa-boat',lead:'想坐船進嵐山，第二天就得先去龜岡。保津川遊船從那裡出發，下船後再慢慢走到渡月橋。',onRoute:['gion-tea','arashiyama-walk','fushimi-walk']},
  'swiss-alps':{first:'first-cable-car',lead:'打算去費爾斯特走懸崖步道，查票時先選手上的交通通票，再看來回纜車還要付多少。',onRoute:['lucerne-yacht']},
- fuji:{first:'kawaguchiko-bus',lead:'在新宿搭高速巴士，先把回程時間也查好。隔天想上忠靈塔拍五重塔，別訂太早回東京的車。',onRoute:['kawaguchi-cruise']},
- paris:{first:'orsay',lead:'第二天的散步從奧賽美術館開始。先選好入館時間，再決定午餐要留在館內，還是往藝術橋走。',onRoute:['seine-cruise']},
+ fuji:{first:'kawaguchiko-bus',lead:'在新宿搭高速巴士，先把回程時間也查好。隔天想上忠靈塔拍五重塔，別訂太早回東京的車。',onRoute:['kawaguchi-cruise','kawaguchiko-return']},
+ paris:{first:'orsay',lead:'第二天的散步從奧賽美術館開始。先選好入館時間，再決定午餐要留在館內，還是往藝術橋走。',onRoute:['louvre','seine-cruise']},
  tokyo:{first:'tokyo-skytree',lead:'想換個角度俯瞰東京？晴空塔有 350 公尺的天望甲板，也有加上 450 公尺天望迴廊的票種。',onRoute:['asakusa-ueno']},
  venice:{first:'doges-palace',lead:'想從嘆息橋裡面往外看，得先進總督宮。把入場時間記下來，再倒推幾點從里亞托橋出發。',onRoute:['venice-gondola']},
- queenstown:{first:'shotover',lead:'想在湖邊散步之外加一趟沙特歐瓦河快艇，記得把來回接駁也算進去。先核對集合地點與乘客限制。',onRoute:['arrowtown-wanaka']},
- 'japan-7-days':{first:'kawaguchiko-bus',lead:'第三天從新宿出發。先查抵達河口湖的時間，扣掉寄放行李和轉車的空檔，再決定能不能趕到大石公園看日落。',onRoute:['tokyo-skytree','gion-tea']}
+ queenstown:{first:'shotover',lead:'想在湖邊散步之外加一趟沙特歐瓦河快艇，記得把來回接駁也算進去。先核對集合地點與乘客限制。',onRoute:['earnslaw','arrowtown-wanaka']},
+ 'japan-7-days':{first:'kawaguchiko-bus',lead:'第三天從新宿出發。先查抵達河口湖的時間，扣掉寄放行李和轉車的空檔，再決定能不能趕到大石公園看日落。',onRoute:['tokyo-skytree','gion-tea','arashiyama-walk']}
 }
 function RouteChoice({g,o,lead}:{g:Guide,o:Offer,lead?:string}){
  const {s}=useSite()
@@ -353,12 +353,12 @@ function Extra({page}:{page:string}){
   <p>行程收藏只儲存在目前的瀏覽器，隨時可以取消。訂閱電子報時，本站會儲存你的電子信箱，用來寄送旅行消息。</p>
   <p>聯絡表單中的姓名、信箱和訊息只用於回覆及跟進。啟用郵件通知時，郵件服務商會代為轉交訊息。資料保留至聯絡或訂閱用途結束，或收到刪除要求為止。</p>
   <h2>外部平台</h2>
-  <p>本站會記錄你點選的行程、體驗、連結來源和時間，作為編輯參考。點選合作連結後，Travelpayouts 和預訂平台可能透過 Cookie 或連結中的識別碼，確認訂單來自哪個網站。外部地圖及訂票服務各有自己的隱私政策。</p>
+  <p>本站會記錄你點選的行程、體驗、連結來源和時間，作為編輯參考。點選合作連結後，GetYourGuide、Travelpayouts 及相關預訂平台可能透過 Cookie 或連結中的識別碼，確認訂單來自哪個網站。外部地圖及訂票服務各有自己的隱私政策。</p>
   <h2>查詢、更正及取消訂閱</h2>
   <p>請透過<a href="/collaborate">聯絡表單</a>提出要求，填寫相同的電子信箱，在內容註明「取消訂閱」或「刪除資料」。</p>
  </>:<>
   <h1>聯盟行銷與贊助聲明</h1>
-  <p>本站透過 Travelpayouts 與 Klook、Airalo 合作。透過標有「合作連結」的網址預訂行程、住宿或購買上網方案，若訂單符合平台條件，「{brand}」可能獲得佣金。</p>
+  <p>本站與 GetYourGuide 直接合作，也透過 Travelpayouts 與 Klook、Airalo 合作。透過標有「合作連結」的網址預訂行程、住宿或購買上網方案，若訂單符合平台條件，「{brand}」可能獲得佣金。</p>
   <h2>編輯與贊助</h2>
   <p>贊助內容及獲邀體驗會在文章中標示。你可以比較不同選項，向營運單位查詢，或自行安排行程。</p>
   <h2>預訂與退款</h2>
