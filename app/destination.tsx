@@ -49,7 +49,7 @@ export function DestinationArticle({d,g}:{d:Destination,g:GuideCard}){
     {body.map(p=><p key={p}>{p}</p>)}
     <div className="sources">{links.map(([label,href])=>href.startsWith('/')?
      <a key={href} href={href}>{label} <ArrowRight size={15}/></a>:
-     <a key={href} href={href} target="_blank" rel="noopener">{label} <ExternalLink size={14}/></a>)}</div>
+     <a key={href} href={href} rel="noopener">{label} <ExternalLink size={14}/></a>)}</div>
    </section>)}
    <a className="tripNext" href={route}>
     <img src={img(g.cover,true)} alt={photoAlt(g.cover,g.city)} loading="lazy" decoding="async"/>

@@ -47,7 +47,8 @@ export async function verifySearch(base){
  assert(paths.includes('/')&&paths.includes('/guides')&&paths.includes('/experiences'))
  for(const path of paths){
   const html=await fetchText(path)
-  assert.doesNotMatch(html,/getyourguide\.com|partner_id=|utm_medium=|\.csv\b|<a [^>]*\bdownload\b|下載行程|下載轉車/i,path)
+  assert.doesNotMatch(html,/href="\/(?:book|api)\/|\.csv\b|<a [^>]*\bdownload\b|下載行程|下載轉車/i,path)
+  if(!path.startsWith('/guide/'))assert.doesNotMatch(html,/getyourguide\.com|\.tpx\.lt\/|partner_id=|utm_medium=|data-booking=/i,path)
   bodies.set(path,field(html,/<main>([\s\S]+?)<\/main>/g,path))
   const title=field(html,/<title>([^<]+)<\/title>/g,path)
   const desc=field(html,/<meta name="description" content="([^"]+)"/g,path)

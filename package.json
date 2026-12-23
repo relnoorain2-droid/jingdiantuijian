@@ -10,7 +10,7 @@
     "build": "tsc --noEmit && node scripts/build.mjs",
     "dev": "wrangler pages dev dist --ip 127.0.0.1",
     "db:local": "wrangler d1 migrations apply DB --local",
-    "check": "node scripts/verify-site.mjs"
+    "check": "node scripts/verify-navigation.mjs && node scripts/verify-site.mjs"
   },
   "dependencies": {
     "lucide-react": "1.31.0",

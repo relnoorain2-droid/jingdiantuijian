@@ -48,9 +48,8 @@ export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof 
  prefs.rules=prefs.rules.filter(r=>r.enabled&&visible.some(g=>
   ((!!guide&&Object.hasOwn(slots,r.slot))||g.options.some(o=>o.id===r.slot))&&
   ["*",g.slug,"country:"+g.country,"city:"+g.city].includes(r.scope)
- )).map(({id,slot,scope,caption})=>({id,slot,scope,caption,enabled:true,network:'',url:''}))
+ )).map(({id,slot,scope,caption,url})=>({id,slot,scope,caption,url,enabled:true,network:''}))
  if(!guide||prefs.sponsor.guide!==guide.slug)prefs.sponsor={guide:"",url:"",brand:"",copy:"",until:""}
- else if(prefs.sponsor.url)prefs.sponsor.url="active"
  const publisher={'@type':'Organization','@id':origin+'/#publisher',name:brand,url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/brand/icon-512.png',width:512,height:512}}
  const site={'@type':'WebSite','@id':origin+'/#website',name:brand,alternateName:domain,url:origin+'/',inLanguage:'zh-Hant',publisher:{'@id':publisher['@id']}}
  const lead=metadata.openGraph.images[0]

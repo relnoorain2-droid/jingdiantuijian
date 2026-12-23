@@ -3,11 +3,13 @@ import {useState,useEffect,useRef,createContext,useContext} from 'react'
 import {DestinationArticle} from './destination'
 import type {Destination} from '@/lib/destinations'
 import {Logo} from './logo'
+import {Journey} from './journey'
 import {trackPageViews,readViews} from './page-views'
 import {Eye} from 'lucide-react'
 import {photoAlt} from '@/lib/preview'
 import {Bookmark,Search,Menu,X,MapPin,ChevronRight,ChevronLeft,ChevronDown,ArrowRight,Map,Clock,Compass,Check,Printer,Share2,TramFront,BedDouble,Utensils,Wallet,Smartphone,ExternalLink,ArrowUpRight} from 'lucide-react'
-import {Guide,GuideCard,Settings,Offer,img,brand,domain,dayCount,cardText,toUrl,go,bookingSlots,tourRule,slots,encode,normalize,dayAnchor} from '@/lib/site'
+import {Guide,GuideCard,Settings,Offer,img,brand,domain,dayCount,cardText,toUrl,bookingSlots,tourRule,slots,encode,normalize,dayAnchor} from '@/lib/site'
+import {bookingLink} from './booking'
 type Props={guides:GuideCard[],guide?:Guide,destination?:Destination,searchURL:string,s:Settings,path:string[],photos:string[][],intro:string}
 const Context=createContext({} as Props & {saved:string[],toggle:(s:string)=>void,notify:(s:string)=>void})
 const useSite=()=>useContext(Context)
@@ -93,7 +95,7 @@ function Tour({g,o,small=false}:{g:GuideCard,o:Offer,small?:boolean}){
    </div>
    <h3>{o.name}</h3><p>{o.detail}</p>
    {partner?<div className="tourLinks" data-nosnippet="">
-    <a className="textBtn" target="_blank" rel="sponsored noopener" href={go(g,o)} aria-label={o.cta+'，'+o.name+'，'+o.provider+'，合作連結'}>
+    <a className="textBtn" {...bookingLink(g.slug,'tour-'+o.id,partner.url)} aria-label={o.cta+'，'+o.name+'，'+o.provider+'，合作連結'}>
      {o.cta}<ExternalLink size={15}/>
     </a>
     <small>{o.provider} · 合作連結</small>
@@ -182,7 +184,7 @@ function Destinations(){
 function RouteMap({g}:{g:Guide}){
  const [idx,I]=useState(0),[show,T]=useState(false),d=g.days[idx],x=d.lon,y=d.lat
  return <div id="map" className="mapPanel"><div className="mapRows">{g.days.map((day,i)=><button key={i} aria-pressed={idx===i} onClick={()=>I(i)}><b>第 {i+1} 天</b><span>{day.route.replaceAll('｜',' ・ ')}</span></button>)}</div>
- <div className="mapView">{show?<iframe title="景點地圖" loading="lazy" src={'https://www.openstreetmap.org/export/embed.html?bbox='+[x-.012,y-.008,x+.012,y+.008].join('%2C')+'&layer=mapnik&marker='+y+'%2C'+x}/>:<button onClick={()=>T(true)}><img loading="lazy" src={img(d.photo,true)} alt=""/><span><Map/>看這一天的地圖</span></button>}<div className="line"><a className="textBtn" href={dayAnchor(idx+1)}>閱讀第 {idx+1} 天</a><a className="textBtn" href={'https://www.google.com/maps/search/?api=1&query='+y+','+x} target="_blank" rel="noopener">在 Google 地圖查看 <ExternalLink size={15}/></a></div></div></div>
+ <div className="mapView">{show?<iframe title="景點地圖" loading="lazy" src={'https://www.openstreetmap.org/export/embed.html?bbox='+[x-.012,y-.008,x+.012,y+.008].join('%2C')+'&layer=mapnik&marker='+y+'%2C'+x}/>:<button onClick={()=>T(true)}><img loading="lazy" src={img(d.photo,true)} alt=""/><span><Map/>看這一天的地圖</span></button>}<div className="line"><a className="textBtn" href={dayAnchor(idx+1)}>閱讀第 {idx+1} 天</a><a className="textBtn" href={'https://www.google.com/maps/search/?api=1&query='+y+','+x} rel="noopener">在 Google 地圖查看 <ExternalLink size={15}/></a></div></div></div>
 }
 function TripDetails({g}:{g:Guide}){
  const {s}=useSite(),services=bookingSlots(s,g)
@@ -193,7 +195,7 @@ function TripDetails({g}:{g:Guide}){
   {Icon:Wallet,label:'預算',copy:g.budget,slot:''},
   {Icon:Smartphone,label:'上網',copy:g.connection,slot:'esim'}
  ]
- const booking=(r:typeof services[number])=><a key={r.id} className="textBtn serviceLink" rel="sponsored noopener" target="_blank" href={go(g,r.slot)}><span>{r.caption||slots[r.slot][1]}<small>（合作連結）</small></span><ExternalLink size={15}/></a>
+ const booking=(r:typeof services[number])=><a key={r.id} className="textBtn serviceLink" {...bookingLink(g.slug,r.slot,r.url)}><span>{r.caption||slots[r.slot][1]}<small>（合作連結）</small></span><ExternalLink size={15}/></a>
  const other=services.filter(r=>!sections.some(t=>t.slot===r.slot))
  return <>
  {sections.map(({Icon,label,copy,slot})=>{
@@ -283,7 +285,7 @@ function RouteChoice({g,o,lead}:{g:Guide,o:Offer,lead?:string}){
  const partner=tourRule(s,g,o)
  return <article id={'tour-'+o.id} className={'routeChoice'+(lead?' openingChoice':'')} aria-label={o.name}>
   <p>{lead||o.detail}{' '}
-   {partner&&<><a href={go(g,o)} rel="sponsored noopener" target="_blank" aria-label={o.name+'，'+o.cta+'，'+o.provider+'，合作連結'}>
+   {partner&&<><a {...bookingLink(g.slug,'tour-'+o.id,partner.url)} aria-label={o.name+'，'+o.cta+'，'+o.provider+'，合作連結'}>
     {o.cta}<ExternalLink size={14}/>
    </a>{' '}
    <span className="sourceTag" data-nosnippet="">{o.provider} · 合作連結</span></>}
@@ -303,14 +305,14 @@ function Article({g}:{g:Guide}){
  <h1>{g.title}</h1><div className="storyBar" data-nosnippet=""><span>{brand}　·　更新於 {g.date.replaceAll('-','.')}　·　{dayCount(g)}</span><div><Save g={g} show/><button onClick={()=>window.print()}><Printer/>列印行程</button><button onClick={async()=>{const url=shareGuide(g);try{await navigator.clipboard.writeText(url);notify('已複製行程連結')}catch{window.prompt('複製行程連結',url)}}}><Share2/>分享</button></div></div>
  <img className={'wide '+g.cover} src={img(g.cover)} srcSet={img(g.cover,true)+' 600w, '+img(g.cover)+' 1600w'} sizes="90vw" fetchPriority="high" alt={photoAlt(g.cover,g.city)}/></div>
  <div className="reading">
- {ad&&<div className="notice">本篇包含與 {ad.brand} 的贊助合作。<a href={go(g,'sponsor')} target="_blank" rel="sponsored noopener">{ad.copy}</a></div>}
+ {ad&&<div className="notice">本篇包含與 {ad.brand} 的贊助合作。<a {...bookingLink(g.slug,'sponsor',ad.url)}>{ad.copy}</a></div>}
  <p className="intro">{g.intro}</p>
  <div className="anchorbar" data-nosnippet=""><a href="#map">路線總覽</a><a href="#day-1">每日行程</a>{g.options.length>0&&<a href="#experiences">門票與體驗預訂</a>}<a href="#tips">住宿與交通</a><a href="#sources">實用連結</a><a href="#schedule">行程表</a></div>
  {(bookings.length>0||g.options.some(o=>tourRule(s,g,o)))&&<div className="linkNotice" data-nosnippet="">透過下方標有「合作連結」的網址預訂，本站可能獲得佣金。<a href="/disclosure">合作聲明</a></div>}
  {first&&<RouteChoice g={g} o={first} lead={choice.lead}/>}
  <h2><Map/>路線總覽</h2><RouteMap g={g}/>
  {g.days.map((d,i)=><section key={i} className="day" id={'day-'+(i+1)}><div className="label" id={'d'+i}>第 {i+1} 天</div><h2>{d.name}</h2><img loading="lazy" decoding="async" className="wide" src={img(d.photo)} srcSet={img(d.photo,true)+' 600w, '+img(d.photo)+' 1600w'} sizes="(max-width: 680px) 89vw, 790px" alt={photoAlt(d.photo,d.name)}/>
- <div className="stops">{d.route.split('｜').map((v,k)=><a key={k} href={'https://www.google.com/maps/search/?api=1&query='+encode(d.mapQueries[k])} target="_blank" rel="noopener"><MapPin size={16}/>{v}</a>)}</div>
+  <div className="stops">{d.route.split('｜').map((v,k)=><a key={k} href={'https://www.google.com/maps/search/?api=1&query='+encode(d.mapQueries[k])} rel="noopener"><MapPin size={16}/>{v}</a>)}</div>
  {d.body.split('\n').map((p,n)=><p key={n}>{p}</p>)}{d.tip&&<aside><b>{d.tipTitle}</b>{d.tip}</aside>}
  {onRoute.filter(o=>o.day===i+1).map(o=><RouteChoice key={o.id} g={g} o={o}/>)}
  {g.slug==='japan-7-days'&&i===3&&<MishimaTransfer/>}
@@ -322,7 +324,7 @@ function Article({g}:{g:Guide}){
  {g.options.length>0&&<section id="experiences"><h2>{g.optionsTitle}</h2><p className="sub">{g.optionsNote}</p>{first&&<div className="jumpChoices" data-nosnippet=""><span>回看沿途提過的安排</span>{[first,...onRoute].map(o=><a key={o.id} href={'#tour-'+o.id}>{o.name}</a>)}</div>}{otherOptions.map(o=><Tour key={o.id} g={g} o={o} small/>)}</section>}
  <section id="reader-question"><h2>{g.question}</h2><p>{g.answer}</p></section>
  {g.country==='日本'&&g.slug!=='japan-7-days'&&guides.some(x=>x.slug==='japan-7-days')&&<a className="tripNext" href="/guide/japan-7-days"><img src={img('kawaguchi-lake1',true)} alt={photoAlt('kawaguchi-lake1','遠方的富士山')} loading="lazy"/><div><small>延伸閱讀</small><h3>日本自由行七天六夜，東京、河口湖和京都怎麼串在一起？</h3></div></a>}
- <section id="sources"><h2>{g.sourceTitle}</h2><p>{g.sourceNote}</p><div className="sources">{g.links.map((a,i)=><a key={i} className="textBtn" href={a.url} rel="noopener" target="_blank">{a.label}<ExternalLink size={15}/></a>)}</div></section>
+ <section id="sources"><h2>{g.sourceTitle}</h2><p>{g.sourceNote}</p><div className="sources">{g.links.map((a,i)=><a key={i} className="textBtn" href={a.url} rel="noopener">{a.label}<ExternalLink size={15}/></a>)}</div></section>
  <Schedule g={g}/></div></article>
  {!!related.length&&<section className={'wrap space'+(related.length===2?' readingPair':'')}><Section text={g.slug==='japan-7-days'?'分段看東京、河口湖和京都':'延伸行程'}/><Cards items={related}/></section>}</>
 }
@@ -348,7 +350,7 @@ function Extra({page}:{page:string}){
   <p>發現車站改名、路線停駛或連結失效，請在<a href="/collaborate">聯絡表單</a>貼上文章網址和需要修正的段落。</p>
   <h2>影像出處</h2>
   <p>感謝攝影師在 <a href="https://unsplash.com/license">Unsplash</a> 分享作品。部分照片呈現當地風景，實際體驗內容請參閱各活動說明。</p>
-  <details className="creditList"><summary>攝影師與作品連結（{photos.length} 張）</summary><div className="sources" data-nosnippet="">{photos.map(([url,a],i)=><a key={url+i} href={url} target="_blank" rel="noopener">{a}</a>)}</div></details>
+  <details className="creditList"><summary>攝影師與作品連結（{photos.length} 張）</summary><div className="sources" data-nosnippet="">{photos.map(([url,a],i)=><a key={url+i} href={url} rel="noopener">{a}</a>)}</div></details>
  </>:page==='privacy'?<>
   <h1>隱私政策</h1>
   <h2>收藏與聯絡資料</h2>
@@ -391,5 +393,5 @@ export default function Public(props:Props){
  return <Context.Provider value={{...props,saved,toggle,notify:T}}><Header/><main>{destination&&itinerary?<DestinationArticle d={destination} g={itinerary}/>:props.guide?<Article g={props.guide}/>:page==='destinations'?<Destinations/>:['guides','experiences','saved','search'].includes(page)?<Listing page={page}/>:page?<Extra page={page}/>:<Home/>}</main>
  <footer><div className="wrap" data-nosnippet=""><Logo/><div>{[['about','關於本站'],['collaborate','合作邀約'],['disclosure','合作聲明'],['privacy','隱私政策']].map(([k,t])=><a key={k} href={'/'+k}>{t}</a>)}</div>
   <small className="footerMeta">© {new Date().getFullYear()} {brand}<ViewCount home={!page}/></small>
- </div></footer>{toast&&<div role="status" className="toast">{toast}</div>}</Context.Provider>
+ </div></footer>{toast&&<div role="status" className="toast">{toast}</div>}<Journey guides={guides}/></Context.Provider>
 }

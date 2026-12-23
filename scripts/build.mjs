@@ -2,6 +2,7 @@ import {build,transform} from 'esbuild'
 import {createHash} from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import {verifyPartners} from './verify-partners.mjs'
 
 const out=path.resolve('dist')
 await fs.mkdir('.build',{recursive:true})
@@ -24,6 +25,7 @@ const assets={font,script:await asset('js',browser.outputFiles[0].contents),styl
 await build({entryPoints:['scripts/render.tsx'],outfile:'.build/render.mjs',bundle:true,platform:'node',format:'esm',packages:'external',define:production})
 const {render}=await import('../.build/render.mjs')
 await render(out,assets,asset)
+await verifyPartners('build')
 
 await build({
  entryPoints:['worker/index.ts'],outfile:'dist/_worker.js',

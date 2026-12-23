@@ -151,6 +151,16 @@ for(const g of posts){
 }
 for(const path of ['/admin','/admin/login','/api/manage','/api/go?g=kyoto&k=unknown','/book/kyoto/unknown','/book/paris/gion-walk','/book/venice/hotels/extra','/book/tokyo','/guide/unknown'])await fetchPage(path,{},404)
 await fetchPage('/api/manage',{method:'POST'},404)
+await fetchPage('/api/click',{},405)
+const beacon=(k,origin=base)=>({method:'POST',headers:{origin},body:new URLSearchParams({g:'swiss-alps',k})})
+await fetchPage('/api/click',beacon('tour-lucerne-yacht','https://other.invalid'),403)
+await fetchPage('/api/click',beacon('tour-lucerne-interlaken'),404)
+await fetchPage('/api/click',beacon('tour-unknown'),404)
+if(process.argv.includes('--isolated-clicks')){
+ const response=await fetchPage('/api/click',beacon('tour-lucerne-yacht'),204)
+ assert(!response.headers.has('location'))
+ assert.equal(response.headers.get('x-robots-tag'),'noindex')
+}
 const mail=body=>({method:'POST',headers:{origin:base,'Content-Type':'application/json'},body:JSON.stringify(body)})
 await fetchPage('/api/mail',mail({}),400)
 assert(!map.includes('/admin'))
