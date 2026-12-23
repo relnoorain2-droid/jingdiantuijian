@@ -7,7 +7,7 @@ const escapeXML=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 // Change a date only for a substantive edit. Do not stamp every deployment.
 const edited:Record<string,string>={
  '':'2026-12-22',guides:'2026-12-22',destinations:'2026-12-22',experiences:'2026-12-22',
- about:'2026-12-22',collaborate:'2026-12-21',disclosure:'2026-12-22',privacy:'2026-12-22'
+ about:'2026-12-22',collaborate:'2026-12-21',disclosure:'2026-12-22',privacy:'2026-12-23'
 }
 export async function GET(){
  const origin=escapeXML(await base()),gs=library()

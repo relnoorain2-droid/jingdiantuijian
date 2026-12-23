@@ -3,6 +3,8 @@ import {useState,useEffect,useRef,createContext,useContext} from 'react'
 import {DestinationArticle} from './destination'
 import type {Destination} from '@/lib/destinations'
 import {Logo} from './logo'
+import {trackPageViews,readViews} from './page-views'
+import {Eye} from 'lucide-react'
 import {photoAlt} from '@/lib/preview'
 import {Bookmark,Search,Menu,X,MapPin,ChevronRight,ChevronLeft,ChevronDown,ArrowRight,Map,Clock,Compass,Check,Printer,Share2,TramFront,BedDouble,Utensils,Wallet,Smartphone,ExternalLink,ArrowUpRight} from 'lucide-react'
 import {Guide,GuideCard,Settings,Offer,img,brand,domain,dayCount,cardText,toUrl,go,bookingSlots,tourRule,slots,encode,normalize,dayAnchor} from '@/lib/site'
@@ -352,6 +354,8 @@ function Extra({page}:{page:string}){
   <h2>收藏與聯絡資料</h2>
   <p>行程收藏只儲存在目前的瀏覽器，隨時可以取消。訂閱電子報時，本站會儲存你的電子信箱，用來寄送旅行消息。</p>
   <p>聯絡表單中的姓名、信箱和訊息只用於回覆及跟進。啟用郵件通知時，郵件服務商會代為轉交訊息。資料保留至聯絡或訂閱用途結束，或收到刪除要求為止。</p>
+  <h2>全站瀏覽次數</h2>
+  <p>首頁下方的數字是全站累計的瀏覽次數。每開啟或重新整理一頁，就計算一次。計數器只儲存總數，不使用 Cookie，也不記錄個人的瀏覽歷程。</p>
   <h2>外部平台</h2>
   <p>本站會記錄你點選的行程、體驗、連結來源和時間，作為編輯參考。點選合作連結後，GetYourGuide、Travelpayouts 及相關預訂平台可能透過 Cookie 或連結中的識別碼，確認訂單來自哪個網站。外部地圖及訂票服務各有自己的隱私政策。</p>
   <h2>查詢、更正及取消訂閱</h2>
@@ -366,6 +370,17 @@ function Extra({page}:{page:string}){
   <a href="/collaborate" className="textBtn">洽談合作</a>
  </>}</article>
 }
+function ViewCount({home}:{home:boolean}){
+ const {notify}=useSite()
+ const [total,setTotal]=useState<number>()
+ function show(n:number){setTotal(previous=>Math.max(previous??0,n))}
+ useEffect(()=>trackPageViews(home?show:undefined),[home])
+ if(!home)return null
+ return <button className="viewCount" type="button" disabled={total===undefined}
+  title="更新全站瀏覽次數" onClick={()=>{void readViews('GET',show);notify('每開啟或重新整理一頁，計一次。')}}>
+  <Eye size={15} aria-hidden="true"/>全站瀏覽次數 <b>{total?.toLocaleString('zh-TW')}</b>
+ </button>
+}
 export default function Public(props:Props){
  const [saved,A]=useState<string[]>([]),[toast,T]=useState(''),{guides,path}=props,page=path[0]||''
  useEffect(()=>{try{const list=JSON.parse(localStorage.getItem(domain+':saved')||'[]');if(Array.isArray(list))A(list.filter(k=>guides.some(g=>g.slug===k)))}catch{}},[guides])
@@ -374,5 +389,7 @@ export default function Public(props:Props){
  const destination=props.destination
  const itinerary=destination&&guides.find(g=>g.slug===destination.guide)
  return <Context.Provider value={{...props,saved,toggle,notify:T}}><Header/><main>{destination&&itinerary?<DestinationArticle d={destination} g={itinerary}/>:props.guide?<Article g={props.guide}/>:page==='destinations'?<Destinations/>:['guides','experiences','saved','search'].includes(page)?<Listing page={page}/>:page?<Extra page={page}/>:<Home/>}</main>
- <footer><div className="wrap" data-nosnippet=""><Logo/><div>{[['about','關於本站'],['collaborate','合作邀約'],['disclosure','合作聲明'],['privacy','隱私政策']].map(([k,t])=><a key={k} href={'/'+k}>{t}</a>)}</div><small>© {new Date().getFullYear()} {brand}</small></div></footer>{toast&&<div role="status" className="toast">{toast}</div>}</Context.Provider>
+ <footer><div className="wrap" data-nosnippet=""><Logo/><div>{[['about','關於本站'],['collaborate','合作邀約'],['disclosure','合作聲明'],['privacy','隱私政策']].map(([k,t])=><a key={k} href={'/'+k}>{t}</a>)}</div>
+  <small className="footerMeta">© {new Date().getFullYear()} {brand}<ViewCount home={!page}/></small>
+ </div></footer>{toast&&<div role="status" className="toast">{toast}</div>}</Context.Provider>
 }

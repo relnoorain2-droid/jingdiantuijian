@@ -27,6 +27,6 @@ await render(out,assets,asset)
 
 await build({
  entryPoints:['worker/index.ts'],outfile:'dist/_worker.js',
- bundle:true,platform:'browser',format:'esm',minify:true,
+ bundle:true,platform:'browser',format:'esm',minify:true,loader:{'.sql':'text'},
  external:['cloudflare:workers'],target:'es2022',define:production
 })

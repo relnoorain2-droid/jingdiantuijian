@@ -1,6 +1,7 @@
 import {GET as go} from '../app/api/go/route'
 import {GET as plan} from '../app/api/plan/route'
 import {POST as mail} from '../app/api/mail/route'
+import {views} from '../app/api/views/route'
 import {canonicalOrigin, domain} from '../lib/site'
 
 import type {Bindings} from './db'
@@ -16,6 +17,7 @@ export default {
   if(!booking&&!itinerary&&!pathname.startsWith('/api/'))return env.ASSETS.fetch(req)
   const empty=(status:number)=>new Response(null,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
   try{
+   if(pathname==='/api/views')return await views(req,env)
    // Verify form storage without accessing individual messages or sending mail.
    if(pathname==='/api/mail'&&req.method==='HEAD'){
     await env.DB.prepare('SELECT kind, email, name, note, time, status FROM mail LIMIT 0').all()

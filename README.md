@@ -30,6 +30,8 @@ npm run dev -- --port 8595
 
 In a second terminal run `npm run check -- 8595`. Use `--isolated-forms` only with an isolated local database on port 8595. The verifier checks the public routes, structured data, images, sitemap, branding, on-page schedules, former spreadsheet links and all partner redirects without opening bookings.
 
+Run `node scripts/verify-views.mjs 8595` against an isolated preview. It adds ten local views and checks lifecycle events, concurrency and failures. The production footer shows the cumulative page views for the entire site on the homepage. A view is recorded after loading, on an early departure or when the browser restores a previous page. The button reads the latest total without incrementing it. The counter uses no cookies or per-reader records. Pages previews are excluded. The first same-origin view can initialize the single-row table from `migrations/0002_page_views.sql` if the Git deployment arrives first. Applying the migration later preserves the total. For a read-only check use `GET /api/views`.
+
 ## Content
 
 - Write each guide’s short search title in `searchTitle` and its page description in `summary`. Keep the full headline in `title`. The other page titles and descriptions are in `app/render.ts`. Update the applicable date in `app/sitemap.xml/route.ts` after substantive changes to a directory or information page. Only interface text should carry `data-nosnippet`.

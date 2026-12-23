@@ -18,6 +18,12 @@ nav{gap:clamp(18px,2.35vw,42px);height:100%;font-size:1rem;font-weight:600;lette
 .tourLinks .textBtn{font-size:.97rem;font-weight:500}
 .tourLinks small{color:var(--note)}.letter{padding-block:72px}.letter p{margin-bottom:0}
 footer{border-top:1px solid var(--line);background:#f9faf8}footer>div{padding:38px 0;flex-wrap:wrap}footer>div>div{gap:25px;flex-wrap:wrap;font-size:.94rem}footer .logo{width:165px}
+.footerMeta{display:flex;flex-direction:column;align-items:center;gap:6px}
+.viewCount{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 11px;border:1px solid #ccdad2;border-radius:18px;font-size:.8rem;line-height:1.6;white-space:nowrap;color:var(--green);background:#f1f6f1}
+.viewCount b{min-width:3ch;font-variant-numeric:tabular-nums;color:var(--ink)}
+.viewCount:hover{border-color:var(--green)}
+.viewCount:disabled{visibility:hidden}
+@media(min-width:681px) and (max-width:800px){footer>div>div{gap:13px;font-size:.875rem}footer>div{justify-content:space-evenly}}
 @keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
 
 .search{border:0;border-radius:14px;color:var(--ink);padding:0;width:min(94vw,615px);max-height:88dvh}.search>div{padding:clamp(18px,4vw,35px)}.search::backdrop{background:#071f20a8}.query,.filters label,.filters select,.signup input[type=email],.contact input:not([type=checkbox]),.contact textarea{border:1px solid #bbccc3;padding:11px 15px;border-radius:6px;background:white}.query,.filters label,.filters{gap:14px}.query{margin:22px 0}.query input,.filters input{flex:auto;min-width:0}.query button{color:var(--green);font-weight:bold;flex:none}.result a{display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);padding:11px 0}.result img{width:72px;height:53px;border-radius:5px}.result svg{margin-left:auto}.result a:hover,.sources a:hover{color:var(--orange)}.search p{color:var(--note)}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border-radius:6px;background:#102d2aed;color:white;padding:12px 24px;z-index:12;white-space:nowrap}
