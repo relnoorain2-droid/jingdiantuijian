@@ -65,8 +65,12 @@ export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof 
  const graph:object[]=[site,publisher,doc]
  if(article){
  graph.push({'@type':'BlogPosting','@id':url+'#article',headline:article.title,image:images,
-  description:article.summary,inLanguage:'zh-Hant',dateModified:article.date,author:{'@id':publisher['@id']},
+  description:article.summary,inLanguage:'zh-Hant',datePublished:article.date,dateModified:article.date,author:{'@id':publisher['@id']},
   publisher:{'@id':publisher['@id']},mainEntityOfPage:{'@id':doc['@id']},url,isPartOf:{'@id':site['@id']}})
+ if(guide){
+  graph.push({'@type':'TouristTrip',name:guide.title,description:guide.summary,url,inLanguage:'zh-Hant',touristType:'Independent travellers',itinerary:{'@type':'ItemList',itemListElement:guide.days.map((d,i)=>({'@type':'ListItem',position:i+1,name:d.name}))}})
+  if(guide.question&&guide.answer)graph.push({'@type':'FAQPage','@id':url+'#faq',mainEntity:[{'@type':'Question',name:guide.question,acceptedAnswer:{'@type':'Answer',text:guide.answer}}]})
+ }
  const crumbs=guide?[['首頁',origin+'/'],['行程攻略',origin+'/guides'],[guide.country+'・'+guide.city,url]]
   :[['首頁',origin+'/'],['目的地',origin+'/destinations'],[destination!.name,url]]
  graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))})

@@ -45,6 +45,7 @@ export async function render(out:string,{style,script,font}:{style:string,script
    <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png"/>
    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
    <link rel="manifest" href="/site.webmanifest"/>
+   <link rel="alternate" type="application/rss+xml" title="景點推薦自由行攻略" href="/feed.xml"/>
    {page&&<link rel="canonical" href={m.alternates.canonical}/>}
    <meta property="og:site_name" content={brand}/>
    <meta property="og:title" content={title}/>
@@ -64,6 +65,7 @@ export async function render(out:string,{style,script,font}:{style:string,script
    <meta name="twitter:title" content={title}/>
    <meta name="twitter:description" content={description}/>
    <meta name="twitter:image" content={m.twitter.images[0]}/>
+   <meta name="twitter:image:alt" content={title}/>
    <link rel="stylesheet" href={style}/>
    <link rel="preload" href={font} as="font" type="font/woff2" crossOrigin="anonymous"/>
    {key===''&&<><link rel="preload" href="/photos/kyoto6-wide.webp" as="image" media="(min-width:681px)" fetchPriority="high"/><link rel="preload" href="/photos/kyoto6-phone.webp" as="image" media="(max-width:680px)" fetchPriority="high"/></>}

@@ -1,0 +1,20 @@
+# 景點推薦 Jingdian Tuijian
+
+> 日本、歐洲與紐西蘭自由行攻略：每日行程、地圖、交通與住宿建議，適合台灣與香港自由行旅客。
+
+## 攻略
+- [京都四天三夜自由行｜從東山老街走到嵐山竹林](https://jingdiantuijian.com/guide/kyoto): 京都四天三夜，清晨從清水寺沿二年坂走到祇園，隔天留給嵐山竹林與保津川遊船。後兩天走千本鳥居、逛錦市場，附每日地圖、鐵路交通與住宿區域建議。
+- [瑞士五日鐵道旅行｜從琉森到少女峰山腳下](https://jingdiantuijian.com/guide/swiss-alps): 從琉森搭景觀列車到因特拉肯，沿著山谷走到施陶巴赫瀑布，再到格林德瓦搭纜車。這份瑞士五日行程比較費爾斯特和少女峰的上山路線，依天氣調整行程。
+- [河口湖兩天一夜｜富士山與五重塔的取景路線](https://jingdiantuijian.com/guide/fuji): 從新宿搭高速巴士到河口湖，傍晚沿大石公園看富士山，隔天清晨到新倉山淺間公園拍五重塔。比較一日遊和住一晚的差別，附巴士、遊船與步行地圖。
+- [巴黎三日散步地圖｜塞納河兩岸的美術館與街景](https://jingdiantuijian.com/guide/paris): 把羅浮宮、奧賽美術館和艾菲爾鐵塔分三天走。第一天在杜樂麗花園歇腳，隔天再逛塞納河左岸。附巴黎散步地圖、博物館預約方式、登塔與遊船建議。
+- [東京下町兩日遊｜淺草、晴空塔與上野怎麼排？](https://jingdiantuijian.com/guide/tokyo): 第一天從雷門穿過仲見世通，到淺草寺和隅田川畔看晴空塔。第二天逛上野公園與阿美橫町。附東京下町散步地圖、免費觀景點與博物館行程建議。
+- [威尼斯兩日遊｜穿過小橋，坐船到彩色島](https://jingdiantuijian.com/guide/venice): 威尼斯第一天從里亞托橋走到聖馬可廣場與總督宮，隔天從北岸搭船去玻璃島和彩色島。比較水上巴士與半日團，並查詢到訪日期是否需要繳入城費。
+- [皇后鎮兩日輕旅行｜湖畔散步與箭鎮老街](https://jingdiantuijian.com/guide/queenstown): 皇后鎮不自駕怎麼玩？沿湖邊步道走到皇后鎮花園，下午搭天空纜車。隔天經法蘭克頓轉公車去箭鎮逛老街，另附兩日路線圖與蒸汽船、快艇的選擇建議。
+- [日本自由行七天六夜｜從東京經河口湖到京都，三島怎麼轉車？](https://jingdiantuijian.com/guide/japan-7-days): 東京住兩晚、河口湖一晚、京都三晚。從新宿搭巴士看富士山，再經三島轉新幹線到京都。整理七天六夜的每日地圖、購票順序、轉車時間與大件行李安排。
+
+## 目的地
+- [京都](https://jingdiantuijian.com/destinations/kyoto)
+- [河口湖](https://jingdiantuijian.com/destinations/kawaguchiko)
+- [巴黎](https://jingdiantuijian.com/destinations/paris)
+- [瑞士阿爾卑斯](https://jingdiantuijian.com/destinations/swiss-alps)
+- [皇后鎮](https://jingdiantuijian.com/destinations/queenstown)
