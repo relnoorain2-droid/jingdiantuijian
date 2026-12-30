@@ -69,7 +69,7 @@ export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof 
   publisher:{'@id':publisher['@id']},mainEntityOfPage:{'@id':doc['@id']},url,isPartOf:{'@id':site['@id']}})
  if(guide){
   graph.push({'@type':'TouristTrip',name:guide.title,description:guide.summary,url,inLanguage:'zh-Hant',touristType:'Independent travellers',itinerary:{'@type':'ItemList',itemListElement:guide.days.map((d,i)=>({'@type':'ListItem',position:i+1,name:d.name}))}})
-  if(guide.question&&guide.answer)graph.push({'@type':'FAQPage','@id':url+'#faq',mainEntity:[{'@type':'Question',name:guide.question,acceptedAnswer:{'@type':'Answer',text:guide.answer}}]})
+  if(guide.question&&guide.answer)graph.push({'@type':'FAQPage','@id':url+'#faq',mainEntity:[{name:guide.question,text:guide.answer},{name:guide.city+'住哪一區比較方便？',text:guide.stay},{name:guide.city+'自由行預算怎麼抓？',text:guide.budget}].map(q=>({'@type':'Question',name:q.name,acceptedAnswer:{'@type':'Answer',text:q.text}}))})
  }
  const crumbs=guide?[['首頁',origin+'/'],['行程攻略',origin+'/guides'],[guide.country+'・'+guide.city,url]]
   :[['首頁',origin+'/'],['目的地',origin+'/destinations'],[destination!.name,url]]

@@ -136,7 +136,7 @@ function PlaceLinks(){
 function Home(){
  const {guides}=useSite(),tours=['kyoto','venice','swiss-alps'].flatMap(k=>guides.filter(g=>g.slug===k&&g.options.length))
  const picks=tours.map(g=>({g,o:g.options[0]}))
- return <><Hero/><Featured/><PlaceLinks/>{guides.some(g=>g.slug==='japan-7-days')&&<RailNote/>}{!!tours.length&&<section className="tint"><div className="wrap"><Section text="在地體驗"><a className="textBtn" href="/experiences">所有體驗</a></Section><div className="grid">{picks.map(({g,o})=><Tour key={g.slug} g={g} o={o}/>)}</div></div></section>}<div className="wrap letter" data-nosnippet=""><div><h2>新行程來信</h2><p>有新路線時，寄一份行程和沿途的交通筆記給你。</p></div><Contact/></div></>
+ return <><Hero/><section className="wrap space"><h2>日本、歐洲與紐西蘭自由行攻略</h2><p>「景點推薦」為台灣與香港自由行旅客整理每日行程、地圖、交通轉乘與住宿建議：從東京經河口湖到京都、搭火車進瑞士山谷、在巴黎與威尼斯慢慢走，或在皇后鎮沿湖散步。每一篇都把景點順序、車站與步行時間排好，讓你選一天就能出發。</p></section><Featured/><PlaceLinks/>{guides.some(g=>g.slug==='japan-7-days')&&<RailNote/>}{!!tours.length&&<section className="tint"><div className="wrap"><Section text="在地體驗"><a className="textBtn" href="/experiences">所有體驗</a></Section><div className="grid">{picks.map(({g,o})=><Tour key={g.slug} g={g} o={o}/>)}</div></div></section>}<div className="wrap letter" data-nosnippet=""><div><h2>新行程來信</h2><p>有新路線時，寄一份行程和沿途的交通筆記給你。</p></div><Contact/></div></>
 }
 function Contact({partner=false}:{partner?:boolean}){
  const [state,S]=useState(''),[busy,B]=useState(false)
@@ -322,7 +322,7 @@ function Article({g}:{g:Guide}){
  {place&&<p className="backToPlace"><a href={place.url}>{place.title} <ArrowRight size={16}/></a></p>}
  </section>
  {g.options.length>0&&<section id="experiences"><h2>{g.optionsTitle}</h2><p className="sub">{g.optionsNote}</p>{first&&<div className="jumpChoices" data-nosnippet=""><span>回看沿途提過的安排</span>{[first,...onRoute].map(o=><a key={o.id} href={'#tour-'+o.id}>{o.name}</a>)}</div>}{otherOptions.map(o=><Tour key={o.id} g={g} o={o} small/>)}</section>}
- <section id="reader-question"><h2>{g.question}</h2><p>{g.answer}</p></section>
+ <section id="reader-question"><h2>常見問題</h2><h3>{g.question}</h3><p>{g.answer}</p><h3>{g.city}住哪一區比較方便？</h3><p>{g.stay}</p><h3>{g.city}自由行預算怎麼抓？</h3><p>{g.budget}</p></section>
  {g.country==='日本'&&g.slug!=='japan-7-days'&&guides.some(x=>x.slug==='japan-7-days')&&<a className="tripNext" href="/guide/japan-7-days"><img src={img('kawaguchi-lake1',true)} alt={photoAlt('kawaguchi-lake1','遠方的富士山')} loading="lazy"/><div><small>延伸閱讀</small><h3>日本自由行七天六夜，東京、河口湖和京都怎麼串在一起？</h3></div></a>}
  <section id="sources"><h2>{g.sourceTitle}</h2><p>{g.sourceNote}</p><div className="sources">{g.links.map((a,i)=><a key={i} className="textBtn" href={a.url} rel="noopener">{a.label}<ExternalLink size={15}/></a>)}</div></section>
  <Schedule g={g}/></div></article>
