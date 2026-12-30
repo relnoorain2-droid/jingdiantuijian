@@ -41,6 +41,7 @@ export async function render(out:string,{style,script,font}:{style:string,script
    <meta name="robots" content={m.robots.index?'index,follow,max-image-preview:large':'noindex,follow'}/>
    <meta name="theme-color" content="#144941"/>
    <meta name="application-name" content={brand}/>
+   <meta name="shenma-site-verification" content="2382e5c41d94c77ff72fa340ff0ce19b_1798624590"/>
    <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png"/>
    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
    <link rel="manifest" href="/site.webmanifest"/>
