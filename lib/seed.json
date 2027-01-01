@@ -1052,7 +1052,34 @@
         "url": "https://actv.avmspa.it/en/content/orari-servizio-di-navigazione-0"
       }
     ],
-    "options": [],
+    "options": [
+      {
+        "name": "大運河貢多拉共乘",
+        "photo": "venice5",
+        "length": "約 45 至 50 分鐘",
+        "detail": "集合、聽解說和實際坐船合計約 45 至 50 分鐘。若只想知道能在船上坐多久，訂票時找行程裡的乘船時間。",
+        "kind": "遊船",
+        "provider": "Klook",
+        "day": 1,
+        "id": "venice-gondola",
+        "path": "gondola",
+        "cta": "查共乘船班",
+        "inline": "在大運河搭貢多拉，看看共乘時段"
+      },
+      {
+        "id": "venice-walk",
+        "name": "里亞托與聖馬可街區導覽",
+        "kind": "導覽",
+        "length": "約 90 分鐘",
+        "photo": "rialto-bridge0",
+        "day": 1,
+        "detail": "適合抵達後想先理清街區方向的人。預留找橋和小巷的時間，確認集合廣場的義大利文名稱，散團後再回喜歡的店家。",
+        "provider": "Klook",
+        "path": "rialto-san-marco",
+        "cta": "看街區導覽路線",
+        "inline": "從里亞托橋走向聖馬可，查街區導覽路線"
+      }
+    ],
     "aliases": "venice access fee contributo di accesso italy 義大利 意大利 威尼斯 入城費 一日遊 2027",
     "date": "2027-01-01",
     "published": true,
