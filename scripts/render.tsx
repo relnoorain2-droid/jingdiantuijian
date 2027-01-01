@@ -71,7 +71,11 @@ export async function render(out:string,{style,script,font}:{style:string,script
    {key===''&&<><link rel="preload" href="/photos/kyoto6-wide.webp" as="image" media="(min-width:681px)" fetchPriority="high"/><link rel="preload" href="/photos/kyoto6-phone.webp" as="image" media="(max-width:680px)" fetchPriority="high"/></>}
    {page&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(page.schema)}}/>}
    {page?.s.ads&&page.s.adsense&&<script async crossOrigin="anonymous" src={'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+page.s.adsense}/>}
+   <script dangerouslySetInnerHTML={{__html:`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N9MBV6HS');`}}/>
+   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRGN201ZE1"/>
+   <script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NRGN201ZE1');`}}/>
   </head><body>
+   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N9MBV6HS" height="0" width="0" style={{display:'none',visibility:'hidden'}}/></noscript>
    <div id="publication">{content}</div>
    {data&&<><script type="application/json" id="page-data" dangerouslySetInnerHTML={{__html:json(data)}}/><script type="module" src={script}/></>}
   </body></html>
