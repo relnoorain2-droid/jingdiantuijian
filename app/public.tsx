@@ -276,6 +276,7 @@ const routeChoices:Record<string,{first:string,lead:string,onRoute:string[]}>={
  fuji:{first:'kawaguchiko-bus',lead:'在新宿搭高速巴士，先把回程時間也查好。隔天想上忠靈塔拍五重塔，別訂太早回東京的車。',onRoute:['kawaguchi-cruise','kawaguchiko-return']},
  paris:{first:'orsay',lead:'第二天的散步從奧賽美術館開始。先選好入館時間，再決定午餐要留在館內，還是往藝術橋走。',onRoute:['louvre','seine-cruise']},
  tokyo:{first:'tokyo-skytree',lead:'想換個角度俯瞰東京？晴空塔有 350 公尺的天望甲板，也有加上 450 公尺天望迴廊的票種。',onRoute:['asakusa-ueno']},
+ 'venice-access-fee-2027':{first:'venice-walk',lead:'日期對好之後，剩下的就是把街區走順。第一次來威尼斯，跟著導覽從里亞托橋走到聖馬可，傍晚再自己繞小運河。',onRoute:['venice-gondola']},
  venice:{first:'doges-palace',lead:'想從嘆息橋裡面往外看，得先進總督宮。把入場時間記下來，再倒推幾點從里亞托橋出發。',onRoute:['venice-gondola']},
  queenstown:{first:'shotover',lead:'想在湖邊散步之外加一趟沙特歐瓦河快艇，記得把來回接駁也算進去。先核對集合地點與乘客限制。',onRoute:['earnslaw','arrowtown-wanaka']},
  'japan-7-days':{first:'kawaguchiko-bus',lead:'第三天從新宿出發。先查抵達河口湖的時間，扣掉寄放行李和轉車的空檔，再決定能不能趕到大石公園看日落。',onRoute:['tokyo-skytree','gion-tea','arashiyama-walk']}
