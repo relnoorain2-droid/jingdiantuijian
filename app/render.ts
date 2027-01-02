@@ -37,12 +37,12 @@ export async function sitePage(path:string[],metadata:Awaited<ReturnType<typeof 
  if(!article&&!Object.hasOwn(pages,key))throw new Error('Unknown page '+key)
  // Send the browser only the stories and offers it can display on this page.
  const cards=guides.map(({slug,city,country,en,region,aliases,title,cover,hero,lead,days,options})=>{
-  const featured=key===''&&slug!=='japan-7-days'&&slug!=='venice-access-fee-2027'
+  const featured=key===''&&slug!=='japan-7-days'&&slug!=='venice-access-fee-2027'&&slug!=='etias-europe-2027'
    ?options.filter(o=>approvedTour(o.id)&&['hozugawa-boat','first-cable-car','venice-gondola'].includes(o.id)):[]
   const d=destinations.find(d=>d.guide===slug)
   return {slug,city,country,en,region,aliases,title,cover,hero,lead,days:{length:days.length},
    destination:d?{url:'/'+destinationPath(d),name:d.name,title:d.title,photo:d.photo}:undefined,
-   options:key==='experiences'&&slug!=='japan-7-days'&&slug!=='venice-access-fee-2027'?options.filter(o=>approvedTour(o.id)):featured}
+   options:key==='experiences'&&slug!=='japan-7-days'&&slug!=='venice-access-fee-2027'&&slug!=='etias-europe-2027'?options.filter(o=>approvedTour(o.id)):featured}
  })
  const visible=guide?[guide]:[]
  prefs.rules=prefs.rules.filter(r=>r.enabled&&visible.some(g=>
